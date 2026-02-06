@@ -1,0 +1,365 @@
+<div class="lead-detail-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    @if (loading) {
+      <p>Loading lead...</p>
+    } @else if (lead) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <div>
+              <h2>{{ lead.fullName || (lead.firstName + ' ' + lead.lastName) }}</h2>
+              <div class="lead-meta">
+                <p-tag [value]="lead.status" [severity]="getStatusSeverity(lead.status)"></p-tag>
+                @if (lead.converted) {
+                  <span class="converted-badge">
+                    <i class="pi pi-check-circle"></i> Converted
+                  </span>
+                }
+              </div>
+            </div>
+            <div class="header-actions">
+              @if (!lead.converted) {
+                <p-button 
+                  label="Convert Lead" 
+                  icon="pi pi-sync"
+                  severity="success"
+                  (onClick)="showConvertDialog = true"
+                ></p-button>
+              }
+              <p-button 
+                label="Edit" 
+                icon="pi pi-pencil"
+                (onClick)="editLead()"
+              ></p-button>
+              <p-button 
+                label="Back" 
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                routerLink="/leads"
+              ></p-button>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-tabs>
+          <p-tabpanel header="Overview">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Salutation</label>
+                <p>{{ lead.salutation || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Title</label>
+                <p>{{ lead.title || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Department</label>
+                <p>{{ lead.department || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Email</label>
+                <p>
+                  @if (lead.email1) {
+                    <a [href]="'mailto:' + lead.email1">{{ lead.email1 }}</a>
+                  } @else {
+                    -
+                  }
+                </p>
+              </div>
+              <div class="detail-item">
+                <label>Mobile Phone</label>
+                <p>
+                  @if (lead.phoneMobile) {
+                    <a [href]="'tel:' + lead.phoneMobile">{{ lead.phoneMobile }}</a>
+                  } @else {
+                    -
+                  }
+                </p>
+              </div>
+              <div class="detail-item">
+                <label>Work Phone</label>
+                <p>
+                  @if (lead.phoneWork) {
+                    <a [href]="'tel:' + lead.phoneWork">{{ lead.phoneWork }}</a>
+                  } @else {
+                    -
+                  }
+                </p>
+              </div>
+              <div class="detail-item">
+                <label>Lead Source</label>
+                <p>{{ lead.leadSource || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Status</label>
+                <p-tag [value]="lead.status" [severity]="getStatusSeverity(lead.status)"></p-tag>
+              </div>
+              @if (lead.converted) {
+                <div class="detail-item">
+                  <label>Converted Date</label>
+                  <p>{{ lead.convertedDate ? (lead.convertedDate | date) : '-' }}</p>
+                </div>
+              }
+              <div class="detail-item full-width">
+                <label>Description</label>
+                <p>{{ lead.description || '-' }}</p>
+              </div>
+            </div>
+          </p-tabpanel>
+
+          <p-tabpanel header="Product Interests">
+            <div class="interests-section">
+              <div class="section-header">
+                <h3>Product Interests</h3>
+                <p-button 
+                  label="Add Interest" 
+                  icon="pi pi-plus" 
+                  (onClick)="addInterest()"
+                ></p-button>
+              </div>
+
+              @if ((interests?.length ?? 0) > 0) {
+                <p-table [value]="interests">
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th>Product</th>
+                      <th>Interest Level</th>
+                      <th>Budget Range</th>
+                      <th>Purchase Timeline</th>
+                      <th>Notes</th>
+                      <th>Actions</th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-interest>
+                    <tr>
+                      <td>
+                        <div>
+                          <strong>{{ getProductName(interest.productId) }}</strong>
+                        </div>
+                      </td>
+                      <td>
+                        @if (interest.interestLevel) {
+                          <p-tag 
+                            [value]="interest.interestLevel" 
+                            [severity]="getInterestLevelSeverity(interest.interestLevel)"
+                          ></p-tag>
+                        } @else {
+                          <span class="text-muted">-</span>
+                        }
+                      </td>
+                      <td>{{ interest.budgetRange || '-' }}</td>
+                      <td>{{ interest.purchaseTimeline || '-' }}</td>
+                      <td>
+                        <span [title]="interest.notes || ''">
+                          {{ (interest.notes && interest.notes.length > 50) ? (interest.notes.substring(0, 50) + '...') : (interest.notes || '-') }}
+                        </span>
+                      </td>
+                      <td>
+                        <p-button 
+                          icon="pi pi-pencil" 
+                          [rounded]="true"
+                          [text]="true"
+                          severity="info"
+                          (onClick)="editInterest(interest)"
+                        ></p-button>
+                        <p-button 
+                          icon="pi pi-trash" 
+                          [rounded]="true"
+                          [text]="true"
+                          severity="danger"
+                          (onClick)="deleteInterest(interest)"
+                        ></p-button>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              } @else {
+                <p class="no-items">No product interests found. Click "Add Interest" to track product interests for this lead.</p>
+              }
+            </div>
+          </p-tabpanel>
+
+          <p-tabpanel header="Address">
+            <div class="address-section">
+              <h3>Primary Address</h3>
+              <div class="detail-grid">
+                <div class="detail-item full-width">
+                  <label>Street</label>
+                  <p>{{ lead.primaryAddressStreet || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>City</label>
+                  <p>{{ lead.primaryAddressCity || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>State</label>
+                  <p>{{ lead.primaryAddressState || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Postal Code</label>
+                  <p>{{ lead.primaryAddressPostalcode || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Country</label>
+                  <p>{{ lead.primaryAddressCountry || '-' }}</p>
+                </div>
+              </div>
+            </div>
+          </p-tabpanel>
+
+          @if (lead.converted) {
+            <p-tabpanel header="Conversion">
+              <div class="conversion-info">
+                <h3>Conversion Details</h3>
+                <div class="detail-grid">
+                  <div class="detail-item">
+                    <label>Converted Date</label>
+                    <p>{{ lead.convertedDate ? (lead.convertedDate | date) : '-' }}</p>
+                  </div>
+                  <div class="detail-item">
+                    <label>Account Name</label>
+                    <p>{{ lead.accountName || '-' }}</p>
+                  </div>
+                  <div class="detail-item">
+                    <label>Opportunity Name</label>
+                    <p>{{ lead.opportunityName || '-' }}</p>
+                  </div>
+                  <div class="detail-item">
+                    <label>Opportunity Amount</label>
+                    <p>{{ lead.opportunityAmount ? '$' + lead.opportunityAmount.toLocaleString() : '-' }}</p>
+                  </div>
+                  @if (lead.convertedContactId) {
+                    <div class="detail-item">
+                      <label>Contact ID</label>
+                      <p>{{ lead.convertedContactId }}</p>
+                    </div>
+                  }
+                  @if (lead.convertedOpportunityId) {
+                    <div class="detail-item">
+                      <label>Opportunity ID</label>
+                      <p>{{ lead.convertedOpportunityId }}</p>
+                    </div>
+                  }
+                </div>
+              </div>
+            </p-tabpanel>
+          }
+        </p-tabs>
+      </p-card>
+    } @else {
+      <p-card>
+        <p>Lead not found</p>
+        <p-button label="Back to Leads" routerLink="/leads"></p-button>
+      </p-card>
+    }
+  </div>
+
+  <!-- Convert Dialog -->
+  <p-dialog 
+    [(visible)]="showConvertDialog" 
+    header="Convert Lead"
+    [modal]="true"
+    [style]="{width: '500px'}"
+  >
+    <div class="convert-form">
+      <p>Convert this lead to a Contact and optionally create an Opportunity?</p>
+      <div class="form-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showConvertDialog = false"
+        ></p-button>
+        <p-button 
+          label="Convert" 
+          severity="success"
+          (onClick)="confirmConvert()"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+
+  <!-- Product Interest Dialog -->
+  <p-dialog 
+    [(visible)]="showInterestDialog" 
+    [header]="selectedInterest ? 'Edit Product Interest' : 'Add Product Interest'"
+    [modal]="true"
+    [style]="{width: '600px'}"
+    (onHide)="resetInterestForm()"
+  >
+    <div class="interest-dialog">
+      <div class="form-group">
+        <label for="product">Product *</label>
+        <p-select 
+          id="product"
+          [options]="allProducts" 
+          [(ngModel)]="selectedProductForForm"
+          optionLabel="name"
+          placeholder="Select Product"
+          (onChange)="onProductSelect(selectedProductForForm!)"
+        >
+          <ng-template let-product pTemplate="item">
+            <div>{{ product.name }} - ${{ product.unitPrice }}</div>
+          </ng-template>
+        </p-select>
+      </div>
+      <div class="form-group">
+        <label for="interestLevel">Interest Level</label>
+        <p-select 
+          id="interestLevel"
+          [options]="interestLevelOptions" 
+          [(ngModel)]="interestForm.interestLevel"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Select Interest Level"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="budgetRange">Budget Range</label>
+        <input 
+          id="budgetRange"
+          type="text" 
+          pInputText 
+          [(ngModel)]="interestForm.budgetRange"
+          placeholder="e.g., $10,000 - $50,000"
+        />
+      </div>
+      <div class="form-group">
+        <label for="purchaseTimeline">Purchase Timeline</label>
+        <p-select 
+          id="purchaseTimeline"
+          [options]="purchaseTimelineOptions" 
+          [(ngModel)]="interestForm.purchaseTimeline"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Select Timeline"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="notes">Notes</label>
+        <textarea 
+          id="notes" 
+          pInputTextarea 
+          [(ngModel)]="interestForm.notes"
+          rows="3"
+          placeholder="Product-specific notes"
+        ></textarea>
+      </div>
+      <div class="dialog-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showInterestDialog = false; resetInterestForm()"
+        ></p-button>
+        <p-button 
+          label="Save" 
+          (onClick)="saveInterest()"
+          [disabled]="!interestForm.productId"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+</div>
+
+

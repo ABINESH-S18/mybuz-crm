@@ -1,0 +1,166 @@
+4:25:50 Microsoft.NewBrowser_Popup
+4:25:50 Microsoft.BrowserList.AddBrowser
+4:25:50 Browser3 Insert active Tab3 at 0
+4:25:50 Tab3 StartNav11 #auto_toplevel
+4:25:50 Tab3 StartNav12 #typed
+4:25:50 Tab3 FinishNav12 ERR_ABORTED
+4:25:50 Tab3 StartNav13 #typed
+4:25:50 Tab3 FinishNav11
+4:25:50 Tab3 PageLoad
+4:25:50 Tab3 FinishNav13
+4:25:50 Tab3 PageLoad
+4:25:52 Microsoft.NewBrowser_Popup
+4:25:52 Microsoft.BrowserList.AddBrowser
+4:25:52 Browser4 Insert active Tab4 at 0
+4:25:52 Tab4 StartNav14 #auto_toplevel
+4:25:52 Tab4 FinishNav14
+4:25:52 Tab4 PageLoad
+4:25:52 Tab3 StartNav15 #typed
+4:25:52 Tab3 FinishNav15 ERR_ABORTED
+4:25:52 Tab3 StartNav16 #typed
+4:25:52 Tab4 StartNav17 #typed
+4:25:52 Tab4 FinishNav17 ERR_ABORTED
+4:25:52 Tab4 StartNav18 #typed
+4:25:52 Tab3 FinishNav16
+4:25:52 Tab4 FinishNav18
+4:25:52 Tab3 PageLoad
+4:25:52 Tab4 PageLoad
+4:25:52 Tab4 StartNav19 #typed
+4:25:52 Tab4 FinishNav19
+4:25:52 Tab4 PageLoad
+4:25:53 Tab3 StartNav20 #typed
+4:25:53 Tab3 FinishNav20
+4:25:53 Tab3 PageLoad
+4:26:33 Tab3 StartNav21 #typed
+4:26:33 Tab3 FinishNav21
+4:26:33 Tab3 PageLoad
+4:26:43 Tab2 StartNav22 #typed
+4:26:43 Tab2 FinishNav22
+4:26:43 Tab2 PageLoad
+6:10:09 Tab2 StartNav23 #typed
+6:10:09 Tab2 FinishNav23 ERR_ABORTED
+6:10:09 Tab2 StartNav24 #typed
+6:10:09 Tab2 FinishNav24
+6:10:09 Tab2 PageLoad
+6:56:21 Memory Pressure: Moderate
+6:56:31 Memory Pressure: Moderate
+6:56:36 Memory Pressure: None
+7:22:38 Memory Pressure: Moderate
+7:22:48 Memory Pressure: Moderate
+7:22:53 Memory Pressure: None
+7:23:28 Memory Pressure: Moderate
+7:23:38 Memory Pressure: None
+7:25:39 Memory Pressure: Moderate
+7:25:44 Memory Pressure: None
+7:36:50 Tab2 StartNav25 #typed
+7:36:50 Tab2 FinishNav25
+7:36:50 Tab2 PageLoad
+7:39:46 Memory Pressure: Moderate
+7:39:56 Memory Pressure: None
+7:50:07 Memory Pressure: Moderate
+7:50:12 Memory Pressure: None
+7:50:17 Memory Pressure: Moderate
+7:50:22 Memory Pressure: None
+7:54:47 Memory Pressure: Moderate
+7:54:57 Memory Pressure: Moderate
+7:55:07 Memory Pressure: Moderate
+7:55:17 Memory Pressure: Moderate
+7:55:27 Memory Pressure: None
+7:55:57 Memory Pressure: Moderate
+7:56:02 Memory Pressure: None
+8:01:08 Tab2 StartNav26 #typed
+8:01:08 Tab2 FinishNav26
+8:01:08 Tab2 PageLoad
+8:01:08 Tab2 StartNav27 #typed
+8:01:08 Tab2 FinishNav27
+8:01:08 Tab2 PageLoad
+8:01:09 Tab2 StartNav28 #typed
+8:01:09 Tab2 FinishNav28
+8:01:09 Tab2 PageLoad
+8:01:12 Tab2 StartNav29 #typed
+8:01:12 Tab2 FinishNav29
+8:01:12 Tab2 PageLoad
+8:01:18 Tab2 StartNav30 #typed
+8:01:18 Tab2 FinishNav30 ERR_ABORTED
+8:01:18 Tab2 StartNav31 #typed
+8:01:18 Tab2 FinishNav31
+8:01:18 Tab2 PageLoad
+8:01:18 Tab2 StartNav32 #typed
+8:01:18 Tab2 FinishNav32
+8:01:18 Tab2 PageLoad
+8:01:24 Tab2 StartNav33 #typed
+8:01:24 Tab2 FinishNav33 ERR_ABORTED
+8:01:24 Tab2 StartNav34 #typed
+8:01:24 Tab2 FinishNav34
+8:01:24 Tab2 PageLoad
+8:01:24 Tab2 StartNav35 #typed
+8:01:24 Tab2 FinishNav35
+8:01:24 Tab2 PageLoad
+8:01:25 Tab2 StartNav36 #typed
+8:01:25 Tab2 FinishNav36 ERR_ABORTED
+8:01:25 Tab2 StartNav37 #typed
+8:01:25 Tab2 FinishNav37
+8:01:25 Tab2 PageLoad
+8:01:35 Tab2 StartNav38 #typed
+8:01:35 Tab2 FinishNav38
+8:01:35 Tab2 PageLoad
+8:01:36 Tab2 StartNav39 #typed
+8:01:36 Tab2 FinishNav39
+8:01:36 Tab2 PageLoad
+8:08:34 Memory Pressure: Moderate
+8:08:44 Memory Pressure: Moderate
+8:08:54 Memory Pressure: Moderate
+8:09:04 Memory Pressure: None
+8:09:39 Memory Pressure: Moderate
+8:09:49 Memory Pressure: Moderate
+8:09:59 Memory Pressure: Moderate
+8:10:09 Memory Pressure: Moderate
+8:10:19 Memory Pressure: Moderate
+8:10:29 Memory Pressure: Moderate
+8:10:39 Memory Pressure: Moderate
+8:10:49 Memory Pressure: Moderate
+8:10:59 Memory Pressure: None
+8:12:21 Tab2 StartNav40 #typed
+8:12:21 Tab2 FinishNav40
+8:12:21 Tab2 PageLoad
+8:12:48 Tab2 StartNav41 #typed
+8:12:48 Tab2 FinishNav41 ERR_ABORTED
+8:12:48 Tab2 StartNav42 #typed
+8:12:48 Tab2 FinishNav42
+8:12:48 Tab2 PageLoad
+8:12:50 Tab2 StartNav43 #typed
+8:12:50 Tab2 FinishNav43 ERR_ABORTED
+8:12:50 Tab2 StartNav44 #typed
+8:12:50 Tab2 FinishNav44
+8:12:50 Tab2 PageLoad
+8:12:54 Tab2 StartNav45 #typed
+8:12:54 Tab2 FinishNav45 ERR_ABORTED
+8:12:54 Tab2 StartNav46 #typed
+8:12:54 Tab2 FinishNav46
+8:12:54 Tab2 PageLoad
+8:13:56 Tab2 StartNav47 #typed
+8:13:56 Tab2 FinishNav47
+8:13:56 Tab2 PageLoad
+8:20:03 Tab2 StartNav48 #typed
+8:20:03 Tab2 FinishNav48
+8:20:03 Tab2 PageLoad
+8:20:05 Tab2 StartNav49 #typed
+8:20:05 Tab2 FinishNav49 ERR_ABORTED
+8:20:05 Tab2 StartNav50 #typed
+8:20:05 Tab2 FinishNav50
+8:20:05 Tab2 PageLoad
+8:21:30 Tab2 StartNav51 #typed
+8:21:30 Tab2 FinishNav51 ERR_ABORTED
+8:21:30 Tab2 StartNav52 #typed
+8:21:30 Tab2 FinishNav52
+8:21:30 Tab2 PageLoad
+8:21:51 Tab2 StartNav53 #typed
+8:21:51 Tab2 FinishNav53
+8:21:51 Tab2 PageLoad
+8:23:23 Tab2 StartNav54 #typed
+8:23:23 Tab2 FinishNav54
+8:23:23 Tab2 PageLoad
+8:23:29 Tab2 StartNav55 #typed
+8:23:29 Tab2 FinishNav55
+8:23:29 Tab2 PageLoad
+8:32:04 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp

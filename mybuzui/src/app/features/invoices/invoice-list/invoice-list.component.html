@@ -1,0 +1,129 @@
+<div class="invoice-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Invoices</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search invoices..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select
+              [options]="statusOptions"
+              [(ngModel)]="selectedStatus"
+              placeholder="Filter by Status"
+              (onChange)="onStatusFilter()"
+              [showClear]="true"
+            ></p-select>
+            <p-button
+              label="Overdue"
+              icon="pi pi-exclamation-triangle"
+              severity="danger"
+              (onClick)="loadOverdue()"
+            ></p-button>
+            <p-button
+              label="New Invoice"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading invoices...</p>
+      } @else {
+        <p-table
+          [value]="invoices"
+          [paginator]="true"
+          [rows]="10"
+          [rowsPerPageOptions]="[10, 20, 50]"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Invoice Number</th>
+              <th>Subject</th>
+              <th>Invoice Date</th>
+              <th>Due Date</th>
+              <th>Total Amount</th>
+              <th>Paid</th>
+              <th>Balance</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-invoice>
+            <tr [class.overdue]="isOverdue(invoice)">
+              <td>
+                <a [routerLink]="['/invoices', invoice.id]" class="invoice-link">
+                  {{ invoice.invoiceNumber }}
+                </a>
+              </td>
+              <td>{{ invoice.subject || '-' }}</td>
+              <td>{{ invoice.invoiceDate | date:'shortDate' }}</td>
+              <td>{{ invoice.dueDate ? (invoice.dueDate | date:'shortDate') : '-' }}</td>
+              <td>$ {{ invoice.totalAmount?.toLocaleString() || '0' }}</td>
+              <td>$ {{ invoice.paidAmount?.toLocaleString() || '0' }}</td>
+              <td>
+                <span [class.overdue-text]="isOverdue(invoice)">
+                  $ {{ invoice.balanceDue?.toLocaleString() || '0' }}
+                </span>
+              </td>
+              <td>
+                <p-tag [value]="invoice.status || 'Draft'" [severity]="getStatusSeverity(invoice.status)"></p-tag>
+              </td>
+              <td>
+                <p-button
+                  icon="pi pi-pencil"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editInvoice(invoice)"
+                  pTooltip="Edit"
+                ></p-button>
+                <p-button
+                  icon="pi pi-trash"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="confirmDelete(invoice)"
+                  pTooltip="Delete"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="9" class="text-center">No invoices found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="selectedInvoice ? 'Edit Invoice' : 'Create Invoice'"
+    [modal]="true"
+    [style]="{width: '90vw', maxWidth: '1200px'}"
+    [maximizable]="true"
+    (onHide)="resetForm()"
+  >
+    <app-invoice-form
+      [invoice]="selectedInvoice"
+      (saved)="onInvoiceSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-invoice-form>
+  </p-dialog>
+</div>

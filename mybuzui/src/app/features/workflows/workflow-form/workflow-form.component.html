@@ -1,0 +1,212 @@
+<p-toast></p-toast>
+<form [formGroup]="workflowForm" (ngSubmit)="onSubmit()">
+  <div class="form-sections">
+    <!-- Basic Information -->
+    <div class="form-section">
+      <h3>Basic Information</h3>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="name" class="form-label">Workflow Name *</label>
+          <input
+            id="name"
+            type="text"
+            pInputText
+            formControlName="name"
+            placeholder="Enter workflow name"
+          />
+          @if (workflowForm.get('name')?.invalid && workflowForm.get('name')?.touched) {
+            <small class="p-error">Workflow name is required</small>
+          }
+        </div>
+
+        <div class="form-group full-width">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            id="description"
+            pInputTextarea
+            formControlName="description"
+            rows="3"
+            placeholder="Enter description"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="entityType" class="form-label">Entity Type *</label>
+          <p-select
+            id="entityType"
+            formControlName="entityType"
+            [options]="entityTypeOptions"
+            placeholder="Select entity type"
+            styleClass="w-full"
+          ></p-select>
+        </div>
+
+        <div class="form-group">
+          <label for="triggerType" class="form-label">Trigger Type *</label>
+          <p-select
+            id="triggerType"
+            formControlName="triggerType"
+            [options]="triggerTypeOptions"
+            placeholder="Select trigger type"
+            styleClass="w-full"
+          ></p-select>
+        </div>
+
+        <div class="form-group">
+          <label for="triggerField" class="form-label">Trigger Field</label>
+          <input
+            id="triggerField"
+            type="text"
+            pInputText
+            formControlName="triggerField"
+            placeholder="Enter trigger field"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="triggerValue" class="form-label">Trigger Value</label>
+          <input
+            id="triggerValue"
+            type="text"
+            pInputText
+            formControlName="triggerValue"
+            placeholder="Enter trigger value"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="status" class="form-label">Status</label>
+          <p-select
+            id="status"
+            formControlName="status"
+            [options]="statusOptions"
+            placeholder="Select status"
+            styleClass="w-full"
+          ></p-select>
+        </div>
+
+        <div class="form-group">
+          <p-checkbox
+            formControlName="isActive"
+            label="Active"
+          ></p-checkbox>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workflow Rules -->
+    <div class="form-section">
+      <h3>Workflow Rules</h3>
+      <div class="rules-header">
+        <p-button
+          label="Add Rule"
+          icon="pi pi-plus"
+          (onClick)="addRule()"
+        ></p-button>
+      </div>
+      <p-accordion>
+        @for (rule of rulesArray.controls; track rule; let i = $index) {
+          <p-accordionpanel>
+            <ng-template pTemplate="header">
+              Rule {{ i + 1 }}
+            </ng-template>
+            <div [formGroup]="$any(rule)" class="rule-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Action Type *</label>
+                  <p-select
+                    formControlName="actionType"
+                    [options]="actionTypeOptions"
+                    placeholder="Select action"
+                    styleClass="w-full"
+                  ></p-select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Action Config (JSON)</label>
+                  <textarea
+                    pInputTextarea
+                    formControlName="actionConfig"
+                    rows="3"
+                    placeholder='{"field": "value"}'
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Condition Field</label>
+                  <input
+                    type="text"
+                    pInputText
+                    formControlName="conditionField"
+                    placeholder="Field name"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Condition Operator</label>
+                  <p-select
+                    formControlName="conditionOperator"
+                    [options]="conditionOperatorOptions"
+                    placeholder="Select operator"
+                    styleClass="w-full"
+                  ></p-select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Condition Value</label>
+                  <input
+                    type="text"
+                    pInputText
+                    formControlName="conditionValue"
+                    placeholder="Value to compare"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Sort Order</label>
+                  <input
+                    type="number"
+                    pInputText
+                    formControlName="sortOrder"
+                    placeholder="0"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <p-checkbox
+                    formControlName="isActive"
+                    label="Active"
+                  ></p-checkbox>
+                </div>
+
+                <div class="form-group full-width">
+                  <p-button
+                    label="Remove Rule"
+                    icon="pi pi-trash"
+                    severity="danger"
+                    (onClick)="removeRule(i)"
+                  ></p-button>
+                </div>
+              </div>
+            </div>
+          </p-accordionpanel>
+        }
+      </p-accordion>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <p-button
+      type="button"
+      label="Cancel"
+      severity="secondary"
+      (onClick)="onCancel()"
+    ></p-button>
+    <p-button
+      type="submit"
+      label="Save"
+      [loading]="loading"
+      [disabled]="workflowForm.invalid"
+    ></p-button>
+  </div>
+</form>

@@ -1,0 +1,86 @@
+<div class="two-factor-setup-container">
+  <div class="card">
+    <h2>Two-Factor Authentication Setup</h2>
+
+    <div *ngIf="step === 'setup'" class="setup-step">
+      <p>Click the button below to start setting up two-factor authentication.</p>
+      <p-button 
+        label="Start Setup" 
+        icon="pi pi-shield" 
+        (onClick)="loadSetup()"
+        [loading]="loading">
+      </p-button>
+    </div>
+
+    <div *ngIf="step === 'verify' && setup as currentSetup" class="verify-step">
+      <h3>Step 1: Scan QR Code</h3>
+      <p>Scan this QR code with your authenticator app (Google Authenticator, Authy, etc.)</p>
+      
+      <div class="qr-code-container">
+        <img [src]="currentSetup.qrCodeUrl" alt="QR Code" class="qr-code" />
+      </div>
+
+      <p class="manual-entry">
+        <strong>Or enter this key manually:</strong><br>
+        <code>{{ currentSetup.manualEntryKey }}</code>
+      </p>
+
+      <h3>Step 2: Verify Setup</h3>
+      <p>Enter the 6-digit code from your authenticator app to verify and enable 2FA:</p>
+      
+      <div class="form-group">
+        <label for="verificationCode">Verification Code</label>
+        <input 
+          pInputText 
+          id="verificationCode"
+          [(ngModel)]="verificationCode"
+          placeholder="000000"
+          maxlength="6"
+          class="verification-input" />
+      </div>
+
+      <div class="button-group">
+        <p-button 
+          label="Verify & Enable" 
+          icon="pi pi-check" 
+          (onClick)="verifyAndEnable()"
+          [loading]="loading"
+          [disabled]="!verificationCode || verificationCode.length !== 6">
+        </p-button>
+        <p-button 
+          label="Cancel" 
+          icon="pi pi-times" 
+          severity="secondary"
+          (onClick)="goBack()">
+        </p-button>
+      </div>
+
+      <div class="backup-codes-section">
+        <h4>Backup Codes</h4>
+        <p>Save these backup codes in a safe place. You can use them to access your account if you lose your device.</p>
+        <div class="backup-codes">
+          <code *ngFor="let code of currentSetup.backupCodes">{{ code }}</code>
+        </div>
+        <p-button 
+          label="Download Backup Codes" 
+          icon="pi pi-download" 
+          severity="secondary"
+          (onClick)="downloadBackupCodes()">
+        </p-button>
+      </div>
+    </div>
+
+    <div *ngIf="step === 'complete'" class="complete-step">
+      <i class="pi pi-check-circle success-icon"></i>
+      <h3>Two-Factor Authentication Enabled</h3>
+      <p>Your account is now protected with two-factor authentication.</p>
+      <p-button 
+        label="Go to Security Settings" 
+        icon="pi pi-arrow-left" 
+        (onClick)="goBack()">
+      </p-button>
+    </div>
+  </div>
+</div>
+
+

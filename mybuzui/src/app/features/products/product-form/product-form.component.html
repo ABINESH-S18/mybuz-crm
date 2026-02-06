@@ -1,0 +1,224 @@
+<p-toast></p-toast>
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+  <div class="form-grid">
+    <div class="form-group full-width">
+      <label for="name" class="form-label">Product Name *</label>
+      <input
+        id="name"
+        type="text"
+        pInputText
+        formControlName="name"
+        placeholder="Enter product name"
+      />
+      @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
+        <small class="p-error">Product name is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="productCode" class="form-label">Product Code (SKU)</label>
+      <input
+        id="productCode"
+        type="text"
+        pInputText
+        formControlName="productCode"
+        placeholder="Enter product code"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="type" class="form-label">Type</label>
+      <p-select
+        id="type"
+        formControlName="type"
+        [options]="typeOptions"
+        placeholder="Select type"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="category" class="form-label">Category</label>
+      <input
+        id="category"
+        type="text"
+        pInputText
+        formControlName="category"
+        placeholder="Enter category"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="unitPrice" class="form-label">Unit Price *</label>
+      <p-inputNumber
+        id="unitPrice"
+        formControlName="unitPrice"
+        mode="decimal"
+        [min]="0"
+        [maxFractionDigits]="2"
+        placeholder="Enter unit price"
+        styleClass="w-full"
+      ></p-inputNumber>
+      @if (productForm.get('unitPrice')?.invalid && productForm.get('unitPrice')?.touched) {
+        <small class="p-error">Unit price is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="costPrice" class="form-label">Cost Price</label>
+      <p-inputNumber
+        id="costPrice"
+        formControlName="costPrice"
+        mode="decimal"
+        [min]="0"
+        [maxFractionDigits]="2"
+        placeholder="Enter cost price"
+        styleClass="w-full"
+      ></p-inputNumber>
+    </div>
+
+    <div class="form-group">
+      <label for="quantityInStock" class="form-label">Quantity in Stock</label>
+      <p-inputNumber
+        id="quantityInStock"
+        formControlName="quantityInStock"
+        [min]="0"
+        placeholder="Enter quantity"
+        styleClass="w-full"
+      ></p-inputNumber>
+    </div>
+
+    <div class="form-group">
+      <label for="reorderLevel" class="form-label">Reorder Level</label>
+      <p-inputNumber
+        id="reorderLevel"
+        formControlName="reorderLevel"
+        [min]="0"
+        placeholder="Enter reorder level"
+        styleClass="w-full"
+      ></p-inputNumber>
+    </div>
+
+    <div class="form-group">
+      <label for="status" class="form-label">Status</label>
+      <p-select
+        id="status"
+        formControlName="status"
+        [options]="statusOptions"
+        placeholder="Select status"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="taxRate" class="form-label">Tax Rate (%)</label>
+      <p-inputNumber
+        id="taxRate"
+        formControlName="taxRate"
+        mode="decimal"
+        [min]="0"
+        [max]="100"
+        [maxFractionDigits]="2"
+        placeholder="Enter tax rate"
+        styleClass="w-full"
+      ></p-inputNumber>
+    </div>
+
+    <div class="form-group">
+      <p-checkbox
+        formControlName="taxable"
+        label="Taxable"
+      ></p-checkbox>
+    </div>
+
+    <div class="form-group">
+      <p-checkbox
+        formControlName="isActive"
+        label="Active"
+      ></p-checkbox>
+    </div>
+
+    <div class="form-group">
+      <label for="manufacturer" class="form-label">Manufacturer</label>
+      <input
+        id="manufacturer"
+        type="text"
+        pInputText
+        formControlName="manufacturer"
+        placeholder="Enter manufacturer"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="vendor" class="form-label">Vendor</label>
+      <input
+        id="vendor"
+        type="text"
+        pInputText
+        formControlName="vendor"
+        placeholder="Enter vendor"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="weight" class="form-label">Weight</label>
+      <p-inputNumber
+        id="weight"
+        formControlName="weight"
+        mode="decimal"
+        [min]="0"
+        [maxFractionDigits]="2"
+        placeholder="Enter weight"
+        styleClass="w-full"
+      ></p-inputNumber>
+    </div>
+
+    <div class="form-group">
+      <label for="weightUnit" class="form-label">Weight Unit</label>
+      <p-select
+        id="weightUnit"
+        formControlName="weightUnit"
+        [options]="weightUnitOptions"
+        placeholder="Select unit"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        id="description"
+        pInputTextarea
+        formControlName="description"
+        rows="3"
+        placeholder="Enter description"
+      ></textarea>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="imageUrl" class="form-label">Image URL</label>
+      <input
+        id="imageUrl"
+        type="text"
+        pInputText
+        formControlName="imageUrl"
+        placeholder="Enter image URL"
+      />
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <p-button
+      type="button"
+      label="Cancel"
+      severity="secondary"
+      (onClick)="onCancel()"
+    ></p-button>
+    <p-button
+      type="submit"
+      label="Save"
+      [loading]="loading"
+      [disabled]="productForm.invalid"
+    ></p-button>
+  </div>
+</form>

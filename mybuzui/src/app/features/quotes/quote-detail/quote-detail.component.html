@@ -1,0 +1,112 @@
+<div class="quote-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+      <p>Loading quote...</p>
+    } @else if (quote) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <div>
+              <h2>{{ quote.quoteNumber }}</h2>
+              <div class="quote-meta">
+                <p-tag [value]="quote.status || 'Draft'" [severity]="getStatusSeverity(quote.status)"></p-tag>
+                <span class="meta-item">Subject: {{ quote.subject || '-' }}</span>
+              </div>
+            </div>
+            <div class="header-actions">
+              <p-button 
+                label="Edit" 
+                icon="pi pi-pencil"
+                (onClick)="editQuote()"
+              ></p-button>
+              <p-button 
+                label="Back" 
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                routerLink="/quotes"
+              ></p-button>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-tabs>
+          <p-tabpanel header="Overview">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Quote Number</label>
+                <p>{{ quote.quoteNumber }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Status</label>
+                <p-tag [value]="quote.status || 'Draft'" [severity]="getStatusSeverity(quote.status)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Quote Date</label>
+                <p>{{ quote.quoteDate | date:'shortDate' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Expiration Date</label>
+              <p>{{ quote.expirationDate ? (quote.expirationDate | date:'shortDate') : '-' }}</p>
+              </div>
+              <div class="detail-item full-width">
+                <label>Description</label>
+                <p>{{ quote.description || '-' }}</p>
+              </div>
+            </div>
+          </p-tabpanel>
+
+          <p-tabpanel header="Line Items">
+            <p-table [value]="quote.lineItems || []">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Product</th>
+                  <th>Description</th>
+                  <th>Quantity</th>
+                  <th>Unit Price</th>
+                  <th>Discount %</th>
+                  <th>Tax Rate %</th>
+                  <th>Line Total</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-item>
+                <tr>
+                  <td>{{ item.productName || '-' }}</td>
+                  <td>{{ item.description || '-' }}</td>
+                  <td>{{ item.quantity }}</td>
+                  <td>$ {{ item.unitPrice | number:'1.2-2' }}</td>
+                  <td>{{ item.discountPercent || 0 }}%</td>
+                  <td>{{ item.taxRate || 0 }}%</td>
+                  <td><strong>$ {{ item.lineTotal | number:'1.2-2' }}</strong></td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="footer">
+                <tr>
+                  <td colspan="6" class="text-right"><strong>Subtotal:</strong></td>
+                  <td><strong>$ {{ quote.subtotal | number:'1.2-2' }}</strong></td>
+                </tr>
+                <tr>
+                  <td colspan="6" class="text-right"><strong>Tax:</strong></td>
+                  <td><strong>$ {{ quote.taxAmount | number:'1.2-2' }}</strong></td>
+                </tr>
+                <tr>
+                  <td colspan="6" class="text-right"><strong>Discount:</strong></td>
+                  <td><strong>$ {{ quote.discountAmount | number:'1.2-2' }}</strong></td>
+                </tr>
+                <tr>
+                  <td colspan="6" class="text-right"><strong>Total:</strong></td>
+                  <td><strong class="total-amount">$ {{ quote.totalAmount | number:'1.2-2' }}</strong></td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </p-tabpanel>
+        </p-tabs>
+      </p-card>
+    } @else {
+      <p-card>
+        <p>Quote not found</p>
+        <p-button label="Back to Quotes" routerLink="/quotes"></p-button>
+      </p-card>
+    }
+  </div>
+</div>

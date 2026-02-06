@@ -1,0 +1,156 @@
+<div class="integration-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+      <p>Loading integration...</p>
+    } @else if (integration) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <div>
+              <h2>{{ integration.name }}</h2>
+              <div class="integration-meta">
+                <p-tag [value]="integration.status || 'Pending'" [severity]="getStatusSeverity(integration.status)"></p-tag>
+                <p-tag [value]="integration.integrationType" severity="info"></p-tag>
+                @if (integration.provider) {
+                  <p-tag [value]="integration.provider" severity="secondary"></p-tag>
+                }
+              </div>
+            </div>
+            <div class="header-actions">
+              <p-button
+                label="Test Connection"
+                icon="pi pi-refresh"
+                [loading]="testing"
+                (onClick)="testConnection()"
+              ></p-button>
+              <p-button
+                label="Edit"
+                icon="pi pi-pencil"
+                (onClick)="editIntegration()"
+              ></p-button>
+              <p-button
+                label="Back"
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                routerLink="/integrations"
+              ></p-button>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-tabView>
+          <p-tabpanel header="Overview">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Name</label>
+                <p>{{ integration.name }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Status</label>
+                <p-tag [value]="integration.status || 'Pending'" [severity]="getStatusSeverity(integration.status)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Integration Type</label>
+                <p-tag [value]="integration.integrationType" severity="info"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Provider</label>
+                <p>{{ integration.provider || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Base URL</label>
+                <p>{{ integration.baseUrl || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Auth Type</label>
+                <p>{{ integration.authType || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Sync Frequency</label>
+                <p>{{ integration.syncFrequency || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Active</label>
+                <p>{{ integration.isActive ? 'Yes' : 'No' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Last Sync</label>
+              <p>{{ integration.lastSyncAt ? (integration.lastSyncAt | date:'short') : '-' }}</p>
+              </div>
+              <div class="detail-item full-width">
+                <label>Description</label>
+                <p>{{ integration.description || '-' }}</p>
+              </div>
+              @if (integration.errorMessage) {
+                <div class="detail-item full-width">
+                  <label>Error Message</label>
+                  <p class="error-message">{{ integration.errorMessage }}</p>
+                </div>
+              }
+            </div>
+          </p-tabpanel>
+
+          <p-tabpanel header="Logs">
+            @if (logsLoading) {
+              <p>Loading logs...</p>
+            } @else {
+              <p-table [value]="logs" [paginator]="true" [rows]="20">
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th>Time</th>
+                    <th>Type</th>
+                    <th>Direction</th>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Status</th>
+                    <th>Duration</th>
+                    <th>Actions</th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-log>
+                  <tr>
+                    <td>{{ log.createdAt | date:'short' }}</td>
+                    <td>
+                      <p-tag [value]="log.logType" [severity]="getLogTypeSeverity(log.logType)"></p-tag>
+                    </td>
+                    <td>{{ log.direction || '-' }}</td>
+                    <td>{{ log.method || '-' }}</td>
+                    <td>{{ log.endpoint || '-' }}</td>
+                    <td>
+                      @if (log.statusCode) {
+                        <p-tag [value]="log.statusCode.toString()" [severity]="getStatusCodeSeverity(log.statusCode)"></p-tag>
+                      } @else {
+                        -
+                      }
+                    </td>
+                    <td>{{ log.durationMs ? log.durationMs + 'ms' : '-' }}</td>
+                    <td>
+                      <p-button
+                        icon="pi pi-eye"
+                        [rounded]="true"
+                        [text]="true"
+                        (onClick)="viewLogDetails(log)"
+                        pTooltip="View Details"
+                      ></p-button>
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="8" class="text-center">No logs found</td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            }
+          </p-tabpanel>
+        </p-tabView>
+      </p-card>
+    } @else {
+      <p-card>
+        <p>Integration not found</p>
+        <p-button label="Back to Integrations" routerLink="/integrations"></p-button>
+      </p-card>
+    }
+  </div>
+</div>

@@ -1,0 +1,286 @@
+<div class="sla-definition-form-container">
+  <p-toast></p-toast>
+  <form class="sla-definition-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">SLA Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          pInputText 
+          [(ngModel)]="definitionForm.name"
+          placeholder="Enter SLA name"
+          name="name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="entityType">Entity Type *</label>
+        <p-select 
+          id="entityType"
+          [options]="entityTypeOptions" 
+          [(ngModel)]="definitionForm.entityType"
+          placeholder="Select Entity Type"
+          name="entityType"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="priority">Priority</label>
+        <p-select 
+          id="priority"
+          [options]="priorityOptions" 
+          [(ngModel)]="definitionForm.priority"
+          placeholder="Select Priority"
+          [showClear]="true"
+          name="priority"
+        ></p-select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="caseType">Case Type</label>
+        <input 
+          type="text" 
+          id="caseType" 
+          pInputText 
+          [(ngModel)]="definitionForm.caseType"
+          placeholder="Enter case type"
+          name="caseType"
+        />
+      </div>
+      <div class="form-group">
+        <label for="firstResponseTimeMinutes">First Response Time (minutes) *</label>
+        <p-inputNumber 
+          id="firstResponseTimeMinutes"
+          [(ngModel)]="definitionForm.firstResponseTimeMinutes"
+          [min]="1"
+          [showButtons]="true"
+          name="firstResponseTimeMinutes"
+        ></p-inputNumber>
+      </div>
+      <div class="form-group">
+        <label for="resolutionTimeMinutes">Resolution Time (minutes) *</label>
+        <p-inputNumber 
+          id="resolutionTimeMinutes"
+          [(ngModel)]="definitionForm.resolutionTimeMinutes"
+          [min]="1"
+          [showButtons]="true"
+          name="resolutionTimeMinutes"
+        ></p-inputNumber>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full-width">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          pInputTextarea 
+          [(ngModel)]="definitionForm.description"
+          rows="3"
+          placeholder="Enter SLA description"
+          name="description"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="businessHoursOnly">Business Hours Only</label>
+        <p-checkbox 
+          id="businessHoursOnly"
+          [(ngModel)]="definitionForm.businessHoursOnly"
+          [binary]="true"
+          name="businessHoursOnly"
+        ></p-checkbox>
+      </div>
+      <div class="form-group">
+        <label for="timezone">Timezone</label>
+        <input 
+          type="text" 
+          id="timezone" 
+          pInputText 
+          [(ngModel)]="definitionForm.timezone"
+          placeholder="e.g., America/New_York"
+          name="timezone"
+        />
+      </div>
+      <div class="form-group">
+        <label for="isActive">Active</label>
+        <p-checkbox 
+          id="isActive"
+          [(ngModel)]="definitionForm.isActive"
+          [binary]="true"
+          name="isActive"
+        ></p-checkbox>
+      </div>
+    </div>
+
+    <!-- Escalation Rules Section -->
+    <div class="escalation-rules-section">
+      <div class="section-header">
+        <h3>Escalation Rules</h3>
+        <p-button 
+          label="Add Escalation Rule" 
+          icon="pi pi-plus" 
+          (onClick)="addEscalationRule()"
+        ></p-button>
+      </div>
+
+      @if (escalationRules.length > 0) {
+        <p-table [value]="escalationRules">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Level</th>
+              <th>Trigger Time (min)</th>
+              <th>Escalation Type</th>
+              <th>Escalate To User</th>
+              <th>Escalate To Role</th>
+              <th>Active</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-rule>
+            <tr>
+              <td>{{ rule.escalationLevel }}</td>
+              <td>{{ rule.triggerTimeMinutes }}</td>
+              <td>{{ rule.escalationType }}</td>
+              <td>{{ rule.escalateToUserId || '-' }}</td>
+              <td>{{ rule.escalateToRole || '-' }}</td>
+              <td>
+                @if (rule.isActive) {
+                  <i class="pi pi-check-circle text-green-500"></i>
+                } @else {
+                  <span class="text-muted">-</span>
+                }
+              </td>
+              <td>
+                <p-button 
+                  icon="pi pi-pencil" 
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editEscalationRule(rule)"
+                ></p-button>
+                <p-button 
+                  icon="pi pi-trash" 
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="removeEscalationRule(rule)"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      } @else {
+        <p class="no-rules">No escalation rules. Click "Add Escalation Rule" to add one.</p>
+      }
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="cancel()"
+      ></p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="save()"
+      ></p-button>
+    </div>
+  </form>
+
+  <!-- Escalation Rule Dialog -->
+  <p-dialog 
+    [(visible)]="showEscalationDialog" 
+    [header]="selectedRule ? 'Edit Escalation Rule' : 'Add Escalation Rule'"
+    [modal]="true"
+    [style]="{width: '600px'}"
+  >
+    <div class="escalation-rule-dialog">
+      <div class="form-group">
+        <label for="escalationLevel">Escalation Level *</label>
+        <p-inputNumber 
+          id="escalationLevel"
+          [(ngModel)]="ruleForm.escalationLevel"
+          [min]="1"
+          [showButtons]="true"
+        ></p-inputNumber>
+      </div>
+      <div class="form-group">
+        <label for="triggerTimeMinutes">Trigger Time (minutes) *</label>
+        <p-inputNumber 
+          id="triggerTimeMinutes"
+          [(ngModel)]="ruleForm.triggerTimeMinutes"
+          [min]="0"
+          [showButtons]="true"
+        ></p-inputNumber>
+      </div>
+      <div class="form-group">
+        <label for="escalationType">Escalation Type *</label>
+        <p-select 
+          id="escalationType"
+          [options]="escalationTypeOptions" 
+          [(ngModel)]="ruleForm.escalationType"
+          placeholder="Select Escalation Type"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="escalateToUserId">Escalate To User ID</label>
+        <input 
+          type="text" 
+          id="escalateToUserId" 
+          pInputText 
+          [(ngModel)]="ruleForm.escalateToUserId"
+          placeholder="Enter User ID"
+        />
+      </div>
+      <div class="form-group">
+        <label for="escalateToRole">Escalate To Role</label>
+        <input 
+          type="text" 
+          id="escalateToRole" 
+          pInputText 
+          [(ngModel)]="ruleForm.escalateToRole"
+          placeholder="Enter Role"
+        />
+      </div>
+      <div class="form-group">
+        <label for="notificationTemplate">Notification Template</label>
+        <textarea 
+          id="notificationTemplate" 
+          pInputTextarea 
+          [(ngModel)]="ruleForm.notificationTemplate"
+          rows="3"
+          placeholder="Enter notification template"
+        ></textarea>
+      </div>
+      <div class="form-group">
+        <label for="isActive">Active</label>
+        <p-checkbox 
+          id="isActive"
+          [(ngModel)]="ruleForm.isActive"
+          [binary]="true"
+        ></p-checkbox>
+      </div>
+      <div class="dialog-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showEscalationDialog = false; resetRuleForm()"
+        ></p-button>
+        <p-button 
+          label="Save" 
+          (onClick)="saveEscalationRule()"
+          [disabled]="!ruleForm.escalationLevel || !ruleForm.triggerTimeMinutes || !ruleForm.escalationType"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+</div>
+
+

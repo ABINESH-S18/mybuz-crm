@@ -1,0 +1,11 @@
+<ng-container *ngIf="isAuthed; else publicShell">
+  <app-shell></app-shell>
+</ng-container>
+
+<ng-template #publicShell>
+  <div class="app-container">
+    <app-offline-indicator></app-offline-indicator>
+    <app-pwa-install-prompt></app-pwa-install-prompt>
+    <router-outlet></router-outlet>
+  </div>
+</ng-template>

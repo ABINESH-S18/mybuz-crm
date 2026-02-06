@@ -1,0 +1,73 @@
+<div class="pipeline-container">
+  <p-toast></p-toast>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Sales Pipeline</h2>
+          <div class="header-actions">
+            <p-button
+              label="List View"
+              icon="pi pi-list"
+              severity="secondary"
+              routerLink="/opportunities"
+            ></p-button>
+            <p-button
+              label="New Opportunity"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading pipeline...</p>
+      } @else {
+        <div class="pipeline-kanban">
+          @for (stage of salesStages; track stage) {
+            <div class="kanban-column">
+              <div class="kanban-header">
+                <h3>{{ stage }}</h3>
+                <p-tag [value]="getStageCount(stage).toString()" severity="info"></p-tag>
+              </div>
+              <div class="kanban-body">
+                @for (opportunity of getOpportunitiesByStage(stage); track opportunity.id) {
+                  <div class="kanban-card" (click)="viewOpportunity(opportunity)" title="Click to view details">
+                    <div class="card-header">
+                      <h4>{{ opportunity.name }}</h4>
+                    </div>
+                    <div class="card-body">
+                      <p class="amount">$ {{ opportunity.amount?.toLocaleString() || '0' }}</p>
+                      <p class="probability">{{ opportunity.probability || 0 }}% probability</p>
+                      @if (opportunity.dateClosed) {
+                        <p class="close-date">Close: {{ opportunity.dateClosed | date:'shortDate' }}</p>
+                      }
+                      @if (opportunity.accountId) {
+                        <p class="account-info">Account Linked</p>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </p-card>
+  </div>
+
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    header="Create Opportunity"
+    [modal]="true"
+    [style]="{width: '700px'}"
+    (onHide)="resetForm()"
+  >
+    <app-opportunity-form
+      [opportunity]="null"
+      (saved)="onOpportunitySaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-opportunity-form>
+  </p-dialog>
+</div>

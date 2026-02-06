@@ -1,0 +1,128 @@
+<div class="sla-definition-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>SLA Definitions</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input 
+                type="text" 
+                pInputText 
+                placeholder="Search SLA definitions..." 
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select 
+              [options]="entityTypeOptions" 
+              [(ngModel)]="selectedEntityType"
+              placeholder="Filter by Entity Type"
+              (onChange)="onEntityTypeFilter()"
+              [showClear]="true"
+            ></p-select>
+            <p-button 
+              label="New SLA Definition" 
+              icon="pi pi-plus" 
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading SLA definitions...</p>
+      } @else {
+        <p-table 
+          [value]="definitions" 
+          [paginator]="true" 
+          [rows]="10" 
+          [rowsPerPageOptions]="[10, 20, 50]"
+          [sortMode]="'multiple'"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th pSortableColumn="name">Name <p-sortIcon field="name"></p-sortIcon></th>
+              <th>Entity Type</th>
+              <th>Priority</th>
+              <th>Case Type</th>
+              <th>First Response</th>
+              <th>Resolution</th>
+              <th>Business Hours</th>
+              <th>Status</th>
+              <th>Escalation Rules</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-definition>
+            <tr>
+              <td>
+                <a [routerLink]="['/sla/definitions', definition.id]" class="sla-link">
+                  <strong>{{ definition.name }}</strong>
+                </a>
+              </td>
+              <td>
+                <p-tag [value]="definition.entityType" [severity]="getEntityTypeSeverity(definition.entityType)"></p-tag>
+              </td>
+              <td>{{ definition.priority || '-' }}</td>
+              <td>{{ definition.caseType || '-' }}</td>
+              <td>{{ definition.firstResponseTimeMinutes }} min</td>
+              <td>{{ definition.resolutionTimeMinutes }} min</td>
+              <td>
+                @if (definition.businessHoursOnly) {
+                  <i class="pi pi-check-circle text-green-500"></i>
+                } @else {
+                  <span class="text-muted">-</span>
+                }
+              </td>
+              <td>
+                @if (definition.isActive) {
+                  <p-tag value="Active" severity="success"></p-tag>
+                } @else {
+                  <p-tag value="Inactive" severity="secondary"></p-tag>
+                }
+              </td>
+              <td>{{ definition.escalationRules?.length || 0 }}</td>
+              <td>
+                <p-button 
+                  icon="pi pi-pencil" 
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editDefinition(definition)"
+                  pTooltip="Edit"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="10" class="text-center">No SLA definitions found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog 
+    [(visible)]="showCreateDialog" 
+    [header]="selectedDefinition ? 'Edit SLA Definition' : 'Create SLA Definition'"
+    [modal]="true"
+    [style]="{width: '90vw', maxWidth: '1000px'}"
+    [maximizable]="true"
+    (onHide)="resetForm()"
+  >
+    <app-sla-definition-form
+      [definition]="selectedDefinition"
+      (saved)="onDefinitionSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-sla-definition-form>
+  </p-dialog>
+</div>
+
+

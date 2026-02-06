@@ -1,0 +1,232 @@
+<div class="quote-to-cash-workflow-container">
+  <p-toast></p-toast>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Quote-to-Cash Workflow</h2>
+        </div>
+      </ng-template>
+
+      <p-tabs>
+        <p-tabpanel header="Quote to Order">
+          <div class="workflow-section">
+            <div class="workflow-description">
+              <h3>Convert Quote to Order</h3>
+              <p>Convert an accepted or approved quote into a sales order. This will create a new order with the quote's line items.</p>
+            </div>
+            <div class="workflow-actions">
+              <p-button 
+                label="Convert Quote to Order" 
+                icon="pi pi-arrow-right"
+                (onClick)="showQuoteToOrderDialog = true"
+              ></p-button>
+            </div>
+          </div>
+        </p-tabpanel>
+
+        <p-tabpanel header="Order to Invoice">
+          <div class="workflow-section">
+            <div class="workflow-description">
+              <h3>Convert Order to Invoice</h3>
+              <p>Convert a processed, shipped, or delivered order into an invoice. This will create a new invoice with the order's line items.</p>
+            </div>
+            <div class="workflow-actions">
+              <p-button 
+                label="Convert Order to Invoice" 
+                icon="pi pi-arrow-right"
+                (onClick)="showOrderToInvoiceDialog = true"
+              ></p-button>
+            </div>
+          </div>
+        </p-tabpanel>
+
+        <p-tabpanel header="Quote to Invoice">
+          <div class="workflow-section">
+            <div class="workflow-description">
+              <h3>Convert Quote Directly to Invoice</h3>
+              <p>Convert an accepted or approved quote directly into an invoice, skipping the order step. This creates both an order and invoice automatically.</p>
+            </div>
+            <div class="workflow-actions">
+              <p-button 
+                label="Convert Quote to Invoice" 
+                icon="pi pi-arrow-right"
+                (onClick)="showQuoteToInvoiceDialog = true"
+              ></p-button>
+            </div>
+          </div>
+        </p-tabpanel>
+
+        <p-tabpanel header="Conversion History">
+          <div class="history-section">
+            @if (conversionHistory.length > 0) {
+              <div class="history-list">
+                @for (conversion of conversionHistory; track conversion) {
+                  <div class="history-item" [class.success]="conversion.success" [class.error]="!conversion.success">
+                    <div class="history-header">
+                      <i [class]="conversion.success ? 'pi pi-check-circle' : 'pi pi-times-circle'"></i>
+                      <span class="history-message">{{ conversion.message }}</span>
+                    </div>
+                    @if (conversion.orderId) {
+                      <div class="history-detail">
+                        <strong>Order ID:</strong> {{ conversion.orderId }}
+                      </div>
+                    }
+                    @if (conversion.invoiceId) {
+                      <div class="history-detail">
+                        <strong>Invoice ID:</strong> {{ conversion.invoiceId }}
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            } @else {
+              <p class="no-history">No conversion history. Start by converting a quote or order.</p>
+            }
+          </div>
+        </p-tabpanel>
+      </p-tabs>
+    </p-card>
+  </div>
+
+  <!-- Quote to Order Dialog -->
+  <p-dialog 
+    [(visible)]="showQuoteToOrderDialog" 
+    header="Convert Quote to Order"
+    [modal]="true"
+    [style]="{width: '500px'}"
+  >
+    <div class="conversion-dialog">
+      <div class="form-group">
+        <label for="quoteId">Quote ID *</label>
+        <input 
+          type="text" 
+          id="quoteId" 
+          pInputText 
+          [(ngModel)]="quoteId"
+          placeholder="Enter Quote ID"
+        />
+      </div>
+      <div class="form-group">
+        <label for="shippingMethod">Shipping Method</label>
+        <p-select 
+          id="shippingMethod"
+          [options]="shippingMethods" 
+          [(ngModel)]="shippingMethod"
+          placeholder="Select Shipping Method"
+          [showClear]="true"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="paymentMethod">Payment Method</label>
+        <p-select 
+          id="paymentMethod"
+          [options]="paymentMethods" 
+          [(ngModel)]="paymentMethod"
+          placeholder="Select Payment Method"
+          [showClear]="true"
+        ></p-select>
+      </div>
+      <div class="dialog-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showQuoteToOrderDialog = false; resetQuoteToOrderForm()"
+        ></p-button>
+        <p-button 
+          label="Convert" 
+          (onClick)="convertQuoteToOrder()"
+          [disabled]="!quoteId"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+
+  <!-- Order to Invoice Dialog -->
+  <p-dialog 
+    [(visible)]="showOrderToInvoiceDialog" 
+    header="Convert Order to Invoice"
+    [modal]="true"
+    [style]="{width: '500px'}"
+  >
+    <div class="conversion-dialog">
+      <div class="form-group">
+        <label for="orderId">Order ID *</label>
+        <input 
+          type="text" 
+          id="orderId" 
+          pInputText 
+          [(ngModel)]="orderId"
+          placeholder="Enter Order ID"
+        />
+      </div>
+      <div class="form-group">
+        <label for="paymentTerms">Payment Terms</label>
+        <p-select 
+          id="paymentTerms"
+          [options]="paymentTermsOptions" 
+          [(ngModel)]="paymentTerms"
+          placeholder="Select Payment Terms"
+          [showClear]="true"
+        ></p-select>
+      </div>
+      <div class="dialog-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showOrderToInvoiceDialog = false; resetOrderToInvoiceForm()"
+        ></p-button>
+        <p-button 
+          label="Convert" 
+          (onClick)="convertOrderToInvoice()"
+          [disabled]="!orderId"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+
+  <!-- Quote to Invoice Dialog -->
+  <p-dialog 
+    [(visible)]="showQuoteToInvoiceDialog" 
+    header="Convert Quote to Invoice"
+    [modal]="true"
+    [style]="{width: '500px'}"
+  >
+    <div class="conversion-dialog">
+      <div class="form-group">
+        <label for="quoteToInvoiceId">Quote ID *</label>
+        <input 
+          type="text" 
+          id="quoteToInvoiceId" 
+          pInputText 
+          [(ngModel)]="quoteToInvoiceId"
+          placeholder="Enter Quote ID"
+        />
+      </div>
+      <div class="form-group">
+        <label for="paymentTerms">Payment Terms</label>
+        <p-select 
+          id="paymentTerms"
+          [options]="paymentTermsOptions" 
+          [(ngModel)]="paymentTerms"
+          placeholder="Select Payment Terms"
+          [showClear]="true"
+        ></p-select>
+      </div>
+      <div class="dialog-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showQuoteToInvoiceDialog = false; resetQuoteToInvoiceForm()"
+        ></p-button>
+        <p-button 
+          label="Convert" 
+          (onClick)="convertQuoteToInvoice()"
+          [disabled]="!quoteToInvoiceId"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+</div>
+
+

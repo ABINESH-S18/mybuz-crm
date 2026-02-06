@@ -1,0 +1,105 @@
+<div class="dashboard-viewer-container">
+  <div *ngIf="loading" class="loading-state">
+    <i class="pi pi-spin pi-spinner"></i>
+    <p>Loading dashboard...</p>
+  </div>
+
+  <div *ngIf="dashboard && !loading" class="dashboard-content">
+    <div class="dashboard-header">
+      <div>
+        <h2>{{ dashboard.dashboardName }}</h2>
+        <p *ngIf="dashboard.description" class="description">{{ dashboard.description }}</p>
+      </div>
+      <div class="header-actions">
+        <p-button 
+          [label]="editMode ? 'View Mode' : 'Edit Mode'" 
+          [icon]="editMode ? 'pi pi-eye' : 'pi pi-pencil'"
+          severity="secondary"
+          (onClick)="toggleEditMode()">
+        </p-button>
+        <p-button 
+          label="Refresh" 
+          icon="pi pi-refresh" 
+          severity="secondary"
+          (onClick)="refreshDashboard()">
+        </p-button>
+        <p-button 
+          *ngIf="editMode"
+          label="Save Layout" 
+          icon="pi pi-save" 
+          (onClick)="saveLayout()">
+        </p-button>
+      </div>
+    </div>
+
+    <div class="widgets-grid" [class.edit-mode]="editMode">
+      <div 
+        *ngFor="let widget of dashboard.widgets" 
+        class="widget-container"
+        [style.grid-column]="'span ' + widget.width"
+        [style.grid-row]="'span ' + widget.height"
+        [class.draggable]="editMode"
+        [attr.data-widget-id]="widget.id">
+        <div class="widget-header">
+          <h3>{{ widget.widgetTitle }}</h3>
+          <div class="widget-actions" *ngIf="editMode">
+            <i class="pi pi-grip-vertical" style="cursor: move;"></i>
+            <i class="pi pi-times" (click)="removeWidget(widget)" style="cursor: pointer;"></i>
+          </div>
+        </div>
+        <div class="widget-content">
+          <div *ngIf="widget.widgetType === 'METRIC'" class="metric-widget">
+            <div class="metric-value">{{ widget.data?.['value'] || 0 }}</div>
+            <div class="metric-label">{{ widget.data?.['label'] || 'Metric' }}</div>
+            <div *ngIf="widget.data?.['change']" class="metric-change">
+              <i [class]="(widget.data?.['change'] || 0) >= 0 ? 'pi pi-arrow-up' : 'pi pi-arrow-down'"></i>
+              {{ widget.data?.['change'] ?? 0 }}%
+            </div>
+          </div>
+
+          <div *ngIf="widget.widgetType === 'CHART'" class="chart-widget">
+            <p-chart 
+              [type]="'bar'"
+              [data]="widget.data"
+              [options]="chartOptions">
+            </p-chart>
+          </div>
+
+          <div *ngIf="widget.widgetType === 'TABLE'" class="table-widget">
+            <p-table 
+              [value]="widget.data?.['rows'] || []" 
+              [paginator]="false"
+              styleClass="p-datatable-sm">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th *ngFor="let col of widget.data?.['columns']">{{ col }}</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-row>
+                <tr>
+                  <td *ngFor="let col of widget.data?.['columns']">{{ row[col] || '-' }}</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+
+          <div *ngIf="widget.widgetType === 'LIST'" class="list-widget">
+            <ul>
+              <li *ngFor="let item of widget.data?.['items']">{{ item }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="editMode" class="add-widget-button">
+        <p-button 
+          label="Add Widget" 
+          icon="pi pi-plus"
+          (onClick)="showAddWidgetDialog = true">
+        </p-button>
+      </div>
+    </div>
+  </div>
+</div>
+
+

@@ -1,0 +1,112 @@
+.pipeline-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 2rem;
+}
+
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.pipeline-kanban {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 1rem 0;
+  min-height: 600px;
+}
+
+.kanban-column {
+  min-width: 280px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.kanban-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.kanban-header h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+.kanban-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kanban-card {
+  background: white;
+  border-radius: 6px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.kanban-card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}
+
+.card-header h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #212529;
+}
+
+.card-body {
+  font-size: 0.75rem;
+}
+
+.card-body .amount {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #667eea;
+  margin: 0.25rem 0;
+}
+
+.card-body .probability {
+  color: #6c757d;
+  margin: 0.25rem 0;
+}
+
+.card-body .close-date {
+  color: #6c757d;
+  margin: 0.25rem 0;
+  font-size: 0.7rem;
+}
+
+.card-body .account-info {
+  color: #667eea;
+  margin: 0.25rem 0;
+  font-size: 0.7rem;
+  font-weight: 500;
+}

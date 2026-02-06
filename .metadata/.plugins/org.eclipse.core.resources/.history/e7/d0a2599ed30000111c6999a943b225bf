@@ -1,0 +1,112 @@
+package com.mybuz.activity.service;
+
+import com.mybuz.activity.dto.TaskTypeDTO;
+import com.mybuz.activity.model.TaskType;
+import com.mybuz.activity.repository.TaskTypeRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+@Service
+@Transactional
+public class TaskTypeService {
+    
+    private static final Logger logger = LoggerFactory.getLogger(TaskTypeService.class);
+    
+    @Autowired
+    private TaskTypeRepository taskTypeRepository;
+    
+    public List<TaskTypeDTO> findAll() {
+        return taskTypeRepository.findAll().stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
+    }
+    
+    public List<TaskTypeDTO> findActive() {
+        return taskTypeRepository.findByActiveOrderByNameAsc(true).stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
+    }
+    
+    public Optional<TaskTypeDTO> findById(UUID id) {
+        return taskTypeRepository.findById(id)
+                .map(this::convertToDTO);
+    }
+    
+    public Optional<TaskTypeDTO> findByCode(String code) {
+        return taskTypeRepository.findByCode(code)
+                .map(this::convertToDTO);
+    }
+    
+    public TaskTypeDTO create(TaskTypeDTO taskTypeDTO) {
+        logger.info("Creating task type with code: {}", taskTypeDTO.getCode());
+        
+        if (taskTypeRepository.existsByCode(taskTypeDTO.getCode())) {
+            throw new RuntimeException("Task type with code " + taskTypeDTO.getCode() + " already exists");
+        }
+        
+        TaskType taskType = convertToEntity(taskTypeDTO);
+        taskType = taskTypeRepository.save(taskType);
+        
+        logger.info("Task type created with ID: {}", taskType.getId());
+        return convertToDTO(taskType);
+    }
+    
+    public Optional<TaskTypeDTO> update(UUID id, TaskTypeDTO taskTypeDTO) {
+        return taskTypeRepository.findById(id).map(taskType -> {
+            updateEntityFromDTO(taskType, taskTypeDTO);
+            taskType = taskTypeRepository.save(taskType);
+            return convertToDTO(taskType);
+        });
+    }
+    
+    public boolean delete(UUID id) {
+        return taskTypeRepository.findById(id).map(taskType -> {
+            taskType.setActive(false);
+            taskTypeRepository.save(taskType);
+            return true;
+        }).orElse(false);
+    }
+    
+    private TaskTypeDTO convertToDTO(TaskType taskType) {
+        TaskTypeDTO dto = new TaskTypeDTO();
+        dto.setId(taskType.getId().toString());
+        dto.setCode(taskType.getCode());
+        dto.setName(taskType.getName());
+        dto.setDescription(taskType.getDescription());
+        dto.setActive(taskType.getActive());
+        dto.setDefaultPriority(taskType.getDefaultPriority());
+        dto.setDefaultSlaHours(taskType.getDefaultSlaHours());
+        dto.setDefaultReminderMinutes(taskType.getDefaultReminderMinutes());
+        dto.setRequiredSkill(taskType.getRequiredSkill());
+        dto.setDefaultActivityType(taskType.getDefaultActivityType());
+        dto.setCreatedAt(taskType.getCreatedAt());
+        dto.setUpdatedAt(taskType.getUpdatedAt());
+        return dto;
+    }
+    
+    private TaskType convertToEntity(TaskTypeDTO dto) {
+        TaskType taskType = new TaskType();
+        updateEntityFromDTO(taskType, dto);
+        return taskType;
+    }
+    
+    private void updateEntityFromDTO(TaskType taskType, TaskTypeDTO dto) {
+        if (dto.getCode() != null) taskType.setCode(dto.getCode());
+        if (dto.getName() != null) taskType.setName(dto.getName());
+        if (dto.getDescription() != null) taskType.setDescription(dto.getDescription());
+        if (dto.getActive() != null) taskType.setActive(dto.getActive());
+        if (dto.getDefaultPriority() != null) taskType.setDefaultPriority(dto.getDefaultPriority());
+        if (dto.getDefaultSlaHours() != null) taskType.setDefaultSlaHours(dto.getDefaultSlaHours());
+        if (dto.getDefaultReminderMinutes() != null) taskType.setDefaultReminderMinutes(dto.getDefaultReminderMinutes());
+        if (dto.getRequiredSkill() != null) taskType.setRequiredSkill(dto.getRequiredSkill());
+        if (dto.getDefaultActivityType() != null) taskType.setDefaultActivityType(dto.getDefaultActivityType());
+    }
+}

@@ -1,0 +1,120 @@
+<div class="commission-plan-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Commission Plans</h2>
+          <div class="header-actions">
+            <p-button 
+              label="New Plan" 
+              icon="pi pi-plus" 
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading commission plans...</p>
+      } @else {
+        <p-table 
+          [value]="plans" 
+          [paginator]="true" 
+          [rows]="10" 
+          [rowsPerPageOptions]="[10, 20, 50]"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Base Rate</th>
+              <th>Fixed Amount</th>
+              <th>Quota</th>
+              <th>Status</th>
+              <th>Valid From</th>
+              <th>Valid To</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-plan>
+            <tr>
+              <td>
+                <strong>{{ plan.name }}</strong>
+                @if (plan.description) {
+                  <br><small class="text-muted">{{ plan.description }}</small>
+                }
+              </td>
+              <td>
+                <p-tag [value]="plan.planType" [severity]="getPlanTypeSeverity(plan.planType)"></p-tag>
+              </td>
+              <td>
+                @if (plan.baseCommissionRate) {
+                  {{ plan.baseCommissionRate }}%
+                } @else {
+                  <span class="text-muted">-</span>
+                }
+              </td>
+              <td>
+                @if (plan.fixedAmount) {
+                  ${{ plan.fixedAmount.toLocaleString() }}
+                } @else {
+                  <span class="text-muted">-</span>
+                }
+              </td>
+              <td>
+                @if (plan.quotaAmount) {
+                  ${{ plan.quotaAmount.toLocaleString() }} / {{ plan.quotaPeriod || 'Period' }}
+                } @else {
+                  <span class="text-muted">-</span>
+                }
+              </td>
+              <td>
+                <p-tag 
+                  [value]="plan.isActive ? 'Active' : 'Inactive'" 
+                  [severity]="plan.isActive ? 'success' : 'secondary'"
+                ></p-tag>
+              </td>
+              <td>{{ plan.validFrom ? (plan.validFrom | date:'shortDate') : '-' }}</td>
+              <td>{{ plan.validTo ? (plan.validTo | date:'shortDate') : '-' }}</td>
+              <td>
+                <p-button 
+                  icon="pi pi-pencil" 
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editPlan(plan)"
+                  pTooltip="Edit"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="9" class="text-center">No commission plans found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog 
+    [(visible)]="showCreateDialog" 
+    [header]="selectedPlan ? 'Edit Commission Plan' : 'Create Commission Plan'"
+    [modal]="true"
+    [style]="{width: '90vw', maxWidth: '1000px'}"
+    [maximizable]="true"
+    (onHide)="resetForm()"
+  >
+    <app-commission-plan-form
+      [plan]="selectedPlan"
+      (saved)="onPlanSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-commission-plan-form>
+  </p-dialog>
+</div>
+
+

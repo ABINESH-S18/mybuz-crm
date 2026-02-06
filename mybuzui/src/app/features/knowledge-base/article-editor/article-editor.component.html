@@ -1,0 +1,141 @@
+<div class="article-editor-container">
+  <div class="card">
+    <div class="header">
+      <h2>{{ articleId ? 'Edit Article' : 'Create Article' }}</h2>
+      <div class="header-actions">
+        <p-button 
+          label="Cancel" 
+          icon="pi pi-times"
+          severity="secondary"
+          (onClick)="cancel()">
+        </p-button>
+        <p-button 
+          label="Save Draft" 
+          icon="pi pi-save"
+          [loading]="saving"
+          (onClick)="saveArticle()">
+        </p-button>
+        <input
+  pInputText
+  id="title"
+  [(ngModel)]="article.title"
+  [disabled]="isViewMode" />
+
+        <p-button 
+          label="Publish" 
+          icon="pi pi-check"
+          [loading]="saving"
+          (onClick)="publish()">
+        </p-button>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <i class="pi pi-spin pi-spinner"></i>
+      <p>Loading article...</p>
+    </div>
+
+    <div *ngIf="!loading" class="article-form">
+      <div class="form-section">
+        <div class="form-group">
+          <label for="title">Title *</label>
+          <input 
+            pInputText 
+            id="title"
+            [(ngModel)]="article.title"
+            placeholder="Enter article title" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Category</label>
+            <p-select 
+              id="category"
+              [options]="categories" 
+              [(ngModel)]="article.categoryId"
+              optionLabel="name"
+              optionValue="id"
+              placeholder="Select Category"
+              [showClear]="true">
+            </p-select>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status</label>
+            <p-select 
+              id="status"
+              [options]="statuses" 
+              [(ngModel)]="article.status"
+              placeholder="Select Status">
+            </p-select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="summary">Summary</label>
+          <textarea 
+            pInputTextarea 
+            id="summary"
+            [(ngModel)]="article.summary"
+            rows="3"
+            placeholder="Brief summary of the article">
+          </textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="content">Content *</label>
+          <textarea 
+            pInputTextarea 
+            id="content"
+            [(ngModel)]="article.content"
+            rows="15"
+            placeholder="Enter article content (HTML supported)">
+          </textarea>
+          <small>You can use HTML formatting in the content</small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tags">Tags (comma-separated)</label>
+            <input 
+              pInputText 
+              id="tags"
+              [value]="article.tags?.join(', ') || ''"
+            (input)="onTagsInput($event)"
+              placeholder="tag1, tag2, tag3" />
+          </div>
+
+          <div class="form-group">
+            <label for="isPublished">Published</label>
+            <p-toggleSwitch 
+              id="isPublished"
+              [(ngModel)]="article.isPublished">
+            </p-toggleSwitch>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="metaKeywords">Meta Keywords</label>
+          <input 
+            pInputText 
+            id="metaKeywords"
+            [(ngModel)]="article.metaKeywords"
+            placeholder="SEO keywords" />
+        </div>
+
+        <div class="form-group">
+          <label for="metaDescription">Meta Description</label>
+          <textarea 
+            pInputTextarea 
+            id="metaDescription"
+            [(ngModel)]="article.metaDescription"
+            rows="2"
+            placeholder="SEO description">
+          </textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

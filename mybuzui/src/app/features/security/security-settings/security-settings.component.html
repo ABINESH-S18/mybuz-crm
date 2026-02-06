@@ -1,0 +1,131 @@
+<div class="security-settings-container">
+  <div class="card">
+    <h2>Security Settings</h2>
+
+    <!-- Two-Factor Authentication Section -->
+    <div class="section">
+      <h3>Two-Factor Authentication</h3>
+      
+      <div *ngIf="userSecurity?.twoFactorEnabled" class="status-enabled">
+        <i class="pi pi-check-circle"></i>
+        <span>2FA is enabled ({{ userSecurity?.twoFactorMethod || '' }})</span>
+      </div>
+      
+      <div *ngIf="!userSecurity?.twoFactorEnabled" class="status-disabled">
+        <i class="pi pi-times-circle"></i>
+        <span>2FA is not enabled</span>
+      </div>
+
+      <div class="actions">
+        <p-button 
+          *ngIf="!userSecurity?.twoFactorEnabled"
+          label="Enable 2FA" 
+          icon="pi pi-shield" 
+          [routerLink]="['/security/2fa/setup', userId]">
+        </p-button>
+        
+        <div *ngIf="userSecurity?.twoFactorEnabled" class="disable-2fa">
+          <p>To disable 2FA, enter a verification code from your authenticator app:</p>
+          <div class="form-group">
+            <input 
+              pInputText 
+              [(ngModel)]="disable2FACode"
+              placeholder="000000"
+              maxlength="6"
+              class="verification-input" />
+            <p-button 
+              label="Disable 2FA" 
+              icon="pi pi-times" 
+              severity="danger"
+              (onClick)="disableTwoFactor()"
+              [loading]="disabling2FA">
+            </p-button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Password Change Section -->
+    <div class="section">
+      <h3>Change Password</h3>
+      
+      <div *ngIf="passwordPolicy" class="password-requirements">
+        <p><strong>Password Requirements:</strong></p>
+        <ul>
+          <li *ngFor="let req of getPasswordRequirements()">{{ req }}</li>
+        </ul>
+      </div>
+
+      <div class="form-group">
+        <label for="currentPassword">Current Password</label>
+        <input 
+          pInputText 
+          id="currentPassword"
+          type="password"
+          [(ngModel)]="currentPassword"
+          placeholder="Enter current password" />
+      </div>
+
+      <div class="form-group">
+        <label for="newPassword">New Password</label>
+        <input 
+          pInputText 
+          id="newPassword"
+          type="password"
+          [(ngModel)]="newPassword"
+          placeholder="Enter new password" />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm New Password</label>
+        <input 
+          pInputText 
+          id="confirmPassword"
+          type="password"
+          [(ngModel)]="confirmPassword"
+          placeholder="Confirm new password" />
+      </div>
+
+      <p-button 
+        label="Change Password" 
+        icon="pi pi-key" 
+        (onClick)="changePassword()"
+        [loading]="changingPassword">
+      </p-button>
+    </div>
+
+    <!-- Account Security Info -->
+    <div class="section" *ngIf="userSecurity">
+      <h3>Account Security Information</h3>
+      
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Last Login:</label>
+          <span>{{ userSecurity.lastLoginAt ? (userSecurity.lastLoginAt | date:'medium') : 'Never' }}</span>
+        </div>
+        
+        <div class="info-item">
+          <label>Last Login IP:</label>
+          <span>{{ userSecurity.lastLoginIp || 'N/A' }}</span>
+        </div>
+        
+        <div class="info-item">
+          <label>Password Changed:</label>
+          <span>{{ userSecurity.passwordChangedAt ? (userSecurity.passwordChangedAt | date:'medium') : 'Never' }}</span>
+        </div>
+        
+        <div class="info-item" *ngIf="userSecurity.passwordExpiresAt">
+          <label>Password Expires:</label>
+          <span>{{ userSecurity.passwordExpiresAt | date:'medium' }}</span>
+        </div>
+        
+        <div class="info-item" *ngIf="userSecurity.failedLoginAttempts && userSecurity.failedLoginAttempts > 0">
+          <label>Failed Login Attempts:</label>
+          <span class="warning">{{ userSecurity.failedLoginAttempts }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

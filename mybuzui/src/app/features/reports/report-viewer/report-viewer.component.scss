@@ -1,0 +1,124 @@
+.report-viewer-container {
+  padding: 1rem;
+
+  .card {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e0e0e0;
+
+      h2 {
+        margin: 0 0 0.5rem 0;
+        color: #333;
+      }
+
+      .description {
+        color: #666;
+        margin: 0;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+    }
+
+    .loading-state {
+      text-align: center;
+      padding: 3rem;
+      color: #999;
+
+      i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+    }
+
+    .report-content {
+      .report-summary {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 2rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 4px;
+
+        .summary-item {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+
+          label {
+            font-size: 0.875rem;
+            color: #666;
+          }
+
+          span {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #333;
+          }
+        }
+      }
+
+      .chart-container {
+        margin: 2rem 0;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 4px;
+      }
+
+      .table-container {
+        margin: 2rem 0;
+      }
+
+      .summary-container {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e0e0e0;
+
+        h3 {
+          margin-top: 0;
+          color: #333;
+        }
+
+        .summary-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+          gap: 1rem;
+
+          .summary-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+
+            label {
+              font-size: 0.875rem;
+              color: #666;
+            }
+
+            span {
+              font-size: 1.1rem;
+              font-weight: bold;
+              color: #333;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

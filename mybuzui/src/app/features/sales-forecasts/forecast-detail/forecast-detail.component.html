@@ -1,0 +1,163 @@
+<div class="forecast-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+      <p>Loading forecast...</p>
+    } @else if (forecast) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <div>
+              <h2>{{ forecast.name }}</h2>
+              <div class="forecast-meta">
+                <p-tag [value]="forecast.forecastType" [severity]="getTypeSeverity(forecast.forecastType)"></p-tag>
+                <p-tag [value]="forecast.forecastPeriod" severity="info"></p-tag>
+                <p-tag [value]="forecast.status || 'Draft'" [severity]="getStatusSeverity(forecast.status)"></p-tag>
+              </div>
+            </div>
+            <div class="header-actions">
+              <p-button 
+                label="Calculate" 
+                icon="pi pi-calculator"
+                (onClick)="calculateForecast()"
+              ></p-button>
+              <p-button 
+                label="Back" 
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                routerLink="/sales-forecasts"
+              ></p-button>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-tabs>
+          <p-tabpanel header="Overview">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Name</label>
+                <p>{{ forecast.name }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Type</label>
+                <p-tag [value]="forecast.forecastType" [severity]="getTypeSeverity(forecast.forecastType)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Period</label>
+                <p>{{ forecast.forecastPeriod }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Status</label>
+                <p-tag [value]="forecast.status || 'Draft'" [severity]="getStatusSeverity(forecast.status)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Start Date</label>
+                <p>{{ forecast.startDate | date:'shortDate' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>End Date</label>
+                <p>{{ forecast.endDate | date:'shortDate' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Territory</label>
+                <p>{{ forecast.territoryName || forecast.territoryId || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>User</label>
+                <p>{{ forecast.userName || forecast.userId || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Total Amount</label>
+                <p class="amount-large">${{ forecast.totalAmount?.toLocaleString() || '0' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Weighted Amount</label>
+                <p class="amount-large">${{ forecast.weightedAmount?.toLocaleString() || '0' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Probability</label>
+                <p>{{ forecast.probability || 0 }}%</p>
+              </div>
+            </div>
+
+            @if (forecast.description) {
+              <div class="description-section">
+                <label>Description</label>
+                <p>{{ forecast.description }}</p>
+              </div>
+            }
+          </p-tabpanel>
+
+          <p-tabpanel header="Line Items">
+            <div class="line-items-section">
+              <div class="section-header">
+                <h3>Forecast Line Items</h3>
+                <p-button 
+                  label="Add Line Item" 
+                  icon="pi pi-plus" 
+                  (onClick)="addLineItem()"
+                ></p-button>
+              </div>
+
+              @if (forecast.lineItems && forecast.lineItems.length > 0) {
+                <p-table [value]="forecast.lineItems">
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th>Product</th>
+                      <th>Quantity</th>
+                      <th>Unit Price</th>
+                      <th>Total Amount</th>
+                      <th>Probability</th>
+                      <th>Notes</th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-item>
+                    <tr>
+                      <td>{{ item.productName || item.productId || '-' }}</td>
+                      <td>{{ item.quantity }}</td>
+                      <td>${{ item.unitPrice?.toLocaleString() || '0' }}</td>
+                      <td class="amount">${{ item.totalAmount?.toLocaleString() || '0' }}</td>
+                      <td>{{ item.probability || 0 }}%</td>
+                      <td>{{ item.notes || '-' }}</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              } @else {
+                <p class="no-items">No line items found. Click "Add Line Item" to add items to this forecast.</p>
+              }
+            </div>
+          </p-tabpanel>
+
+          <p-tabpanel header="Summary">
+            @if (summary) {
+              <div class="summary-section">
+                <div class="summary-grid">
+                  <div class="summary-card">
+                    <label>Total Amount</label>
+                    <p class="summary-value">${{ summary.totalAmount?.toLocaleString() || '0' }}</p>
+                  </div>
+                  <div class="summary-card">
+                    <label>Weighted Amount</label>
+                    <p class="summary-value">${{ summary.weightedAmount?.toLocaleString() || '0' }}</p>
+                  </div>
+                  <div class="summary-card">
+                    <label>Average Probability</label>
+                    <p class="summary-value">{{ summary.averageProbability || 0 }}%</p>
+                  </div>
+                  <div class="summary-card">
+                    <label>Item Count</label>
+                    <p class="summary-value">{{ summary.itemCount || 0 }}</p>
+                  </div>
+                </div>
+              </div>
+            } @else {
+              <p class="no-items">No summary available. Click "Calculate" to generate forecast summary.</p>
+            }
+          </p-tabpanel>
+        </p-tabs>
+      </p-card>
+    }
+  </div>
+</div>
+
+

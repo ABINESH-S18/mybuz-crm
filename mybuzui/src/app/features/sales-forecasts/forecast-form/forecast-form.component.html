@@ -1,0 +1,127 @@
+<div class="forecast-form-container">
+  <p-toast></p-toast>
+  <form class="forecast-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Forecast Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          pInputText 
+          [(ngModel)]="forecastForm.name"
+          placeholder="Enter forecast name"
+          name="name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="forecastType">Forecast Type *</label>
+        <p-select 
+          id="forecastType"
+          [options]="typeOptions" 
+          [(ngModel)]="forecastForm.forecastType"
+          placeholder="Select Type"
+          name="forecastType"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="forecastPeriod">Forecast Period *</label>
+        <p-select 
+          id="forecastPeriod"
+          [options]="periodOptions" 
+          [(ngModel)]="forecastForm.forecastPeriod"
+          placeholder="Select Period"
+          name="forecastPeriod"
+        ></p-select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="startDate">Start Date *</label>
+        <p-datepicker 
+          id="startDate"
+          [(ngModel)]="startDate"
+          dateFormat="yy-mm-dd"
+          [showIcon]="true"
+          name="startDate"
+        ></p-datepicker>
+      </div>
+      <div class="form-group">
+        <label for="endDate">End Date *</label>
+        <p-datepicker 
+          id="endDate"
+          [(ngModel)]="endDate"
+          dateFormat="yy-mm-dd"
+          [showIcon]="true"
+          name="endDate"
+        ></p-datepicker>
+      </div>
+      <div class="form-group">
+        <label for="status">Status *</label>
+        <p-select 
+          id="status"
+          [options]="statusOptions" 
+          [(ngModel)]="forecastForm.status"
+          placeholder="Select Status"
+          name="status"
+        ></p-select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full-width">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          pInputTextarea 
+          [(ngModel)]="forecastForm.description"
+          rows="3"
+          placeholder="Enter forecast description"
+          name="description"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="territoryId">Territory ID</label>
+        <input 
+          type="text" 
+          id="territoryId" 
+          pInputText 
+          [(ngModel)]="forecastForm.territoryId"
+          placeholder="Enter Territory ID"
+          name="territoryId"
+        />
+      </div>
+      <div class="form-group">
+        <label for="userId">User ID</label>
+        <input 
+          type="text" 
+          id="userId" 
+          pInputText 
+          [(ngModel)]="forecastForm.userId"
+          placeholder="Enter User ID"
+          name="userId"
+        />
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="cancel()"
+      ></p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="save()"
+      ></p-button>
+    </div>
+  </form>
+</div>
+
+

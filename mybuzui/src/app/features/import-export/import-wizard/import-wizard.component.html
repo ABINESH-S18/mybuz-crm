@@ -1,0 +1,210 @@
+<div class="import-wizard-container">
+  <div class="card">
+    <div class="wizard-header">
+      <h2>Import Data Wizard</h2>
+      <div class="wizard-steps">
+        <span [class.active]="step >= 1" [class.completed]="step > 1">1. Select File</span>
+        <span [class.active]="step >= 2" [class.completed]="step > 2">2. Map Fields</span>
+        <span [class.active]="step >= 3" [class.completed]="step > 3">3. Review & Import</span>
+      </div>
+    </div>
+
+    <!-- Step 1: File Selection -->
+    <div *ngIf="step === 1" class="wizard-step">
+      <h3>Step 1: Select File and Entity Type</h3>
+      
+      <div class="form-group">
+        <label for="entityType">Entity Type *</label>
+        <p-select 
+          id="entityType"
+          [options]="entityTypes" 
+          [(ngModel)]="entityType"
+          (onChange)="onEntityTypeChange()"
+          placeholder="Select Entity Type">
+        </p-select>
+      </div>
+
+      <div class="form-group">
+        <label>Upload File *</label>
+        <p-fileUpload 
+          mode="basic"
+          accept=".csv,.xlsx,.xls"
+          [maxFileSize]="10485760"
+          (onSelect)="onFileSelect($event)"
+          chooseLabel="Choose File"
+          [auto]="false">
+        </p-fileUpload>
+        <small>Supported formats: CSV, XLSX, XLS (Max 10MB)</small>
+      </div>
+
+      <div *ngIf="selectedFile" class="file-info">
+        <p><strong>Selected File:</strong> {{ selectedFile.name }}</p>
+        <p><strong>Size:</strong> {{ (selectedFile.size / 1024).toFixed(2) }} KB</p>
+      </div>
+
+      <div class="wizard-actions">
+        <p-button 
+          label="Next" 
+          icon="pi pi-arrow-right" 
+          (onClick)="nextStep()"
+          [disabled]="!selectedFile || !entityType">
+        </p-button>
+      </div>
+    </div>
+
+    <!-- Step 2: Field Mapping -->
+    <div *ngIf="step === 2 && preview" class="wizard-step">
+      <h3>Step 2: Map Fields</h3>
+      
+      <div class="mapping-actions">
+        <p-button 
+          label="Auto Map" 
+          icon="pi pi-magic" 
+          severity="secondary"
+          (onClick)="autoMapFields()">
+        </p-button>
+      </div>
+
+      <div class="preview-section">
+        <h4>File Preview (First 5 rows)</h4>
+        <p-table [value]="preview.sampleRows.slice(0, 5)" [paginator]="false">
+          <ng-template pTemplate="header">
+            <tr>
+              <th *ngFor="let header of csvHeaders">{{ header }}</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-row>
+            <tr>
+              <td *ngFor="let header of csvHeaders">{{ row[header] || '-' }}</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <div class="mapping-section">
+        <h4>Field Mapping</h4>
+        <p-table [value]="csvHeaders" [paginator]="false">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>CSV Column</th>
+              <th>Map to Entity Field</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-header>
+            <tr>
+              <td>{{ header }}</td>
+              <td>
+                <p-select 
+                  [options]="availableFields" 
+                  [(ngModel)]="fieldMapping.mappings[header]"
+                  optionLabel="label"
+                  optionValue="name"
+                  placeholder="Select Field"
+                  [showClear]="true">
+                </p-select>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <div class="form-group">
+        <p-checkbox 
+          [(ngModel)]="fieldMapping.skipHeaderRow"
+          label="Skip Header Row"
+          binary="true">
+        </p-checkbox>
+        <p-checkbox 
+          [(ngModel)]="fieldMapping.updateExisting"
+          label="Update Existing Records"
+          binary="true">
+        </p-checkbox>
+      </div>
+
+      <div *ngIf="fieldMapping.updateExisting" class="form-group">
+        <label for="matchField">Match Field (for updating existing records)</label>
+        <p-select 
+          id="matchField"
+          [options]="availableFields" 
+          [(ngModel)]="fieldMapping.matchField"
+          optionLabel="label"
+          optionValue="name"
+          placeholder="Select Match Field">
+        </p-select>
+      </div>
+
+      <div class="wizard-actions">
+        <p-button 
+          label="Previous" 
+          icon="pi pi-arrow-left" 
+          severity="secondary"
+          (onClick)="previousStep()">
+        </p-button>
+        <p-button 
+          label="Next" 
+          icon="pi pi-arrow-right" 
+          (onClick)="nextStep()">
+        </p-button>
+      </div>
+    </div>
+
+    <!-- Step 3: Review & Import -->
+    <div *ngIf="step === 3" class="wizard-step">
+      <h3>Step 3: Review & Import</h3>
+      
+      <div class="review-section">
+        <h4>Import Summary</h4>
+        <div class="summary-item">
+          <label>Entity Type:</label>
+          <span>{{ entityType }}</span>
+        </div>
+        <div class="summary-item">
+          <label>File:</label>
+          <span>{{ selectedFile?.name }}</span>
+        </div>
+        <div class="summary-item">
+          <label>Total Rows:</label>
+          <span>{{ preview?.totalRows || 0 }}</span>
+        </div>
+        <div class="summary-item">
+          <label>Mapped Fields:</label>
+          <span>{{ mappedFieldCount }}</span>
+        </div>
+        <div class="summary-item">
+          <label>Update Existing:</label>
+          <span>{{ fieldMapping.updateExisting ? 'Yes' : 'No' }}</span>
+        </div>
+      </div>
+
+      <div class="mapped-fields-section">
+        <h4>Field Mappings</h4>
+        <ul>
+          <li *ngFor="let header of csvHeaders">
+            <strong>{{ header }}</strong> → 
+            <span *ngIf="fieldMapping.mappings[header]">
+              {{ getMappedLabel(header) }}
+            </span>
+            <span *ngIf="!fieldMapping.mappings[header]" class="unmapped">(Not mapped)</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="wizard-actions">
+        <p-button 
+          label="Previous" 
+          icon="pi pi-arrow-left" 
+          severity="secondary"
+          (onClick)="previousStep()">
+        </p-button>
+        <p-button 
+          label="Start Import" 
+          icon="pi pi-check" 
+          (onClick)="startImport()"
+          [loading]="loading">
+        </p-button>
+      </div>
+    </div>
+  </div>
+</div>
+
+

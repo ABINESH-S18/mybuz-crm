@@ -1,0 +1,296 @@
+<div class="business-hours-container">
+  <div class="card">
+    <div class="header">
+      <h2>Business Hours Configuration</h2>
+      <div class="header-actions">
+        <p-button 
+          label="Add Business Hours" 
+          icon="pi pi-plus" 
+          (onClick)="createBusinessHours()">
+        </p-button>
+        <p-button 
+          label="Add Holiday" 
+          icon="pi pi-calendar-plus" 
+          severity="secondary"
+          (onClick)="createHoliday()">
+        </p-button>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <label for="entityType">Entity Type:</label>
+      <p-select 
+        id="entityType"
+        [options]="entityTypes" 
+        [(ngModel)]="entityType"
+        (onChange)="onEntityTypeChange()">
+      </p-select>
+    </div>
+
+    <p-tabs>
+      <!-- Business Hours Tab -->
+      <p-tabpanel header="Business Hours">
+        <p-table 
+          [value]="businessHoursList" 
+          [loading]="loading"
+          [paginator]="false">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Name</th>
+              <th>Timezone</th>
+              <th>Default</th>
+              <th>Active</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-bh>
+            <tr>
+              <td>
+                <strong>{{ bh.name }}</strong>
+                <p *ngIf="bh.description" class="description">{{ bh.description }}</p>
+              </td>
+              <td>{{ bh.timezone }}</td>
+              <td>
+                <i [class]="bh.isDefault ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+              </td>
+              <td>
+                <i [class]="bh.isActive ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+              </td>
+              <td>
+                <p-button 
+                  icon="pi pi-pencil" 
+                  severity="secondary"
+                  [text]="true"
+                  (onClick)="editBusinessHours(bh)"
+                  pTooltip="Edit">
+                </p-button>
+                <p-button 
+                  icon="pi pi-trash" 
+                  severity="danger"
+                  [text]="true"
+                  (onClick)="deleteBusinessHours(bh)"
+                  pTooltip="Delete">
+                </p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="5">No business hours configured.</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </p-tabpanel>
+
+      <!-- Holidays Tab -->
+      <p-tabpanel header="Holidays">
+        <p-table 
+          [value]="holidays" 
+          [paginator]="false">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Name</th>
+              <th>Date</th>
+              <th>Recurring</th>
+              <th>Active</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-holiday>
+            <tr>
+              <td>
+                <strong>{{ holiday.name }}</strong>
+                <p *ngIf="holiday.description" class="description">{{ holiday.description }}</p>
+              </td>
+              <td>{{ holiday.holidayDate | date:'shortDate' }}</td>
+              <td>
+                <i [class]="holiday.isRecurring ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+              </td>
+              <td>
+                <i [class]="holiday.isActive ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+              </td>
+              <td>
+                <p-button 
+                  icon="pi pi-pencil" 
+                  severity="secondary"
+                  [text]="true"
+                  (onClick)="editHoliday(holiday)"
+                  pTooltip="Edit">
+                </p-button>
+                <p-button 
+                  icon="pi pi-trash" 
+                  severity="danger"
+                  [text]="true"
+                  (onClick)="deleteHoliday(holiday)"
+                  pTooltip="Delete">
+                </p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="5">No holidays configured.</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </p-tabpanel>
+    </p-tabs>
+  </div>
+
+  <!-- Business Hours Dialog -->
+  <p-dialog 
+    [(visible)]="displayBusinessHoursDialog" 
+    [header]="selectedBusinessHours?.id ? 'Edit Business Hours' : 'Create Business Hours'"
+    [modal]="true"
+    [style]="{width: '800px'}"
+    (onHide)="selectedBusinessHours = undefined">
+    <div *ngIf="selectedBusinessHours" class="business-hours-form">
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input 
+          pInputText 
+          id="name"
+          [(ngModel)]="selectedBusinessHours.name"
+          placeholder="Business hours name" />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea 
+          pInputTextarea 
+          id="description"
+          [(ngModel)]="selectedBusinessHours.description"
+          rows="2"
+          placeholder="Description">
+        </textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="timezone">Timezone *</label>
+        <p-select 
+          id="timezone"
+          [options]="timezones" 
+          [(ngModel)]="selectedBusinessHours.timezone"
+          placeholder="Select Timezone">
+        </p-select>
+      </div>
+
+      <div class="hours-section">
+        <h4>Working Hours</h4>
+        <div *ngFor="let day of daysOfWeek" class="day-row">
+          <div class="day-label">{{ day.label }}</div>
+          <div class="time-inputs">
+            <label>Start:</label>
+            <input 
+              type="time"
+              [value]="getDayStart(day.key)"
+              (change)="setDayStart(day.key, $any($event.target).value)"
+              placeholder="09:00" />
+            <label>End:</label>
+            <input 
+              type="time"
+              [value]="getDayEnd(day.key)"
+              (change)="setDayEnd(day.key, $any($event.target).value)"
+              placeholder="17:00" />
+          </div>
+        </div>
+      </div>
+
+      <div class="checkbox-group">
+        <p-checkbox 
+          [(ngModel)]="selectedBusinessHours.isActive"
+          label="Active"
+          binary="true">
+        </p-checkbox>
+        <p-checkbox 
+          [(ngModel)]="selectedBusinessHours.isDefault"
+          label="Set as Default"
+          binary="true">
+        </p-checkbox>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="displayBusinessHoursDialog = false">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="saveBusinessHours()">
+      </p-button>
+    </ng-template>
+  </p-dialog>
+
+  <!-- Holiday Dialog -->
+  <p-dialog 
+    [(visible)]="displayHolidayDialog" 
+    [header]="selectedHoliday?.id ? 'Edit Holiday' : 'Create Holiday'"
+    [modal]="true"
+    [style]="{width: '600px'}"
+    (onHide)="selectedHoliday = undefined">
+    <div *ngIf="selectedHoliday" class="holiday-form">
+      <div class="form-group">
+        <label for="holidayName">Name *</label>
+        <input 
+          pInputText 
+          id="holidayName"
+          [(ngModel)]="selectedHoliday.name"
+          placeholder="Holiday name" />
+      </div>
+
+      <div class="form-group">
+        <label for="holidayDescription">Description</label>
+        <textarea 
+          pInputTextarea 
+          id="holidayDescription"
+          [(ngModel)]="selectedHoliday.description"
+          rows="2"
+          placeholder="Description">
+        </textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="holidayDate">Date *</label>
+        <p-datepicker 
+          id="holidayDate"
+          [(ngModel)]="selectedHoliday!.holidayDate"
+          dateFormat="yy-mm-dd"
+          placeholder="Select date">
+        </p-datepicker>
+      </div>
+
+      <div class="checkbox-group">
+        <p-checkbox 
+          [(ngModel)]="selectedHoliday!.isRecurring"
+          label="Recurring (Annual)"
+          binary="true">
+        </p-checkbox>
+        <p-checkbox 
+          [(ngModel)]="selectedHoliday!.isActive"
+          label="Active"
+          binary="true">
+        </p-checkbox>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="displayHolidayDialog = false">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="saveHoliday()">
+      </p-button>
+    </ng-template>
+  </p-dialog>
+</div>
+
+

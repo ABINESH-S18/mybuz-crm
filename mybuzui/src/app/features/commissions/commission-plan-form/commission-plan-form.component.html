@@ -1,0 +1,299 @@
+<div class="commission-plan-form-container">
+  <p-toast></p-toast>
+  <form class="commission-plan-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Plan Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          pInputText 
+          [(ngModel)]="planForm.name"
+          placeholder="Enter plan name"
+          name="name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="planType">Plan Type *</label>
+        <p-select 
+          id="planType"
+          [options]="planTypeOptions" 
+          [(ngModel)]="planForm.planType"
+          placeholder="Select Plan Type"
+          (onChange)="onPlanTypeChange()"
+          name="planType"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="isActive">Active</label>
+        <p-checkbox 
+          id="isActive"
+          [(ngModel)]="planForm.isActive"
+          [binary]="true"
+          name="isActive"
+        ></p-checkbox>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full-width">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          pInputTextarea 
+          [(ngModel)]="planForm.description"
+          rows="3"
+          placeholder="Enter plan description"
+          name="description"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Percentage Plan Fields -->
+    @if (planForm.planType === 'Percentage') {
+      <div class="form-row">
+        <div class="form-group">
+          <label for="baseCommissionRate">Base Commission Rate (%) *</label>
+          <p-inputNumber 
+            id="baseCommissionRate"
+            [(ngModel)]="planForm.baseCommissionRate"
+            [min]="0"
+            [max]="100"
+            [suffix]="'%'"
+            [showButtons]="true"
+            name="baseCommissionRate"
+          ></p-inputNumber>
+        </div>
+      </div>
+    }
+
+    <!-- Fixed Plan Fields -->
+    @if (planForm.planType === 'Fixed') {
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fixedAmount">Fixed Amount *</label>
+          <p-inputNumber 
+            id="fixedAmount"
+            [(ngModel)]="planForm.fixedAmount"
+            mode="currency"
+            currency="USD"
+            [min]="0"
+            [showButtons]="true"
+            name="fixedAmount"
+          ></p-inputNumber>
+        </div>
+      </div>
+    }
+
+    <!-- Quota-Based Plan Fields -->
+    @if (planForm.planType === 'Quota-Based') {
+      <div class="form-row">
+        <div class="form-group">
+          <label for="quotaAmount">Quota Amount *</label>
+          <p-inputNumber 
+            id="quotaAmount"
+            [(ngModel)]="planForm.quotaAmount"
+            mode="currency"
+            currency="USD"
+            [min]="0"
+            [showButtons]="true"
+            name="quotaAmount"
+          ></p-inputNumber>
+        </div>
+        <div class="form-group">
+          <label for="quotaPeriod">Quota Period *</label>
+          <p-select 
+            id="quotaPeriod"
+            [options]="quotaPeriodOptions" 
+            [(ngModel)]="planForm.quotaPeriod"
+            placeholder="Select Period"
+            name="quotaPeriod"
+          ></p-select>
+        </div>
+        <div class="form-group">
+          <label for="baseCommissionRate">Commission Rate (%) *</label>
+          <p-inputNumber 
+            id="baseCommissionRate"
+            [(ngModel)]="planForm.baseCommissionRate"
+            [min]="0"
+            [max]="100"
+            [suffix]="'%'"
+            [showButtons]="true"
+            name="baseCommissionRate"
+          ></p-inputNumber>
+        </div>
+      </div>
+    }
+
+    <!-- Tiered Plan Fields -->
+    @if (planForm.planType === 'Tiered') {
+      <div class="tiers-section">
+        <div class="section-header">
+          <h3>Commission Tiers</h3>
+          <p-button 
+            label="Add Tier" 
+            icon="pi pi-plus" 
+            (onClick)="addTier()"
+          ></p-button>
+        </div>
+
+        @if (tiers.length > 0) {
+          <p-table [value]="tiers">
+            <ng-template pTemplate="header">
+              <tr>
+                <th>Tier #</th>
+                <th>Min Amount</th>
+                <th>Max Amount</th>
+                <th>Commission Rate (%)</th>
+                <th>Fixed Commission</th>
+                <th>Actions</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-tier let-index="rowIndex">
+              <tr>
+                <td>{{ tier.tierNumber }}</td>
+                <td>${{ tier.minAmount?.toLocaleString() || '-' }}</td>
+                <td>${{ tier.maxAmount?.toLocaleString() || '-' }}</td>
+                <td>{{ tier.commissionRate }}%</td>
+                <td>${{ tier.fixedCommission?.toLocaleString() || '-' }}</td>
+                <td>
+                  <p-button 
+                    icon="pi pi-pencil" 
+                    [rounded]="true"
+                    [text]="true"
+                    severity="info"
+                    (onClick)="editTier(tier, index)"
+                  ></p-button>
+                  <p-button 
+                    icon="pi pi-trash" 
+                    [rounded]="true"
+                    [text]="true"
+                    severity="danger"
+                    (onClick)="removeTier(index)"
+                  ></p-button>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        } @else {
+          <p class="no-items">No tiers added. Click "Add Tier" to add commission tiers.</p>
+        }
+      </div>
+    }
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="validFrom">Valid From</label>
+        <p-datepicker 
+          id="validFrom"
+          [(ngModel)]="validFrom"
+          dateFormat="yy-mm-dd"
+          [showIcon]="true"
+          name="validFrom"
+        ></p-datepicker>
+      </div>
+      <div class="form-group">
+        <label for="validTo">Valid To</label>
+        <p-datepicker 
+          id="validTo"
+          [(ngModel)]="validTo"
+          dateFormat="yy-mm-dd"
+          [showIcon]="true"
+          name="validTo"
+        ></p-datepicker>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="cancel()"
+      ></p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="save()"
+      ></p-button>
+    </div>
+  </form>
+
+  <!-- Tier Dialog -->
+  <p-dialog 
+    [(visible)]="showTierDialog" 
+    [header]="selectedTier ? 'Edit Tier' : 'Add Tier'"
+    [modal]="true"
+    [style]="{width: '500px'}"
+  >
+    <div class="tier-dialog">
+      <div class="form-group">
+        <label for="tierNumber">Tier Number *</label>
+        <p-inputNumber 
+          id="tierNumber"
+          [(ngModel)]="tierForm.tierNumber"
+          [min]="1"
+          [showButtons]="true"
+        ></p-inputNumber>
+      </div>
+      <div class="form-group">
+        <label for="minAmount">Min Amount</label>
+        <p-inputNumber 
+          id="minAmount"
+          [(ngModel)]="tierForm.minAmount"
+          mode="currency"
+          currency="USD"
+          [min]="0"
+          [showButtons]="true"
+        ></p-inputNumber>
+      </div>
+      <div class="form-group">
+        <label for="maxAmount">Max Amount</label>
+        <p-inputNumber 
+          id="maxAmount"
+          [(ngModel)]="tierForm.maxAmount"
+          mode="currency"
+          currency="USD"
+          [min]="0"
+          [showButtons]="true"
+        ></p-inputNumber>
+      </div>
+      <div class="form-group">
+        <label for="commissionRate">Commission Rate (%) *</label>
+        <p-inputNumber 
+          id="commissionRate"
+          [(ngModel)]="tierForm.commissionRate"
+          [min]="0"
+          [max]="100"
+          [suffix]="'%'"
+          [showButtons]="true"
+        ></p-inputNumber>
+      </div>
+      <div class="form-group">
+        <label for="fixedCommission">Fixed Commission</label>
+        <p-inputNumber 
+          id="fixedCommission"
+          [(ngModel)]="tierForm.fixedCommission"
+          mode="currency"
+          currency="USD"
+          [min]="0"
+          [showButtons]="true"
+        ></p-inputNumber>
+      </div>
+      <div class="dialog-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showTierDialog = false; resetTierForm()"
+        ></p-button>
+        <p-button 
+          label="Save" 
+          (onClick)="saveTier()"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+</div>
+
+

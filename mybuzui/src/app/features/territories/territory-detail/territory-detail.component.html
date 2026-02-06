@@ -1,0 +1,258 @@
+<div class="territory-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+      <p>Loading territory...</p>
+    } @else if (territory) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <div>
+              <h2>{{ territory.name }}</h2>
+              <div class="territory-meta">
+                <p-tag [value]="territory.type" [severity]="getTypeSeverity(territory.type)"></p-tag>
+                <p-tag [value]="territory.status || 'Active'" severity="info"></p-tag>
+              </div>
+            </div>
+            <div class="header-actions">
+              <p-button 
+                label="Back" 
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                routerLink="/territories"
+              ></p-button>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-tabs>
+          <p-tabpanel header="Overview">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Name</label>
+                <p>{{ territory.name }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Type</label>
+                <p-tag [value]="territory.type" [severity]="getTypeSeverity(territory.type)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Status</label>
+                <p-tag [value]="territory.status || 'Active'" severity="info"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Parent Territory</label>
+                <p>{{ territory.parentName || territory.parentId || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Assigned User</label>
+                <p>{{ territory.assignedUserName || territory.assignedUserId || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Sales Quota</label>
+                <p>
+                  @if (territory.salesQuota) {
+                    ${{ territory.salesQuota.toLocaleString() }}
+                  } @else {
+                    <span class="text-muted">-</span>
+                  }
+                </p>
+              </div>
+              @if (territory.type === 'Geographic') {
+                <div class="detail-item">
+                  <label>Region</label>
+                  <p>{{ territory.region || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Country</label>
+                  <p>{{ territory.country || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>State/Province</label>
+                  <p>{{ territory.state || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>City</label>
+                  <p>{{ territory.city || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Postal Code</label>
+                  <p>{{ territory.postalCode || '-' }}</p>
+                </div>
+              }
+              @if (territory.type === 'Industry-Based') {
+                <div class="detail-item">
+                  <label>Industry</label>
+                  <p>{{ territory.industry || '-' }}</p>
+                </div>
+              }
+            </div>
+
+            @if (territory.description) {
+              <div class="description-section">
+                <label>Description</label>
+                <p>{{ territory.description }}</p>
+              </div>
+            }
+          </p-tabpanel>
+
+          <p-tabpanel header="Assignments">
+            <div class="assignments-section">
+              <div class="section-header">
+                <h3>User Assignments</h3>
+                <p-button 
+                  label="Assign User" 
+                  icon="pi pi-plus" 
+                  (onClick)="addAssignment()"
+                ></p-button>
+              </div>
+
+              @if (assignments.length > 0) {
+                <p-table [value]="assignments">
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th>User</th>
+                      <th>Role</th>
+                      <th>Assignment Type</th>
+                      <th>Valid From</th>
+                      <th>Valid To</th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-assignment>
+                    <tr>
+                      <td>{{ assignment.userName || assignment.userId }}</td>
+                      <td>{{ assignment.role || '-' }}</td>
+                      <td>
+                        <p-tag [value]="assignment.assignmentType" severity="info"></p-tag>
+                      </td>
+                      <td>{{ assignment.validFrom ? (assignment.validFrom | date:'shortDate') : '-' }}</td>
+                      <td>{{ assignment.validTo ? (assignment.validTo | date:'shortDate') : '-' }}</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              } @else {
+                <p class="no-items">No assignments found. Click "Assign User" to add assignments.</p>
+              }
+            </div>
+          </p-tabpanel>
+
+          <p-tabpanel header="Child Territories">
+            @if (childTerritories.length > 0) {
+              <p-table [value]="childTerritories">
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-child>
+                  <tr>
+                    <td>
+                      <a [routerLink]="['/territories', child.id]" class="territory-link">
+                        {{ child.name }}
+                      </a>
+                    </td>
+                    <td>
+                      <p-tag [value]="child.type" [severity]="getTypeSeverity(child.type)"></p-tag>
+                    </td>
+                    <td>
+                      <p-tag [value]="child.status || 'Active'" severity="info"></p-tag>
+                    </td>
+                    <td>
+                      <p-button 
+                        icon="pi pi-eye" 
+                        [rounded]="true"
+                        [text]="true"
+                        severity="info"
+                        [routerLink]="['/territories', child.id]"
+                        pTooltip="View"
+                      ></p-button>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            } @else {
+              <p class="no-items">No child territories found.</p>
+            }
+          </p-tabpanel>
+        </p-tabs>
+      </p-card>
+    }
+  </div>
+
+  <!-- Assignment Dialog -->
+  <p-dialog 
+    [(visible)]="showAssignmentDialog" 
+    header="Assign User to Territory"
+    [modal]="true"
+    [style]="{width: '500px'}"
+  >
+    <div class="assignment-dialog">
+      <div class="form-group">
+        <label for="userId">User ID *</label>
+        <input 
+          type="text" 
+          id="userId" 
+          pInputText 
+          [(ngModel)]="assignmentForm.userId"
+          placeholder="Enter User ID"
+        />
+      </div>
+      <div class="form-group">
+        <label for="role">Role</label>
+        <input 
+          type="text" 
+          id="role" 
+          pInputText 
+          [(ngModel)]="assignmentForm.role"
+          placeholder="Enter role"
+        />
+      </div>
+      <div class="form-group">
+        <label for="assignmentType">Assignment Type *</label>
+        <p-select 
+          id="assignmentType"
+          [options]="assignmentTypeOptions" 
+          [(ngModel)]="assignmentForm.assignmentType"
+          placeholder="Select Assignment Type"
+        ></p-select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="validFrom">Valid From</label>
+          <p-datepicker 
+            id="validFrom"
+            [(ngModel)]="validFrom"
+            dateFormat="yy-mm-dd"
+            [showIcon]="true"
+          ></p-datepicker>
+        </div>
+        <div class="form-group">
+          <label for="validTo">Valid To</label>
+          <p-datepicker 
+            id="validTo"
+            [(ngModel)]="validTo"
+            dateFormat="yy-mm-dd"
+            [showIcon]="true"
+          ></p-datepicker>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showAssignmentDialog = false"
+        ></p-button>
+        <p-button 
+          label="Assign" 
+          (onClick)="saveAssignment()"
+          [disabled]="!assignmentForm.userId || !assignmentForm.assignmentType"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+</div>
+
+

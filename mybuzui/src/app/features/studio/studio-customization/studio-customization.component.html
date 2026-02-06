@@ -1,0 +1,188 @@
+<div class="studio-customization-container">
+  <div class="card">
+    <div class="header">
+      <h2>Studio - UI Customization</h2>
+      <p-button 
+        label="Create Layout" 
+        icon="pi pi-plus"
+        (onClick)="createLayout()"
+        [disabled]="!selectedEntityType">
+      </p-button>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-group">
+        <label for="entityType">Entity Type:</label>
+        <p-select 
+          id="entityType"
+          [options]="entityTypes" 
+          [(ngModel)]="selectedEntityType"
+          (onChange)="onEntityTypeChange()"
+          placeholder="Select Entity Type"
+          [style.width]="'200px'">
+        </p-select>
+      </div>
+
+      <div class="filter-group">
+        <label for="viewType">View Type:</label>
+        <p-select 
+          id="viewType"
+          [options]="viewTypes" 
+          [(ngModel)]="selectedViewType"
+          (onChange)="onViewTypeChange()"
+          placeholder="Select View Type"
+          [style.width]="'200px'">
+        </p-select>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <i class="pi pi-spin pi-spinner"></i>
+      <p>Loading layouts...</p>
+    </div>
+
+    <div *ngIf="!loading && layouts.length === 0 && selectedEntityType" class="empty-state">
+      <i class="pi pi-sliders-h"></i>
+      <p>No layouts found</p>
+      <small>Create a custom layout for this entity and view type</small>
+    </div>
+
+    <p-table 
+      *ngIf="!loading && layouts.length > 0"
+      [value]="layouts"
+      [paginator]="true"
+      [rows]="10"
+      styleClass="p-datatable-striped">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Layout Name</th>
+          <th>Entity Type</th>
+          <th>View Type</th>
+          <th>Scope</th>
+          <th>Default</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-layout>
+        <tr>
+          <td><strong>{{ layout.layoutName || 'Unnamed' }}</strong></td>
+          <td>{{ layout.entityType }}</td>
+          <td>
+            <p-tag [value]="layout.viewType" severity="info"></p-tag>
+          </td>
+          <td>
+            <span *ngIf="layout.userId">User</span>
+            <span *ngIf="!layout.userId">Global</span>
+          </td>
+          <td>
+            <i [class]="layout.isDefault ? 'pi pi-check-circle text-green-500' : 'pi pi-times-circle text-gray-400'"></i>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <p-button 
+                icon="pi pi-pencil" 
+                severity="secondary"
+                [text]="true"
+                (onClick)="editLayout(layout)"
+                pTooltip="Edit">
+              </p-button>
+              <p-button 
+                icon="pi pi-trash" 
+                severity="danger"
+                [text]="true"
+                (onClick)="deleteLayout(layout)"
+                pTooltip="Delete">
+              </p-button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+    <!-- Layout Editor Dialog -->
+    <p-dialog 
+      [(visible)]="displayLayoutDialog" 
+      header="{{ selectedLayout?.id ? 'Edit Layout' : 'Create Layout' }}"
+      [modal]="true"
+      [style]="{width: '800px'}"
+      (onHide)="selectedLayout = undefined">
+      <div *ngIf="selectedLayout" class="layout-editor">
+        <div class="form-section">
+          <div class="form-group">
+            <label for="layoutName">Layout Name *</label>
+            <input 
+              pInputText 
+              id="layoutName"
+              [(ngModel)]="selectedLayout.layoutName"
+              placeholder="Enter layout name" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="entityType">Entity Type</label>
+              <input 
+                pInputText 
+                id="entityType"
+                [value]="selectedLayout.entityType"
+                [disabled]="true" />
+            </div>
+
+            <div class="form-group">
+              <label for="viewType">View Type</label>
+              <input 
+                pInputText 
+                id="viewType"
+                [value]="selectedLayout.viewType"
+                [disabled]="true" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="isDefault">Default Layout</label>
+              <p-toggleSwitch 
+                id="isDefault"
+                [(ngModel)]="selectedLayout.isDefault">
+              </p-toggleSwitch>
+            </div>
+
+            <div class="form-group">
+              <label for="isActive">Active</label>
+              <p-toggleSwitch 
+                id="isActive"
+                [(ngModel)]="selectedLayout.isActive">
+              </p-toggleSwitch>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Layout Configuration (JSON)</label>
+            <textarea 
+              pInputTextarea 
+              [(ngModel)]="layoutConfigJson"
+              rows="10"
+              placeholder='{"rows": [], "columns": 12}'>
+            </textarea>
+            <small>Define layout structure with rows, columns, and widgets</small>
+          </div>
+        </div>
+      </div>
+
+      <ng-template pTemplate="footer">
+        <p-button 
+          label="Cancel" 
+          icon="pi pi-times" 
+          severity="secondary"
+          (onClick)="displayLayoutDialog = false">
+        </p-button>
+        <p-button 
+          label="Save" 
+          icon="pi pi-check" 
+          (onClick)="saveLayout()">
+        </p-button>
+      </ng-template>
+    </p-dialog>
+  </div>
+</div>
+
+

@@ -1,0 +1,173 @@
+<div class="payment-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+      <p>Loading payment...</p>
+    } @else if (payment) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <div>
+              <h2>{{ payment.paymentNumber }}</h2>
+              <div class="payment-meta">
+                <p-tag [value]="payment.status || 'Pending'" [severity]="getStatusSeverity(payment.status)"></p-tag>
+                <div class="method-badge">
+                  <i [class]="getMethodIcon(payment.paymentMethod)"></i>
+                  <span>{{ payment.paymentMethod || '-' }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="header-actions">
+              <p-button 
+                label="Update Status" 
+                icon="pi pi-sync"
+                (onClick)="showStatusDialog = true; newStatus = payment.status || ''"
+              ></p-button>
+              <p-button 
+                label="Back" 
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                routerLink="/payments"
+              ></p-button>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-tabs>
+          <p-tabpanel header="Overview">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Payment Number</label>
+                <p>{{ payment.paymentNumber }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Status</label>
+                <p-tag [value]="payment.status || 'Pending'" [severity]="getStatusSeverity(payment.status)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Payment Date</label>
+                <p>{{ payment.paymentDate | date:'shortDate' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Amount</label>
+                <p class="amount">$ {{ payment.amount?.toLocaleString() || '0.00' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Payment Method</label>
+                <div class="method-display">
+                  <i [class]="getMethodIcon(payment.paymentMethod)"></i>
+                  <span>{{ payment.paymentMethod || '-' }}</span>
+                </div>
+              </div>
+              <div class="detail-item">
+                <label>Payment Type</label>
+                <p>{{ payment.paymentType || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Invoice</label>
+                <p>{{ payment.invoiceNumber || payment.invoiceId || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Order</label>
+                <p>{{ payment.orderNumber || payment.orderId || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Account</label>
+                <p>{{ payment.accountName || payment.accountId || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Contact</label>
+                <p>{{ payment.contactName || payment.contactId || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Reference Number</label>
+                <p>{{ payment.referenceNumber || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Transaction ID</label>
+                <p class="transaction-id">{{ payment.transactionId || '-' }}</p>
+              </div>
+            </div>
+
+            @if (payment.creditCardLast4 || payment.creditCardType) {
+              <div class="credit-card-info">
+                <h4>Credit Card Information</h4>
+                <div class="detail-grid">
+                  <div class="detail-item">
+                    <label>Last 4 Digits</label>
+                    <p>**** {{ payment.creditCardLast4 }}</p>
+                  </div>
+                  <div class="detail-item">
+                    <label>Card Type</label>
+                    <p>{{ payment.creditCardType }}</p>
+                  </div>
+                </div>
+              </div>
+            }
+
+            @if (payment.checkNumber || payment.bankName) {
+              <div class="check-info">
+                <h4>Check Information</h4>
+                <div class="detail-grid">
+                  @if (payment.checkNumber) {
+                    <div class="detail-item">
+                      <label>Check Number</label>
+                      <p>{{ payment.checkNumber }}</p>
+                    </div>
+                  }
+                  @if (payment.bankName) {
+                    <div class="detail-item">
+                      <label>Bank Name</label>
+                      <p>{{ payment.bankName }}</p>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+
+            @if (payment.notes) {
+              <div class="notes-section">
+                <label>Notes</label>
+                <p>{{ payment.notes }}</p>
+              </div>
+            }
+          </p-tabpanel>
+        </p-tabs>
+      </p-card>
+    }
+  </div>
+
+  <!-- Update Status Dialog -->
+  <p-dialog 
+    [(visible)]="showStatusDialog" 
+    header="Update Payment Status"
+    [modal]="true"
+    [style]="{width: '400px'}"
+  >
+    <div class="dialog-content">
+      <div class="form-group">
+        <label for="status">Status</label>
+        <p-select 
+          id="status"
+          [options]="statusOptions" 
+          [(ngModel)]="newStatus"
+          placeholder="Select Status"
+        ></p-select>
+      </div>
+      <div class="dialog-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showStatusDialog = false"
+        ></p-button>
+        <p-button 
+          label="Update" 
+          (onClick)="updateStatus()"
+          [disabled]="!newStatus"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+</div>
+
+

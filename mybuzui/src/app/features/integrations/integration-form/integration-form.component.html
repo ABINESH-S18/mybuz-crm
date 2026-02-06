@@ -1,0 +1,219 @@
+<p-toast></p-toast>
+<form [formGroup]="integrationForm" (ngSubmit)="onSubmit()">
+  <div class="form-sections">
+    <div class="form-section">
+      <h3>Basic Information</h3>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="name" class="form-label">Integration Name *</label>
+          <input
+            id="name"
+            type="text"
+            pInputText
+            formControlName="name"
+            placeholder="Enter integration name"
+          />
+          @if (integrationForm.get('name')?.invalid && integrationForm.get('name')?.touched) {
+            <small class="p-error">Integration name is required</small>
+          }
+        </div>
+
+        <div class="form-group full-width">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            id="description"
+            pInputTextarea
+            formControlName="description"
+            rows="3"
+            placeholder="Enter description"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="integrationType" class="form-label">Integration Type *</label>
+          <p-select
+            id="integrationType"
+            formControlName="integrationType"
+            [options]="integrationTypeOptions"
+            placeholder="Select integration type"
+            styleClass="w-full"
+          ></p-select>
+        </div>
+
+        <div class="form-group">
+          <label for="provider" class="form-label">Provider</label>
+          <p-select
+            id="provider"
+            formControlName="provider"
+            [options]="providerOptions"
+            placeholder="Select provider"
+            styleClass="w-full"
+          ></p-select>
+        </div>
+
+        <div class="form-group">
+          <label for="status" class="form-label">Status</label>
+          <p-select
+            id="status"
+            formControlName="status"
+            [options]="statusOptions"
+            placeholder="Select status"
+            styleClass="w-full"
+          ></p-select>
+        </div>
+
+        <div class="form-group">
+          <label for="syncFrequency" class="form-label">Sync Frequency</label>
+          <p-select
+            id="syncFrequency"
+            formControlName="syncFrequency"
+            [options]="syncFrequencyOptions"
+            placeholder="Select sync frequency"
+            styleClass="w-full"
+          ></p-select>
+        </div>
+
+        <div class="form-group">
+          <p-checkbox
+            formControlName="isActive"
+            label="Active"
+          ></p-checkbox>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Connection Settings</h3>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="baseUrl" class="form-label">Base URL</label>
+          <input
+            id="baseUrl"
+            type="url"
+            pInputText
+            formControlName="baseUrl"
+            placeholder="https://api.example.com"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="authType" class="form-label">Authentication Type</label>
+          <p-select
+            id="authType"
+            formControlName="authType"
+            [options]="authTypeOptions"
+            placeholder="Select auth type"
+            styleClass="w-full"
+          ></p-select>
+        </div>
+
+        <div class="form-group">
+          <label for="apiKey" class="form-label">API Key</label>
+          <p-password
+            id="apiKey"
+            formControlName="apiKey"
+            [toggleMask]="true"
+            [feedback]="false"
+            placeholder="Enter API key"
+            styleClass="w-full"
+          ></p-password>
+        </div>
+
+        <div class="form-group">
+          <label for="apiSecret" class="form-label">API Secret</label>
+          <p-password
+            id="apiSecret"
+            formControlName="apiSecret"
+            [toggleMask]="true"
+            [feedback]="false"
+            placeholder="Enter API secret"
+            styleClass="w-full"
+          ></p-password>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="accessToken" class="form-label">Access Token</label>
+          <p-password
+            id="accessToken"
+            formControlName="accessToken"
+            [toggleMask]="true"
+            [feedback]="false"
+            placeholder="Enter access token"
+            styleClass="w-full"
+          ></p-password>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="refreshToken" class="form-label">Refresh Token</label>
+          <p-password
+            id="refreshToken"
+            formControlName="refreshToken"
+            [toggleMask]="true"
+            [feedback]="false"
+            placeholder="Enter refresh token"
+            styleClass="w-full"
+          ></p-password>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Webhook Settings</h3>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="webhookUrl" class="form-label">Webhook URL</label>
+          <input
+            id="webhookUrl"
+            type="url"
+            pInputText
+            formControlName="webhookUrl"
+            placeholder="https://your-domain.com/webhook"
+          />
+        </div>
+
+        <div class="form-group full-width">
+          <label for="webhookSecret" class="form-label">Webhook Secret</label>
+          <p-password
+            id="webhookSecret"
+            formControlName="webhookSecret"
+            [toggleMask]="true"
+            [feedback]="false"
+            placeholder="Enter webhook secret"
+            styleClass="w-full"
+          ></p-password>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Advanced Configuration</h3>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="config" class="form-label">Configuration (JSON)</label>
+          <textarea
+            id="config"
+            pInputTextarea
+            formControlName="config"
+            rows="5"
+            placeholder='{"key": "value"}'
+          ></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <p-button
+      type="button"
+      label="Cancel"
+      severity="secondary"
+      (onClick)="onCancel()"
+    ></p-button>
+    <p-button
+      type="submit"
+      label="Save"
+      [loading]="loading"
+      [disabled]="integrationForm.invalid"
+    ></p-button>
+  </div>
+</form>

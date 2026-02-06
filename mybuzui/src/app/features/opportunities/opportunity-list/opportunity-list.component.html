@@ -1,0 +1,125 @@
+<div class="opportunity-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Opportunities</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search opportunities..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select
+              [options]="stageOptions"
+              [(ngModel)]="selectedStage"
+              placeholder="Filter by Stage"
+              (onChange)="onStageFilter()"
+            ></p-select>
+            <p-button
+              label="Pipeline View"
+              icon="pi pi-th-large"
+              severity="info"
+              routerLink="/opportunities/pipeline"
+            ></p-button>
+            <p-button
+              label="Kanban View"
+              icon="pi pi-sitemap"
+              severity="secondary"
+              routerLink="/opportunities/kanban"
+            ></p-button>
+            <p-button
+              label="New Opportunity"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading opportunities...</p>
+      } @else {
+        <p-table
+          [value]="opportunities"
+          [paginator]="true"
+          [rows]="10"
+          [rowsPerPageOptions]="[10, 20, 50]"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Name</th>
+              <th>Account</th>
+              <th>Amount</th>
+              <th>Stage</th>
+              <th>Probability</th>
+              <th>Close Date</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-opportunity>
+            <tr>
+              <td>
+                <a [routerLink]="['/opportunities', opportunity.id]" class="opportunity-link">
+                  {{ opportunity.name }}
+                </a>
+              </td>
+              <td>{{ opportunity.accountId ? 'Linked' : '-' }}</td>
+              <td>{{ opportunity.amount ? '$' + opportunity.amount.toLocaleString() : '-' }}</td>
+              <td>
+                <p-tag [value]="opportunity.salesStage" [severity]="getStageSeverity(opportunity.salesStage)"></p-tag>
+              </td>
+              <td>{{ opportunity.probability ? opportunity.probability + '%' : '-' }}</td>
+              <td>{{ opportunity.dateClosed ? (opportunity.dateClosed | date) : '-' }}</td>
+              <td>
+                <p-button
+                  icon="pi pi-pencil"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editOpportunity(opportunity)"
+                  pTooltip="Edit"
+                ></p-button>
+                <p-button
+                  icon="pi pi-trash"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="confirmDelete(opportunity)"
+                  pTooltip="Delete"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="7" class="text-center">No opportunities found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="selectedOpportunity ? 'Edit Opportunity' : 'Create Opportunity'"
+    [modal]="true"
+    [style]="{width: '700px'}"
+    (onHide)="resetForm()"
+  >
+    <app-opportunity-form
+      [opportunity]="selectedOpportunity"
+      (saved)="onOpportunitySaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-opportunity-form>
+  </p-dialog>
+</div>

@@ -1,0 +1,113 @@
+<div class="article-list-container">
+  <div class="card">
+    <div class="header">
+      <h2>Knowledge Base</h2>
+      <p-button 
+        label="Create Article" 
+        icon="pi pi-plus"
+        (onClick)="createArticle()">
+      </p-button>
+    </div>
+
+    <div class="filter-section">
+      <div class="search-box">
+        <span class="p-input-icon-left" style="width: 100%;">
+          <i class="pi pi-search"></i>
+          <input 
+            type="text" 
+            pInputText 
+            [(ngModel)]="searchQuery"
+            (input)="onSearch()"
+            placeholder="Search articles..."
+            style="width: 100%;" />
+        </span>
+      </div>
+
+      <div class="filters">
+        <label for="category">Category:</label>
+        <p-select 
+          id="category"
+          [options]="categories" 
+          [(ngModel)]="selectedCategoryId"
+          (onChange)="onCategoryChange()"
+          optionLabel="name"
+          optionValue="id"
+          placeholder="All Categories"
+          [style.width]="'200px'">
+        </p-select>
+
+        <p-checkbox 
+          [(ngModel)]="showPublishedOnly"
+          (onChange)="loadArticles()"
+          label="Published Only"
+          [binary]="true">
+        </p-checkbox>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <i class="pi pi-spin pi-spinner"></i>
+      <p>Loading articles...</p>
+    </div>
+
+    <div *ngIf="!loading && articles.length === 0" class="empty-state">
+      <i class="pi pi-file"></i>
+      <p>No articles found</p>
+      <small>Create your first article to get started</small>
+    </div>
+
+    <div *ngIf="!loading && articles.length > 0" class="articles-grid">
+      <div *ngFor="let article of articles" class="article-card" (click)="viewArticle(article)">
+        <div class="article-header">
+          <h3>{{ article.title }}</h3>
+          <div class="article-actions" (click)="$event.stopPropagation()">
+            <p-button 
+              icon="pi pi-pencil" 
+              severity="secondary"
+              [text]="true"
+              (onClick)="editArticle(article)"
+              pTooltip="Edit">
+            </p-button>
+            <p-button 
+              icon="pi pi-trash" 
+              severity="danger"
+              [text]="true"
+              (onClick)="deleteArticle(article)"
+              pTooltip="Delete">
+            </p-button>
+          </div>
+        </div>
+        
+        <div class="article-meta">
+          <p-tag 
+  [value]="article.status || 'DRAFT'"
+  [severity]="getStatusSeverity(article.status)"
+  (click)="$event.stopPropagation()">
+</p-tag>
+
+          <span *ngIf="article.categoryName" class="category">
+            <i class="pi pi-folder"></i> {{ article.categoryName }}
+          </span>
+          <span *ngIf="article.viewCount !== undefined" class="views">
+            <i class="pi pi-eye"></i> {{ article.viewCount }}
+          </span>
+        </div>
+        
+        <p *ngIf="article.summary" class="article-summary">
+          {{ article.summary }}
+        </p>
+        
+        <div class="article-footer">
+          <small *ngIf="article.authorName">
+            <i class="pi pi-user"></i> {{ article.authorName }}
+          </small>
+          <small *ngIf="article.publishedAt">
+            {{ article.publishedAt | date:'shortDate' }}
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

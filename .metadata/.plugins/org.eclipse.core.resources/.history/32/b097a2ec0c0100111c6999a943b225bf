@@ -1,0 +1,63 @@
+package com.mybuz.activity.listener;
+
+import com.mybuz.activity.event.LeadCreatedEvent;
+import com.mybuz.activity.service.TaskAutoCreationService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import jakarta.annotation.PostConstruct;
+
+@Component
+public class LeadEventListener {
+    
+    private static final Logger logger = LoggerFactory.getLogger(LeadEventListener.class);
+    
+    @Autowired
+    private TaskAutoCreationService taskAutoCreationService;
+    
+    @PostConstruct
+    public void init() {
+        logger.info("=== LeadEventListener Initialized ===");
+        logger.info("@RabbitListener registered for queue: activity.task.queue");
+        logger.info("Waiting for lead created events...");
+    }
+    
+    @RabbitListener(queues = "activity.task.queue")
+    public void handleLeadCreated(LeadCreatedEvent event) {
+        logger.info("=== RECEIVED LEAD CREATED EVENT ===");
+        logger.info("Lead ID: {}", event.getLeadId());
+        logger.info("Lead Source: {}", event.getLeadSource());
+        logger.info("Status: {}", event.getStatus());
+        logger.info("Product ID: {}", event.getProductId());
+        logger.info("Assigned User ID: {}", event.getAssignedUserId());
+        
+        try {
+            // Validate event data
+            if (event.getLeadId() == null) {
+                logger.error("✗ Lead ID is null in event. Skipping task creation.");
+                return;
+            }
+            
+            logger.info("✓ Event validation passed. Creating tasks...");
+            
+            // Create tasks for the new lead
+            taskAutoCreationService.createTasksForLead(event);
+            
+            logger.info("✓✓✓ Successfully processed lead created event for lead ID: {} ✓✓✓", event.getLeadId());
+            
+        } catch (Exception e) {
+            logger.error("✗✗✗ Error processing lead created event for lead ID: {} ✗✗✗", 
+                event.getLeadId(), e);
+            logger.error("Exception type: {}, Message: {}", e.getClass().getName(), e.getMessage());
+            // In a production system, you might want to:
+            // 1. Send to a dead letter queue
+            // 2. Retry with exponential backoff
+            // 3. Alert monitoring systems
+        }
+        
+        logger.info("=== END PROCESSING LEAD CREATED EVENT ===");
+    }
+}

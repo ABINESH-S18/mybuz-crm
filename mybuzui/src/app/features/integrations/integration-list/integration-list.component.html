@@ -1,0 +1,136 @@
+<div class="integration-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Integrations</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search integrations..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select
+              [options]="typeOptions"
+              [(ngModel)]="selectedType"
+              placeholder="Filter by Type"
+              (onChange)="onTypeFilter()"
+            ></p-select>
+            <p-select
+              [options]="providerOptions"
+              [(ngModel)]="selectedProvider"
+              placeholder="Filter by Provider"
+              (onChange)="onProviderFilter()"
+            ></p-select>
+            <p-button
+              label="Active Only"
+              [outlined]="activeOnly"
+              (onClick)="toggleActiveOnly()"
+            ></p-button>
+            <p-button
+              label="New Integration"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading integrations...</p>
+      } @else {
+        <p-table
+          [value]="integrations"
+          [paginator]="true"
+          [rows]="10"
+          [rowsPerPageOptions]="[10, 20, 50]"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Provider</th>
+              <th>Status</th>
+              <th>Last Sync</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-integration>
+            <tr>
+              <td>
+                <a [routerLink]="['/integrations', integration.id]" class="integration-link">
+                  {{ integration.name }}
+                </a>
+              </td>
+              <td>
+                <p-tag [value]="integration.integrationType" severity="info"></p-tag>
+              </td>
+              <td>
+                {{ integration.provider || '-' }}
+              </td>
+              <td>
+                <p-tag [value]="integration.status || 'Pending'" [severity]="getStatusSeverity(integration.status)"></p-tag>
+              </td>
+              <td>{{ integration.lastSyncAt ? (integration.lastSyncAt | date:'short') : '-' }}</td>
+              <td>
+                <p-button
+                  icon="pi pi-pencil"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editIntegration(integration)"
+                  pTooltip="Edit"
+                ></p-button>
+                <p-button
+                  icon="pi pi-refresh"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="secondary"
+                  (onClick)="testConnection(integration)"
+                  [loading]="testingIds.has(integration.id!)"
+                  pTooltip="Test Connection"
+                ></p-button>
+                <p-button
+                  icon="pi pi-trash"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="confirmDelete(integration)"
+                  pTooltip="Delete"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="6" class="text-center">No integrations found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="selectedIntegration ? 'Edit Integration' : 'Create Integration'"
+    [modal]="true"
+    [style]="{width: '90vw', maxWidth: '1200px'}"
+    [maximizable]="true"
+    (onHide)="resetForm()"
+  >
+    <app-integration-form
+      [integration]="selectedIntegration"
+      (saved)="onIntegrationSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-integration-form>
+  </p-dialog>
+</div>

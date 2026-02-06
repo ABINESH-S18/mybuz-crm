@@ -1,0 +1,147 @@
+<div class="relationship-widget">
+  <div class="widget-header">
+    <h4>Relationships</h4>
+    <p-button
+      icon="pi pi-plus"
+      severity="secondary"
+      [text]="true"
+      size="small"
+      (onClick)="showAddDialog()"
+      pTooltip="Add Relationship"
+    >
+    </p-button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <i class="pi pi-spin pi-spinner"></i>
+  </div>
+
+  <div *ngIf="!loading && relationships.length === 0" class="empty-state">
+    <p>No relationships</p>
+    <small>Click + to add a relationship</small>
+  </div>
+
+  <div *ngIf="!loading && relationships.length > 0" class="relationships-list">
+    <div *ngFor="let rel of relationships" class="relationship-item">
+      <div class="relationship-info">
+        <span class="relationship-type">{{ rel.relationshipType }}</span>
+        <span class="entity-name">
+          {{ rel.sourceEntityId === entityId ? rel.targetEntityName : rel.sourceEntityName }}
+        </span>
+        <span class="entity-type">
+          ({{ rel.sourceEntityId === entityId ? rel.targetEntityType : rel.sourceEntityType }})
+        </span>
+      </div>
+      <div class="relationship-actions">
+        <p-tag
+          [value]="rel.strength || 'MEDIUM'"
+          [severity]="getStrengthSeverity(rel.strength)"
+        >
+        </p-tag>
+        <p-button
+          icon="pi pi-trash"
+          severity="danger"
+          [text]="true"
+          size="small"
+          (onClick)="deleteRelationship(rel)"
+          pTooltip="Delete"
+        >
+        </p-button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog
+  [(visible)]="displayDialog"
+  header="Add Relationship"
+  [modal]="true"
+  [style]="{width: '500px'}"
+  (onHide)="resetForm()"
+>
+  <div class="relationship-form">
+    <div class="form-group">
+      <label>Related Entity Type</label>
+      <p-dropdown
+        [options]="entityTypes"
+        [(ngModel)]="newRelationship.targetEntityType"
+        placeholder="Select Entity Type"
+      >
+      </p-dropdown>
+    </div>
+
+    <div class="form-group">
+      <label>Related Entity ID</label>
+      <input
+        pInputText
+        [(ngModel)]="newRelationship.targetEntityId"
+        placeholder="Enter entity ID"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Related Entity Name</label>
+      <input
+        pInputText
+        [(ngModel)]="newRelationship.targetEntityName"
+        placeholder="Enter entity name"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Relationship Type</label>
+      <p-dropdown
+        [options]="relationshipTypes"
+        [(ngModel)]="newRelationship.relationshipType"
+        placeholder="Select Relationship Type"
+      >
+      </p-dropdown>
+    </div>
+
+    <div class="form-group">
+      <label>Strength</label>
+      <p-dropdown
+        [options]="strengths"
+        [(ngModel)]="newRelationship.strength"
+        placeholder="Select Strength"
+      >
+      </p-dropdown>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea
+        pInputTextarea
+        [(ngModel)]="newRelationship.description"
+        rows="3"
+        placeholder="Enter description"
+      >
+      </textarea>
+    </div>
+
+    <div class="form-group">
+      <p-checkbox
+        [(ngModel)]="newRelationship.isBidirectional"
+        label="Bidirectional"
+        [binary]="true"
+      >
+      </p-checkbox>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <p-button
+      label="Cancel"
+      icon="pi pi-times"
+      severity="secondary"
+      (onClick)="displayDialog = false"
+    >
+    </p-button>
+    <p-button
+      label="Save"
+      icon="pi pi-check"
+      (onClick)="saveRelationship()"
+    >
+    </p-button>
+  </ng-template>
+</p-dialog>

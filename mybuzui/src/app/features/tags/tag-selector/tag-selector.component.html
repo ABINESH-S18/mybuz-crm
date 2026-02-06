@@ -1,0 +1,38 @@
+<div class="tag-selector">
+  <label *ngIf="entityType" for="tagSelect">Tags</label>
+  <p-multiSelect
+    id="tagSelect"
+    [options]="availableTags"
+    [(ngModel)]="selectedTags"
+    optionLabel="name"
+    optionValue="id"
+    [filter]="true"
+    placeholder="Select tags"
+    [loading]="loading"
+    (onChange)="onTagSelect($event)"
+    [displaySelectedLabel]="false"
+    [showToggleAll]="false">
+    <ng-template let-tag pTemplate="item">
+      <div class="tag-option">
+        <span 
+          class="color-badge" 
+          [style.background-color]="tag.color || '#3498db'">
+        </span>
+        <span>{{ tag.name }}</span>
+      </div>
+    </ng-template>
+  </p-multiSelect>
+
+  <div *ngIf="selectedTags.length > 0" class="selected-tags">
+    <span 
+      *ngFor="let tag of selectedTags" 
+      class="tag-chip"
+      [style.background-color]="tag.color || '#3498db'"
+      [style.color]="getContrastColor(tag.color || '#3498db')">
+      {{ tag.name }}
+      <i class="pi pi-times" (click)="removeTag(tag)"></i>
+    </span>
+  </div>
+</div>
+
+

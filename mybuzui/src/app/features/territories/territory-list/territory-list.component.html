@@ -1,0 +1,144 @@
+<div class="territory-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Territories</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input 
+                type="text" 
+                pInputText 
+                placeholder="Search territories..." 
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select 
+              [options]="typeOptions" 
+              [(ngModel)]="selectedType"
+              placeholder="Filter by Type"
+              (onChange)="onTypeFilter()"
+              [showClear]="true"
+            ></p-select>
+            <p-select 
+              [options]="statusOptions" 
+              [(ngModel)]="selectedStatus"
+              placeholder="Filter by Status"
+              (onChange)="onStatusFilter()"
+              [showClear]="true"
+            ></p-select>
+            <p-button 
+              label="New Territory" 
+              icon="pi pi-plus" 
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading territories...</p>
+      } @else {
+        <p-table 
+          [value]="territories" 
+          [paginator]="true" 
+          [rows]="10" 
+          [rowsPerPageOptions]="[10, 20, 50]"
+          [sortMode]="'multiple'"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th pSortableColumn="name">Name <p-sortIcon field="name"></p-sortIcon></th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Region</th>
+              <th>Country</th>
+              <th>State</th>
+              <th>City</th>
+              <th>Industry</th>
+              <th>Sales Quota</th>
+              <th>Assigned User</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-territory>
+            <tr>
+              <td>
+                <a [routerLink]="['/territories', territory.id]" class="territory-link">
+                  <strong>{{ territory.name }}</strong>
+                </a>
+                @if (territory.parentName) {
+                  <br><small class="text-muted">Parent: {{ territory.parentName }}</small>
+                }
+              </td>
+              <td>
+                <p-tag [value]="territory.type" [severity]="getTypeSeverity(territory.type)"></p-tag>
+              </td>
+              <td>
+                <p-tag [value]="territory.status || 'Active'" [severity]="getStatusSeverity(territory.status)"></p-tag>
+              </td>
+              <td>{{ territory.region || '-' }}</td>
+              <td>{{ territory.country || '-' }}</td>
+              <td>{{ territory.state || '-' }}</td>
+              <td>{{ territory.city || '-' }}</td>
+              <td>{{ territory.industry || '-' }}</td>
+              <td>
+                @if (territory.salesQuota) {
+                  ${{ territory.salesQuota.toLocaleString() }}
+                } @else {
+                  <span class="text-muted">-</span>
+                }
+              </td>
+              <td>{{ territory.assignedUserName || territory.assignedUserId || '-' }}</td>
+              <td>
+                <p-button 
+                  icon="pi pi-pencil" 
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editTerritory(territory)"
+                  pTooltip="Edit"
+                ></p-button>
+                <p-button 
+                  icon="pi pi-trash" 
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="confirmDelete(territory)"
+                  pTooltip="Delete"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="11" class="text-center">No territories found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog 
+    [(visible)]="showCreateDialog" 
+    [header]="selectedTerritory ? 'Edit Territory' : 'Create Territory'"
+    [modal]="true"
+    [style]="{width: '90vw', maxWidth: '800px'}"
+    [maximizable]="true"
+    (onHide)="resetForm()"
+  >
+    <app-territory-form
+      [territory]="selectedTerritory"
+      (saved)="onTerritorySaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-territory-form>
+  </p-dialog>
+</div>
+
+

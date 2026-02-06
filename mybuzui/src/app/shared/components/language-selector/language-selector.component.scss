@@ -1,0 +1,10 @@
+.language-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .native-name {
+    color: #666;
+    font-size: 0.875rem;
+  }
+}

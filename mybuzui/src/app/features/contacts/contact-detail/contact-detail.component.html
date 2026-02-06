@@ -1,0 +1,150 @@
+<div class="contact-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+      <p>Loading contact...</p>
+    } @else if (contact) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <div>
+              <h2>{{ contact.fullName || (contact.firstName + ' ' + contact.lastName) }}</h2>
+              <p class="contact-title">{{ contact.title || 'No title' }}</p>
+            </div>
+            <div class="header-actions">
+              <p-button
+                label="Edit"
+                icon="pi pi-pencil"
+                (onClick)="editContact()"
+              ></p-button>
+              <p-button
+                label="Back"
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                routerLink="/contacts"
+              ></p-button>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-tabs>
+          <p-tabpanel header="Overview">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Salutation</label>
+                <p>{{ contact.salutation || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Title</label>
+                <p>{{ contact.title || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Department</label>
+                <p>{{ contact.department || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Email</label>
+                <p>
+                  @if (contact.email1) {
+                    <a [href]="'mailto:' + contact.email1">{{ contact.email1 }}</a>
+                  } @else {
+                    -
+                  }
+                </p>
+              </div>
+              <div class="detail-item">
+                <label>Mobile Phone</label>
+                <p>
+                  @if (contact.phoneMobile) {
+                    <a [href]="'tel:' + contact.phoneMobile">{{ contact.phoneMobile }}</a>
+                  } @else {
+                    -
+                  }
+                </p>
+              </div>
+              <div class="detail-item">
+                <label>Work Phone</label>
+                <p>
+                  @if (contact.phoneWork) {
+                    <a [href]="'tel:' + contact.phoneWork">{{ contact.phoneWork }}</a>
+                  } @else {
+                    -
+                  }
+                </p>
+              </div>
+              <div class="detail-item">
+                <label>Lead Source</label>
+                <p>{{ contact.leadSource || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Birthdate</label>
+                <p>{{ contact.birthdate ? (contact.birthdate | date) : '-' }}</p>
+              </div>
+              <div class="detail-item full-width">
+                <label>Description</label>
+                <p>{{ contact.description || '-' }}</p>
+              </div>
+            </div>
+          </p-tabpanel>
+
+          <p-tabpanel header="Address">
+            <div class="address-section">
+              <h3>Primary Address</h3>
+              <div class="detail-grid">
+                <div class="detail-item full-width">
+                  <label>Street</label>
+                  <p>{{ contact.primaryAddressStreet || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>City</label>
+                  <p>{{ contact.primaryAddressCity || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>State</label>
+                  <p>{{ contact.primaryAddressState || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Postal Code</label>
+                  <p>{{ contact.primaryAddressPostalcode || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Country</label>
+                  <p>{{ contact.primaryAddressCountry || '-' }}</p>
+                </div>
+              </div>
+
+              <h3>Alternate Address</h3>
+              <div class="detail-grid">
+                <div class="detail-item full-width">
+                  <label>Street</label>
+                  <p>{{ contact.altAddressStreet || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>City</label>
+                  <p>{{ contact.altAddressCity || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>State</label>
+                  <p>{{ contact.altAddressState || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Postal Code</label>
+                  <p>{{ contact.altAddressPostalcode || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Country</label>
+                  <p>{{ contact.altAddressCountry || '-' }}</p>
+                </div>
+              </div>
+            </div>
+          </p-tabpanel>
+        </p-tabs>
+      </p-card>
+    } @else {
+      <p-card>
+        <p>Contact not found</p>
+        <p-button label="Back to Contacts" routerLink="/contacts"></p-button>
+      </p-card>
+    }
+  </div>
+</div>

@@ -1,0 +1,119 @@
+<div class="advanced-filter-builder">
+  <div class="filter-header">
+    <h3>Advanced Filters</h3>
+    <p-button 
+      label="Add Filter" 
+      icon="pi pi-plus" 
+      size="small"
+      (onClick)="addFilter()">
+    </p-button>
+  </div>
+
+  <div class="filters-list">
+    <div *ngFor="let filter of filters; let i = index" class="filter-row">
+      <div class="filter-controls">
+        <div class="control-group">
+          <label>Field</label>
+          <p-select 
+            [options]="availableFields" 
+            [(ngModel)]="filter.fieldName"
+            optionLabel="label"
+            optionValue="name"
+            placeholder="Select Field"
+            (onChange)="onFilterChange()"
+            [style]="{width: '200px'}">
+          </p-select>
+        </div>
+
+        <div class="control-group">
+          <label>Operator</label>
+          <p-select 
+            [options]="filterOperators" 
+            [(ngModel)]="filter.operator"
+            placeholder="Select Operator"
+            (onChange)="onFilterChange()"
+            [style]="{width: '200px'}">
+            <ng-template let-operator pTemplate="item">
+              {{ getOperatorLabel(operator) }}
+            </ng-template>
+          </p-select>
+        </div>
+
+        <div class="control-group" *ngIf="requiresValue(filter.operator!) && !requiresMultipleValues(filter.operator!)">
+          <label>Value</label>
+          <input 
+            *ngIf="getFieldType(filter.fieldName || '') === 'text' || getFieldType(filter.fieldName || '') === 'email'"
+            pInputText 
+            [(ngModel)]="filter.value"
+            (ngModelChange)="onFilterChange()"
+            placeholder="Enter value"
+            [style]="{width: '200px'}" />
+          <input 
+            *ngIf="getFieldType(filter.fieldName || '') === 'number'"
+            type="number"
+            pInputText 
+            [(ngModel)]="filter.value"
+            (ngModelChange)="onFilterChange()"
+            placeholder="Enter number"
+            [style]="{width: '200px'}" />
+          <p-datepicker 
+            *ngIf="getFieldType(filter.fieldName || '') === 'date'"
+            [(ngModel)]="filter.value"
+            (onSelect)="onFilterChange()"
+            dateFormat="yy-mm-dd"
+            [showIcon]="true"
+            [style]="{width: '200px'}">
+          </p-datepicker>
+        </div>
+
+        <div class="control-group" *ngIf="requiresMultipleValues(filter.operator!)">
+          <label>Values</label>
+          <p-multiSelect 
+            *ngIf="filter.operator === 'IN' || filter.operator === 'NOT_IN'"
+            [options]="[]"
+            [(ngModel)]="filter.values"
+            (onChange)="onFilterChange()"
+            placeholder="Enter values"
+            [style]="{width: '200px'}">
+          </p-multiSelect>
+          <div *ngIf="filter.operator === 'BETWEEN'" class="between-values">
+            <input 
+              pInputText 
+              [(ngModel)]="filter.values[0]"
+              (ngModelChange)="onFilterChange()"
+              placeholder="From"
+              [style]="{width: '95px'}" />
+            <span>to</span>
+            <input 
+              pInputText 
+              [(ngModel)]="filter.values[1]"
+              (ngModelChange)="onFilterChange()"
+              placeholder="To"
+              [style]="{width: '95px'}" />
+          </div>
+        </div>
+
+        <div class="control-group" *ngIf="i < filters.length - 1">
+          <label>Logic</label>
+          <p-select 
+            [options]="[filterLogic.AND, filterLogic.OR]" 
+            [(ngModel)]="filter.logic"
+            (onChange)="onFilterChange()"
+            [style]="{width: '100px'}">
+          </p-select>
+        </div>
+
+        <p-button 
+          icon="pi pi-times" 
+          severity="danger"
+          [text]="true"
+          (onClick)="removeFilter(i)"
+          [disabled]="filters.length === 1"
+          pTooltip="Remove Filter">
+        </p-button>
+      </div>
+    </div>
+  </div>
+</div>
+
+

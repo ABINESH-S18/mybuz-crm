@@ -1,0 +1,148 @@
+<p-toast></p-toast>
+<form [formGroup]="settingForm" (ngSubmit)="onSubmit()">
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="category" class="form-label">Category *</label>
+      <p-select
+        id="category"
+        formControlName="category"
+        [options]="categoryOptions"
+        placeholder="Select category"
+        styleClass="w-full"
+        [disabled]="!!setting"
+      ></p-select>
+      @if (settingForm.get('category')?.invalid && settingForm.get('category')?.touched) {
+        <small class="p-error">Category is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="key" class="form-label">Key *</label>
+      <input
+        id="key"
+        type="text"
+        pInputText
+        formControlName="key"
+        placeholder="Enter setting key"
+        [disabled]="!!setting"
+      />
+      @if (settingForm.get('key')?.invalid && settingForm.get('key')?.touched) {
+        <small class="p-error">Key is required</small>
+      }
+    </div>
+
+    <div class="form-group full-width">
+      <label for="value" class="form-label">Value</label>
+      <textarea
+        id="value"
+        pInputTextarea
+        formControlName="value"
+        rows="3"
+        placeholder="Enter setting value"
+        [disabled]="!!setting?.isReadonly"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="dataType" class="form-label">Data Type</label>
+      <p-select
+        id="dataType"
+        formControlName="dataType"
+        [options]="dataTypeOptions"
+        placeholder="Select data type"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="groupName" class="form-label">Group Name</label>
+      <input
+        id="groupName"
+        type="text"
+        pInputText
+        formControlName="groupName"
+        placeholder="Enter group name"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="sortOrder" class="form-label">Sort Order</label>
+      <input
+        id="sortOrder"
+        type="number"
+        pInputText
+        formControlName="sortOrder"
+        placeholder="0"
+      />
+    </div>
+
+    <div class="form-group full-width">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        id="description"
+        pInputTextarea
+        formControlName="description"
+        rows="2"
+        placeholder="Enter description"
+      ></textarea>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="defaultValue" class="form-label">Default Value</label>
+      <textarea
+        id="defaultValue"
+        pInputTextarea
+        formControlName="defaultValue"
+        rows="2"
+        placeholder="Enter default value"
+      ></textarea>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="validationRule" class="form-label">Validation Rule (JSON)</label>
+      <textarea
+        id="validationRule"
+        pInputTextarea
+        formControlName="validationRule"
+        rows="2"
+        placeholder='{"type": "string", "minLength": 1}'
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <p-checkbox
+        formControlName="isEncrypted"
+        label="Encrypted"
+      ></p-checkbox>
+    </div>
+
+    <div class="form-group">
+      <p-checkbox
+        formControlName="isPublic"
+        label="Public"
+      ></p-checkbox>
+    </div>
+
+    <div class="form-group">
+      <p-checkbox
+        formControlName="isReadonly"
+        label="Readonly"
+      ></p-checkbox>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <p-button
+      type="button"
+      label="Cancel"
+      severity="secondary"
+      (onClick)="onCancel()"
+    ></p-button>
+    <p-button
+      type="submit"
+      label="Save"
+      [loading]="loading"
+      [disabled]="settingForm.invalid || setting?.isReadonly"
+    ></p-button>
+  </div>
+</form>

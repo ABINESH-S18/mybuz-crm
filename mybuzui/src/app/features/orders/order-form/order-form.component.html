@@ -1,0 +1,262 @@
+<div class="order-form-container">
+  <p-toast></p-toast>
+  <form class="order-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="orderNumber">Order Number</label>
+        <input 
+          type="text" 
+          id="orderNumber" 
+          pInputText 
+          [(ngModel)]="orderForm.orderNumber"
+          [disabled]="true"
+          name="orderNumber"
+        />
+      </div>
+      <div class="form-group">
+        <label for="status">Status *</label>
+        <p-select 
+          id="status"
+          [options]="statusOptions" 
+          [(ngModel)]="orderForm.status"
+          placeholder="Select Status"
+          name="status"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="paymentStatus">Payment Status</label>
+        <p-select 
+          id="paymentStatus"
+          [options]="paymentStatusOptions" 
+          [(ngModel)]="orderForm.paymentStatus"
+          placeholder="Select Payment Status"
+          name="paymentStatus"
+        ></p-select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="accountId">Account ID *</label>
+        <input 
+          type="text" 
+          id="accountId" 
+          pInputText 
+          [(ngModel)]="orderForm.accountId"
+          placeholder="Enter Account ID"
+          name="accountId"
+        />
+      </div>
+      <div class="form-group">
+        <label for="contactId">Contact ID</label>
+        <input 
+          type="text" 
+          id="contactId" 
+          pInputText 
+          [(ngModel)]="orderForm.contactId"
+          placeholder="Enter Contact ID"
+          name="contactId"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="shippingAddress">Shipping Address</label>
+        <textarea 
+          id="shippingAddress" 
+          pInputTextarea 
+          [(ngModel)]="orderForm.shippingAddress"
+          rows="3"
+          name="shippingAddress"
+        ></textarea>
+      </div>
+      <div class="form-group">
+        <label for="billingAddress">Billing Address</label>
+        <textarea 
+          id="billingAddress" 
+          pInputTextarea 
+          [(ngModel)]="orderForm.billingAddress"
+          rows="3"
+          name="billingAddress"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="trackingNumber">Tracking Number</label>
+        <input 
+          type="text" 
+          id="trackingNumber" 
+          pInputText 
+          [(ngModel)]="orderForm.trackingNumber"
+          placeholder="Enter Tracking Number"
+          name="trackingNumber"
+        />
+      </div>
+      <div class="form-group">
+        <label for="notes">Notes</label>
+        <textarea 
+          id="notes" 
+          pInputTextarea 
+          [(ngModel)]="orderForm.notes"
+          rows="3"
+          name="notes"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Line Items Section -->
+    <div class="line-items-section">
+      <div class="section-header">
+        <h3>Line Items</h3>
+        <p-button 
+          label="Add Product" 
+          icon="pi pi-plus" 
+          (onClick)="showProductDialog = true"
+        ></p-button>
+      </div>
+
+      @if (lineItems.length > 0) {
+        <p-table [value]="lineItems">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Discount %</th>
+              <th>Line Total</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-item let-index="rowIndex">
+            <tr>
+              <td>{{ item.productName }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>${{ item.unitPrice.toLocaleString() }}</td>
+              <td>{{ item.discount || 0 }}%</td>
+              <td>${{ item.lineTotal?.toLocaleString() || '0' }}</td>
+              <td>
+                <p-button 
+                  icon="pi pi-trash" 
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="removeLineItem(index)"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      } @else {
+        <p class="no-items">No line items added. Click "Add Product" to add items.</p>
+      }
+    </div>
+
+    <!-- Totals Section -->
+    <div class="totals-section">
+      <div class="total-row">
+        <span>Subtotal:</span>
+        <span>${{ orderForm.subtotal?.toLocaleString() || '0.00' }}</span>
+      </div>
+      <div class="total-row">
+        <span>Tax:</span>
+        <span>${{ orderForm.taxAmount?.toLocaleString() || '0.00' }}</span>
+      </div>
+      <div class="total-row">
+        <span>Shipping:</span>
+        <span>${{ orderForm.shippingAmount?.toLocaleString() || '0.00' }}</span>
+      </div>
+      <div class="total-row total-final">
+        <span><strong>Total:</strong></span>
+        <span><strong>${{ orderForm.totalAmount?.toLocaleString() || '0.00' }}</strong></span>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="cancel()"
+      ></p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="save()"
+      ></p-button>
+    </div>
+  </form>
+
+  <!-- Add Product Dialog -->
+  <p-dialog 
+    [(visible)]="showProductDialog" 
+    header="Add Product"
+    [modal]="true"
+    [style]="{width: '500px'}"
+  >
+    <div class="product-dialog">
+      <div class="form-group">
+        <label for="product">Product *</label>
+        <p-select 
+          id="product"
+          [options]="products" 
+          [(ngModel)]="selectedProduct"
+          optionLabel="name"
+          placeholder="Select Product"
+          (onChange)="unitPrice = selectedProduct?.unitPrice || 0"
+        >
+          <ng-template let-product pTemplate="item">
+            <div>{{ product.name }} - ${{ product.unitPrice }}</div>
+          </ng-template>
+        </p-select>
+      </div>
+      <div class="form-group">
+        <label for="quantity">Quantity *</label>
+        <p-inputNumber 
+          id="quantity"
+          [(ngModel)]="quantity"
+          [min]="1"
+          [showButtons]="true"
+        ></p-inputNumber>
+      </div>
+      <div class="form-group">
+        <label for="unitPrice">Unit Price *</label>
+        <p-inputNumber 
+          id="unitPrice"
+          [(ngModel)]="unitPrice"
+          [min]="0"
+          mode="currency"
+          currency="USD"
+          [showButtons]="true"
+        ></p-inputNumber>
+      </div>
+      <div class="form-group">
+        <label for="discount">Discount %</label>
+        <p-inputNumber 
+          id="discount"
+          [(ngModel)]="discount"
+          [min]="0"
+          [max]="100"
+          [showButtons]="true"
+        ></p-inputNumber>
+      </div>
+      <div class="dialog-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showProductDialog = false; resetLineItemForm()"
+        ></p-button>
+        <p-button 
+          label="Add" 
+          (onClick)="addLineItem()"
+          [disabled]="!selectedProduct || quantity <= 0"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+</div>
+
+

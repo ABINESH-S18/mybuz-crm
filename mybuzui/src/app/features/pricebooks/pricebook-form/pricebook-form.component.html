@@ -1,0 +1,127 @@
+<div class="pricebook-form-container">
+  <p-toast></p-toast>
+  <form class="pricebook-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Price Book Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          pInputText 
+          [(ngModel)]="priceBookForm.name"
+          placeholder="Enter price book name"
+          name="name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="status">Status *</label>
+        <p-select 
+          id="status"
+          [options]="statusOptions" 
+          [(ngModel)]="priceBookForm.status"
+          placeholder="Select Status"
+          name="status"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="isDefault">Default Price Book</label>
+        <p-checkbox 
+          id="isDefault"
+          [(ngModel)]="priceBookForm.isDefault"
+          [binary]="true"
+          name="isDefault"
+        ></p-checkbox>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full-width">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          pInputTextarea 
+          [(ngModel)]="priceBookForm.description"
+          rows="3"
+          placeholder="Enter price book description"
+          name="description"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="accountId">Account ID</label>
+        <input 
+          type="text" 
+          id="accountId" 
+          pInputText 
+          [(ngModel)]="priceBookForm.accountId"
+          placeholder="Enter Account ID"
+          name="accountId"
+        />
+      </div>
+      <div class="form-group">
+        <label for="territoryId">Territory ID</label>
+        <input 
+          type="text" 
+          id="territoryId" 
+          pInputText 
+          [(ngModel)]="priceBookForm.territoryId"
+          placeholder="Enter Territory ID"
+          name="territoryId"
+        />
+      </div>
+      <div class="form-group">
+        <label for="currencyId">Currency ID</label>
+        <input 
+          type="text" 
+          id="currencyId" 
+          pInputText 
+          [(ngModel)]="priceBookForm.currencyId"
+          placeholder="Enter Currency ID"
+          name="currencyId"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="validFrom">Valid From</label>
+        <p-datepicker 
+          id="validFrom"
+          [(ngModel)]="validFrom"
+          dateFormat="yy-mm-dd"
+          [showIcon]="true"
+          name="validFrom"
+        ></p-datepicker>
+      </div>
+      <div class="form-group">
+        <label for="validTo">Valid To</label>
+        <p-datepicker 
+          id="validTo"
+          [(ngModel)]="validTo"
+          dateFormat="yy-mm-dd"
+          [showIcon]="true"
+          name="validTo"
+        ></p-datepicker>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="cancel()"
+      ></p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="save()"
+      ></p-button>
+    </div>
+  </form>
+</div>
+
+

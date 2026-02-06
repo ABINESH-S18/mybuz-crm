@@ -1,0 +1,83 @@
+package com.mybuz.activity.consumer;
+
+import com.mybuz.activity.event.LeadCreatedEvent;
+import com.mybuz.activity.service.TaskAssignmentService;
+import com.mybuz.activity.model.WorkItem;
+import com.mybuz.activity.config.RabbitMQConfig;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+import java.util.UUID;
+
+@Component
+public class LeadCreatedConsumer {
+
+    private static final Logger logger = LoggerFactory.getLogger(LeadCreatedConsumer.class);
+
+    @Autowired
+    private TaskAssignmentService taskAssignmentService;
+
+    @RabbitListener(queues = RabbitMQConfig.QUEUE_NAME)
+    public void handleLeadCreatedEvent(LeadCreatedEvent event) {
+        logger.info("=== LEAD EVENT RECEIVED ===");
+        logger.info("Lead ID: {}", event.getLeadId());
+        logger.info("Name: {} {}", event.getFirstName(), event.getLastName());
+        logger.info("Email: {}", event.getEmail());
+        logger.info("Phone: {}", event.getPhone());
+        logger.info("Status: {}", event.getStatus());
+        logger.info("Source: {}", event.getLeadSource());
+        logger.info("Assigned User: {}", event.getAssignedUserId());
+        logger.info("Created At: {}", event.getCreatedAt());
+        logger.info("=== PROCESSING AUTOMATIC TASK CREATION ===");
+
+        try {
+            // Parse lead ID from string to UUID
+            UUID leadId = UUID.fromString(event.getLeadId());
+            
+            // Use TaskAssignmentService to create tasks and work items automatically
+            List<WorkItem> createdWorkItems = taskAssignmentService.createTasksForEntity(
+                "Lead",      // Entity type
+                leadId,      // Entity ID
+                "CREATED"    // Trigger action
+            );
+            
+            logger.info("=== TASK CREATION COMPLETED ===");
+            logger.info("Total work items created: {}", createdWorkItems.size());
+            
+            if (!createdWorkItems.isEmpty()) {
+                logger.info("Work items details:");
+                for (WorkItem workItem : createdWorkItems) {
+                    logger.info("  - Task: {} | Status: {} | Assigned to: {} | SLA Due: {}", 
+                              workItem.getMasterTask().getName(),
+                              workItem.getStatus(),
+                              workItem.getAssignedEmployee() != null ? 
+                                  workItem.getAssignedEmployee().getFirstName() + " " + 
+                                  workItem.getAssignedEmployee().getLastName() : "Unassigned",
+                              workItem.getSlaDueDate());
+                }
+            } else {
+                logger.warn("No work items were created. Check if master tasks are configured for Lead entity.");
+            }
+            
+            logger.info("=== END SUCCESS ===");
+            
+        } catch (IllegalArgumentException e) {
+            logger.error("=== INVALID LEAD ID FORMAT ===");
+            logger.error("Lead ID: {}", event.getLeadId());
+            logger.error("Error: {}", e.getMessage());
+            logger.error("=== END ERROR ===");
+            
+        } catch (Exception e) {
+            logger.error("=== TASK CREATION FAILED ===");
+            logger.error("Lead ID: {}", event.getLeadId());
+            logger.error("Error Message: {}", e.getMessage());
+            logger.error("Error Class: {}", e.getClass().getName());
+            logger.error("Stack Trace:", e);
+            logger.error("=== END ERROR ===");
+        }
+    }
+}

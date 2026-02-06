@@ -1,0 +1,130 @@
+<div class="account-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+      <p>Loading account...</p>
+    } @else if (account) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <div>
+              <h2>{{ account.name }}</h2>
+              <p class="account-type">{{ account.accountType || 'No type' }}</p>
+            </div>
+            <div class="header-actions">
+              <p-button
+                label="Edit"
+                icon="pi pi-pencil"
+                (onClick)="editAccount()"
+              ></p-button>
+              <p-button
+                label="Back"
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                routerLink="/accounts"
+              ></p-button>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-tabs>
+          <p-tabpanel header="Overview">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Email</label>
+                <p>{{ account.email1 || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Phone</label>
+                <p>{{ account.phoneOffice || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Website</label>
+                <p>
+                  @if (account.website) {
+                    <a [href]="account.website" target="_blank">{{ account.website }}</a>
+                  } @else {
+                    -
+                  }
+                </p>
+              </div>
+              <div class="detail-item">
+                <label>Industry</label>
+                <p>{{ account.industry || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Employees</label>
+                <p>{{ account.employees || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Annual Revenue</label>
+                <p>{{ account.annualRevenue ? '$' + account.annualRevenue.toLocaleString() : '-' }}</p>
+              </div>
+              <div class="detail-item full-width">
+                <label>Description</label>
+                <p>{{ account.description || '-' }}</p>
+              </div>
+            </div>
+          </p-tabpanel>
+
+          <p-tabpanel header="Address">
+            <div class="address-section">
+              <h3>Billing Address</h3>
+              <div class="detail-grid">
+                <div class="detail-item full-width">
+                  <label>Street</label>
+                  <p>{{ account.billingAddressStreet || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>City</label>
+                  <p>{{ account.billingAddressCity || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>State</label>
+                  <p>{{ account.billingAddressState || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Postal Code</label>
+                  <p>{{ account.billingAddressPostalcode || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Country</label>
+                  <p>{{ account.billingAddressCountry || '-' }}</p>
+                </div>
+              </div>
+
+              <h3>Shipping Address</h3>
+              <div class="detail-grid">
+                <div class="detail-item full-width">
+                  <label>Street</label>
+                  <p>{{ account.shippingAddressStreet || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>City</label>
+                  <p>{{ account.shippingAddressCity || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>State</label>
+                  <p>{{ account.shippingAddressState || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Postal Code</label>
+                  <p>{{ account.shippingAddressPostalcode || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Country</label>
+                  <p>{{ account.shippingAddressCountry || '-' }}</p>
+                </div>
+              </div>
+            </div>
+          </p-tabpanel>
+        </p-tabs>
+      </p-card>
+    } @else {
+      <p-card>
+        <p>Account not found</p>
+        <p-button label="Back to Accounts" routerLink="/accounts"></p-button>
+      </p-card>
+    }
+  </div>
+</div>

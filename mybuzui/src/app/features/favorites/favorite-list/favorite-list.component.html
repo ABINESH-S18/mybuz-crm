@@ -1,0 +1,127 @@
+<div class="favorite-list-container">
+  <div class="card">
+    <div class="header">
+      <h2>My Favorites</h2>
+      <div class="header-info">
+        <span>{{ favorites.length }} favorites</span>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <label for="entityType">Filter by Entity Type:</label>
+      <p-select 
+        id="entityType"
+        [options]="entityTypes" 
+        [(ngModel)]="selectedEntityType"
+        (onChange)="onEntityTypeChange()"
+        placeholder="All Entity Types">
+      </p-select>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <i class="pi pi-spin pi-spinner"></i>
+      <p>Loading favorites...</p>
+    </div>
+
+    <div *ngIf="!loading && favorites.length === 0" class="empty-state">
+      <i class="pi pi-star"></i>
+      <p>No favorites yet</p>
+      <small>Start adding favorites by clicking the star icon on any record</small>
+    </div>
+
+    <div *ngIf="!loading && favorites.length > 0" class="favorites-grid">
+      <div *ngFor="let favorite of favorites" class="favorite-card" (click)="viewFavorite(favorite)">
+        <div class="favorite-header">
+          <div class="favorite-icon">
+            <i [class]="'pi ' + getEntityIcon(favorite.entityType)"></i>
+          </div>
+          <div class="favorite-actions">
+            <p-button 
+              icon="pi pi-pencil" 
+              severity="secondary"
+              [text]="true"
+              (onClick)="editFavorite(favorite); $event.stopPropagation()"
+              pTooltip="Edit">
+            </p-button>
+            <p-button 
+              icon="pi pi-trash" 
+              severity="danger"
+              [text]="true"
+              (onClick)="removeFavorite(favorite); $event.stopPropagation()"
+              pTooltip="Remove">
+            </p-button>
+          </div>
+        </div>
+        
+        <div class="favorite-content">
+          <h3>{{ favorite.entityName || favorite.entityId }}</h3>
+          <p class="entity-type">{{ favorite.entityType }}</p>
+          <p *ngIf="favorite.notes" class="notes">{{ favorite.notes }}</p>
+          <div *ngIf="favorite.tags && favorite.tags.length > 0" class="tags">
+            <span *ngFor="let tag of favorite.tags" class="tag">{{ tag }}</span>
+          </div>
+        </div>
+        
+        <div class="favorite-footer">
+          <small>{{ favorite.createdAt | date:'shortDate' }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Favorite Dialog -->
+  <p-dialog 
+    [(visible)]="displayDialog" 
+    header="Edit Favorite"
+    [modal]="true"
+    [style]="{width: '500px'}"
+    (onHide)="selectedFavorite = undefined">
+    <div *ngIf="selectedFavorite" class="favorite-form">
+      <div class="form-group">
+        <label for="entityName">Name</label>
+        <input 
+          pInputText 
+          id="entityName"
+          [(ngModel)]="selectedFavorite.entityName"
+          placeholder="Entity name" />
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Notes</label>
+        <textarea 
+          pInputTextarea 
+          id="notes"
+          [(ngModel)]="selectedFavorite.notes"
+          rows="3"
+          placeholder="Add notes about this favorite">
+        </textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="tags">Tags (comma-separated)</label>
+        <input 
+          pInputText 
+          id="tags"
+          [value]="selectedFavorite.tags?.join(', ') || ''"
+          (input)="onTagsInput($event)"
+          placeholder="tag1, tag2, tag3" />
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="displayDialog = false">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="saveFavorite()">
+      </p-button>
+    </ng-template>
+  </p-dialog>
+</div>
+
+

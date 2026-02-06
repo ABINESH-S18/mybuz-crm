@@ -1,0 +1,248 @@
+<div class="invoice-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+      <p>Loading invoice...</p>
+    } @else if (invoice) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <div>
+              <h2>{{ invoice.invoiceNumber }}</h2>
+              <div class="invoice-meta">
+                <p-tag [value]="invoice.status || 'Draft'" [severity]="getStatusSeverity(invoice.status)"></p-tag>
+                @if (isOverdue()) {
+                  <p-tag value="Overdue" severity="danger"></p-tag>
+                }
+              </div>
+            </div>
+            <div class="header-actions">
+              <p-button 
+                label="Add Payment" 
+                icon="pi pi-money-bill"
+                (onClick)="showPaymentDialog = true"
+                [disabled]="invoice.status === 'Paid'"
+              ></p-button>
+              <p-button 
+                label="Edit" 
+                icon="pi pi-pencil"
+                (onClick)="editInvoice()"
+              ></p-button>
+              <p-button 
+                label="Back" 
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                routerLink="/invoices"
+              ></p-button>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-tabs>
+          <p-tabpanel header="Overview">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Invoice Number</label>
+                <p>{{ invoice.invoiceNumber }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Status</label>
+                <p-tag [value]="invoice.status || 'Draft'" [severity]="getStatusSeverity(invoice.status)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Invoice Date</label>
+                <p>{{ invoice.invoiceDate | date:'shortDate' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Due Date</label>
+                <p>{{ invoice.dueDate ? (invoice.dueDate | date:'shortDate') : '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Total Amount</label>
+                <p class="amount-large">$ {{ invoice.totalAmount | number:'1.2-2' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Paid Amount</label>
+                <p class="paid-amount">$ {{ invoice.paidAmount ? (invoice.paidAmount | number:'1.2-2') : '0' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Balance Due</label>
+                <p [class.overdue-text]="isOverdue()" class="balance-amount">
+                  $ {{ invoice.balanceDue ? (invoice.balanceDue | number:'1.2-2') : '0' }}
+                </p>
+              </div>
+              <div class="detail-item full-width">
+                <label>Description</label>
+                <p>{{ invoice.description || '-' }}</p>
+              </div>
+            </div>
+          </p-tabpanel>
+
+          <p-tabpanel header="Line Items">
+            <p-table [value]="invoice.lineItems || []">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Product</th>
+                  <th>Description</th>
+                  <th>Quantity</th>
+                  <th>Unit Price</th>
+                  <th>Discount %</th>
+                  <th>Tax Rate %</th>
+                  <th>Line Total</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-item>
+                <tr>
+                  <td>{{ item.productName || '-' }}</td>
+                  <td>{{ item.description || '-' }}</td>
+                  <td>{{ item.quantity }}</td>
+                  <td>$ {{ item.unitPrice | number:'1.2-2' }}</td>
+                  <td>{{ item.discountPercent || 0 }}%</td>
+                  <td>{{ item.taxRate || 0 }}%</td>
+                  <td><strong>$ {{ item.lineTotal | number:'1.2-2' }}</strong></td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="footer">
+                <tr>
+                  <td colspan="6" class="text-right"><strong>Subtotal:</strong></td>
+                  <td><strong>$ {{ invoice.subtotal | number:'1.2-2' }}</strong></td>
+                </tr>
+                <tr>
+                  <td colspan="6" class="text-right"><strong>Tax:</strong></td>
+                  <td><strong>$ {{ invoice.taxAmount | number:'1.2-2' }}</strong></td>
+                </tr>
+                <tr>
+                  <td colspan="6" class="text-right"><strong>Discount:</strong></td>
+                  <td><strong>$ {{ invoice.discountAmount | number:'1.2-2' }}</strong></td>
+                </tr>
+                <tr>
+                  <td colspan="6" class="text-right"><strong>Total:</strong></td>
+                  <td><strong class="total-amount">$ {{ invoice.totalAmount | number:'1.2-2' }}</strong></td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </p-tabpanel>
+
+          <p-tabpanel header="Payments">
+            <p-table [value]="invoice.payments || []">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Payment Number</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Reference</th>
+                  <th>Notes</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-payment>
+                <tr>
+                  <td>{{ payment.paymentNumber || '-' }}</td>
+                  <td>{{ payment.paymentDate | date:'shortDate' }}</td>
+                  <td><strong>$ {{ payment.amount | number:'1.2-2' }}</strong></td>
+                  <td>{{ payment.paymentMethod || '-' }}</td>
+                  <td>{{ payment.referenceNumber || '-' }}</td>
+                  <td>{{ payment.notes || '-' }}</td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="6" class="text-center">No payments found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </p-tabpanel>
+        </p-tabs>
+      </p-card>
+    } @else {
+      <p-card>
+        <p>Invoice not found</p>
+        <p-button label="Back to Invoices" routerLink="/invoices"></p-button>
+      </p-card>
+    }
+  </div>
+
+  <!-- Payment Dialog -->
+  <p-dialog 
+    [(visible)]="showPaymentDialog" 
+    header="Add Payment"
+    [modal]="true"
+    [style]="{width: '500px'}"
+    (onHide)="resetPaymentForm()"
+  >
+    <form [formGroup]="paymentForm" (ngSubmit)="onPaymentSubmit()">
+      <div class="form-group">
+        <label for="amount" class="form-label">Amount *</label>
+        <p-inputNumber 
+          id="amount"
+          formControlName="amount"
+          mode="decimal"
+          [min]="0.01"
+          [max]="invoice?.balanceDue || 999999"
+          [maxFractionDigits]="2"
+          placeholder="Enter payment amount"
+          styleClass="w-full"
+        ></p-inputNumber>
+      </div>
+
+      <div class="form-group">
+        <label for="paymentDate" class="form-label">Payment Date *</label>
+        <p-datepicker 
+          id="paymentDate"
+          formControlName="paymentDate"
+          [showIcon]="true"
+          dateFormat="yy-mm-dd"
+          styleClass="w-full"
+        ></p-datepicker>
+      </div>
+
+      <div class="form-group">
+        <label for="paymentMethod" class="form-label">Payment Method</label>
+        <p-select 
+          id="paymentMethod"
+          formControlName="paymentMethod"
+          [options]="paymentMethodOptions"
+          placeholder="Select method"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+
+      <div class="form-group">
+        <label for="referenceNumber" class="form-label">Reference Number</label>
+        <input 
+          id="referenceNumber"
+          type="text" 
+          pInputText 
+          formControlName="referenceNumber"
+          placeholder="Enter reference number"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="notes" class="form-label">Notes</label>
+        <textarea 
+          id="notes"
+          pInputTextarea 
+          formControlName="notes"
+          rows="3"
+          placeholder="Enter notes"
+        ></textarea>
+      </div>
+
+      <div class="form-actions">
+        <p-button 
+          type="button" 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showPaymentDialog = false"
+        ></p-button>
+        <p-button 
+          type="submit" 
+          label="Add Payment" 
+          [loading]="paymentLoading"
+          [disabled]="paymentForm.invalid"
+        ></p-button>
+      </div>
+    </form>
+  </p-dialog>
+</div>

@@ -1,0 +1,401 @@
+<div class="module-builder-container">
+  <div class="card">
+    <div class="header">
+      <h2>Module Builder</h2>
+      <p-button 
+        label="Create Module" 
+        icon="pi pi-plus"
+        (onClick)="createModule()">
+      </p-button>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <i class="pi pi-spin pi-spinner"></i>
+      <p>Loading modules...</p>
+    </div>
+
+    <div *ngIf="!loading && modules.length === 0" class="empty-state">
+      <i class="pi pi-cog"></i>
+      <p>No custom modules found</p>
+      <small>Create your first custom module to get started</small>
+    </div>
+
+    <p-table 
+      *ngIf="!loading && modules.length > 0"
+      [value]="modules"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      styleClass="p-datatable-striped">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Module Name</th>
+          <th>Display Name</th>
+          <th>Table Name</th>
+          <th>Status</th>
+          <th>Fields</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-module>
+        <tr>
+          <td><strong>{{ module.moduleName }}</strong></td>
+          <td>{{ module.displayName }}</td>
+          <td><code>{{ module.tableName }}</code></td>
+          <td>
+            <p-tag 
+              [value]="module.isActive ? 'Active' : 'Inactive'"
+              [severity]="module.isActive ? 'success' : 'secondary'">
+            </p-tag>
+          </td>
+          <td>{{ module.fields?.length || 0 }} fields</td>
+          <td>
+            <div class="action-buttons">
+              <p-button 
+                icon="pi pi-pencil" 
+                severity="secondary"
+                [text]="true"
+                (onClick)="editModule(module)"
+                pTooltip="Edit">
+              </p-button>
+              <p-button 
+                *ngIf="!module.isActive"
+                icon="pi pi-check" 
+                severity="success"
+                [text]="true"
+                (onClick)="activateModule(module)"
+                pTooltip="Activate">
+              </p-button>
+              <p-button 
+                *ngIf="module.isActive"
+                icon="pi pi-times" 
+                severity="secondary"
+                [text]="true"
+                (onClick)="deactivateModule(module)"
+                pTooltip="Deactivate">
+              </p-button>
+              <p-button 
+                icon="pi pi-trash" 
+                severity="danger"
+                [text]="true"
+                (onClick)="deleteModule(module)"
+                [disabled]="module.isActive"
+                pTooltip="Delete">
+              </p-button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Module Editor Dialog -->
+  <p-dialog 
+    [(visible)]="displayModuleDialog" 
+    header="{{ selectedModule?.id ? 'Edit Module' : 'Create Module' }}"
+    [modal]="true"
+    [style]="{width: '800px'}"
+    (onHide)="selectedModule = undefined">
+    <div *ngIf="selectedModule" class="module-editor">
+      <div class="form-section">
+        <h4>Module Information</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="moduleName">Module Name *</label>
+            <input 
+              pInputText 
+              id="moduleName"
+              [(ngModel)]="selectedModule.moduleName"
+              placeholder="e.g., custom_product"
+              [disabled]="!!selectedModule.id" />
+            <small>Lowercase, no spaces (e.g., custom_product)</small>
+          </div>
+
+          <div class="form-group">
+            <label for="displayName">Display Name *</label>
+            <input 
+              pInputText 
+              id="displayName"
+              [(ngModel)]="selectedModule.displayName"
+              placeholder="e.g., Custom Product" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea 
+            pInputTextarea 
+            id="description"
+            [(ngModel)]="selectedModule.description"
+            rows="2"
+            placeholder="Enter module description">
+          </textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="icon">Icon</label>
+            <input 
+              pInputText 
+              id="icon"
+              [(ngModel)]="selectedModule.icon"
+              placeholder="pi pi-box" />
+          </div>
+
+          <div class="form-group">
+            <label for="menuLabel">Menu Label</label>
+            <input 
+              pInputText 
+              id="menuLabel"
+              [(ngModel)]="selectedModule.menuLabel"
+              placeholder="Menu label" />
+          </div>
+
+          <div class="form-group">
+            <label for="menuOrder">Menu Order</label>
+            <input 
+              type="number"
+              pInputText 
+              id="menuOrder"
+              [(ngModel)]="selectedModule.menuOrder"
+              placeholder="0" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hasActivities">Has Activities</label>
+            <p-toggleSwitch 
+              id="hasActivities"
+              [(ngModel)]="selectedModule.hasActivities">
+            </p-toggleSwitch>
+          </div>
+
+          <div class="form-group">
+            <label for="hasNotes">Has Notes</label>
+            <p-toggleSwitch 
+              id="hasNotes"
+              [(ngModel)]="selectedModule.hasNotes">
+            </p-toggleSwitch>
+          </div>
+
+          <div class="form-group">
+            <label for="hasAttachments">Has Attachments</label>
+            <p-toggleSwitch 
+              id="hasAttachments"
+              [(ngModel)]="selectedModule.hasAttachments">
+            </p-toggleSwitch>
+          </div>
+
+          <div class="form-group">
+            <label for="hasAudit">Has Audit</label>
+            <p-toggleSwitch 
+              id="hasAudit"
+              [(ngModel)]="selectedModule.hasAudit">
+            </p-toggleSwitch>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fields Section -->
+      <div class="form-section">
+        <div class="section-header">
+          <h4>Fields</h4>
+          <p-button 
+            label="Add Field" 
+            icon="pi pi-plus"
+            size="small"
+            (onClick)="addField()"
+            [disabled]="!selectedModule.id">
+          </p-button>
+        </div>
+
+        <div *ngIf="!selectedModule.fields || selectedModule.fields.length === 0" class="empty-fields">
+          <p>No fields yet. Save the module first, then add fields.</p>
+        </div>
+
+        <div *ngIf="selectedModule.fields && selectedModule.fields.length > 0" class="fields-list">
+          <div *ngFor="let field of selectedModule.fields; let i = index" class="field-item">
+            <div class="field-info">
+              <span class="field-label">{{ field.fieldLabel }}</span>
+              <span class="field-type">{{ field.fieldType }}</span>
+              <span *ngIf="field.isRequired" class="required-badge">Required</span>
+            </div>
+            <div class="field-actions">
+              <p-button 
+                icon="pi pi-pencil" 
+                severity="secondary"
+                [text]="true"
+                (onClick)="editField(field, i)"
+                pTooltip="Edit">
+              </p-button>
+              <p-button 
+                icon="pi pi-trash" 
+                severity="danger"
+                [text]="true"
+                (onClick)="deleteField(field, i)"
+                pTooltip="Delete">
+              </p-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="displayModuleDialog = false">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="saveModule()">
+      </p-button>
+    </ng-template>
+  </p-dialog>
+
+  <!-- Field Editor Dialog -->
+  <p-dialog 
+    [(visible)]="displayFieldDialog" 
+    header="{{ fieldIndex >= 0 ? 'Edit Field' : 'Add Field' }}"
+    [modal]="true"
+    [style]="{width: '600px'}"
+    (onHide)="selectedField = undefined">
+    <div *ngIf="selectedField" class="field-editor">
+      <div class="form-group">
+        <label for="fieldLabel">Field Label *</label>
+        <input 
+          pInputText 
+          id="fieldLabel"
+          [(ngModel)]="selectedField.fieldLabel"
+          (input)="selectedField.fieldName = selectedField.fieldLabel.toLowerCase().replace(/[^a-z0-9]+/g, '_')"
+          placeholder="e.g., Product Name" />
+      </div>
+
+      <div class="form-group">
+        <label for="fieldName">Field Name *</label>
+        <input 
+          pInputText 
+          id="fieldName"
+          [(ngModel)]="selectedField.fieldName"
+          placeholder="e.g., product_name"
+          [disabled]="!!selectedField.id" />
+        <small>Database column name (auto-generated from label)</small>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fieldType">Field Type *</label>
+          <p-select 
+            id="fieldType"
+            [options]="fieldTypes" 
+            [(ngModel)]="selectedField.fieldType"
+            placeholder="Select Type">
+          </p-select>
+        </div>
+
+        <div class="form-group">
+          <label for="displayOrder">Display Order</label>
+          <input 
+            type="number"
+            pInputText 
+            id="displayOrder"
+            [(ngModel)]="selectedField.displayOrder"
+            placeholder="0" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="isRequired">Required</label>
+          <p-toggleSwitch 
+            id="isRequired"
+            [(ngModel)]="selectedField.isRequired">
+          </p-toggleSwitch>
+        </div>
+
+        <div class="form-group">
+          <label for="isUnique">Unique</label>
+          <p-toggleSwitch 
+            id="isUnique"
+            [(ngModel)]="selectedField.isUnique">
+          </p-toggleSwitch>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="defaultValue">Default Value</label>
+        <input 
+          pInputText 
+          id="defaultValue"
+          [(ngModel)]="selectedField.defaultValue"
+          placeholder="Default value" />
+      </div>
+
+      <div class="form-group">
+        <label for="helpText">Help Text</label>
+        <input 
+          pInputText 
+          id="helpText"
+          [(ngModel)]="selectedField.helpText"
+          placeholder="Help text for users" />
+      </div>
+
+      <div *ngIf="selectedField.fieldType === 'PICKLIST' || selectedField.fieldType === 'MULTISELECT'" class="form-group">
+        <label>Options (one per line)</label>
+        <textarea 
+          pInputTextarea 
+          [value]="selectedField.options?.join('\n') || ''"
+            (input)="onOptionsInput($event)"
+          rows="5"
+          placeholder="Option 1&#10;Option 2&#10;Option 3">
+        </textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="isSearchable">Searchable</label>
+          <p-toggleSwitch 
+            id="isSearchable"
+            [(ngModel)]="selectedField.isSearchable">
+          </p-toggleSwitch>
+        </div>
+
+        <div class="form-group">
+          <label for="isListView">List View</label>
+          <p-toggleSwitch 
+            id="isListView"
+            [(ngModel)]="selectedField.isListView">
+          </p-toggleSwitch>
+        </div>
+
+        <div class="form-group">
+          <label for="isDetailView">Detail View</label>
+          <p-toggleSwitch 
+            id="isDetailView"
+            [(ngModel)]="selectedField.isDetailView">
+          </p-toggleSwitch>
+        </div>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="displayFieldDialog = false">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="saveField()">
+      </p-button>
+    </ng-template>
+  </p-dialog>
+</div>
+
+

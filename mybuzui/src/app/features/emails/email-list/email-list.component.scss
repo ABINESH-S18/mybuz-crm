@@ -1,0 +1,77 @@
+.email-list-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 2rem;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.card-header h2 {
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.email-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.email-link:hover {
+  text-decoration: underline;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.unread {
+  font-weight: 600;
+  background-color: #f0f4ff;
+}
+
+.email-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.email-header {
+  border-bottom: 1px solid #dee2e6;
+  padding-bottom: 1rem;
+}
+
+.email-header p {
+  margin: 0.5rem 0;
+}
+
+.email-body {
+  min-height: 200px;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+}
+
+.email-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}

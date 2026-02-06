@@ -1,0 +1,35 @@
+package com.mybuz.auth.config;
+
+import java.util.Queue;
+
+import javax.naming.Binding;
+
+import org.springframework.amqp.core.TopicExchange;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class RabbitMQConfig {
+
+    public static final String LEAD_EXCHANGE = "lead.exchange";
+    public static final String TASK_QUEUE = "activity.task.queue";
+    public static final String ROUTING_KEY = "lead.created";
+
+    @Bean
+    public TopicExchange leadExchange() {
+        return new TopicExchange(LEAD_EXCHANGE, true, false);
+    }
+
+    @Bean
+    public Queue taskQueue() {
+        return new Queue(TASK_QUEUE, true);
+    }
+
+    @Bean
+    public Binding leadTaskBinding() {
+        return BindingBuilder
+                .bind(taskQueue())
+                .to(leadExchange())
+                .with(ROUTING_KEY);
+    }
+}

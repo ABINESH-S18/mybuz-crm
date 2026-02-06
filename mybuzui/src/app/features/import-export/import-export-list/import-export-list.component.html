@@ -1,0 +1,305 @@
+<div class="import-export-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Import / Export</h2>
+          <div class="header-actions">
+            <p-button 
+              label="New Import" 
+              icon="pi pi-upload"
+              (onClick)="showImportDialog = true"
+            ></p-button>
+            <p-button 
+              label="New Export" 
+              icon="pi pi-download"
+              (onClick)="showExportDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      <p-tabs>
+        <!-- Import Jobs Tab -->
+        <p-tabpanel header="Import Jobs">
+          <div class="filter-section">
+            <p-select 
+              [options]="entityTypeOptions" 
+              [(ngModel)]="importEntityType"
+              placeholder="Filter by Entity Type"
+              (onChange)="loadImportJobs()"
+            ></p-select>
+          </div>
+
+          @if (importLoading) {
+            <p>Loading import jobs...</p>
+          } @else {
+            <p-table 
+              [value]="importJobs" 
+              [paginator]="false"
+              [lazy]="true"
+              (onLazyLoad)="loadImportJobs($event)"
+              [totalRecords]="importTotalRecords"
+              [rows]="pageSize"
+            >
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>File Name</th>
+                  <th>Entity Type</th>
+                  <th>Status</th>
+                  <th>Progress</th>
+                  <th>Records</th>
+                  <th>Created</th>
+                  <th>Actions</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-job>
+                <tr>
+                  <td>{{ job.fileName }}</td>
+                  <td>
+                    <p-tag [value]="job.entityType" severity="info"></p-tag>
+                  </td>
+                  <td>
+                    <p-tag [value]="job.status || 'PENDING'" [severity]="getStatusSeverity(job.status)"></p-tag>
+                  </td>
+                  <td>
+                    @if (job.totalRecords && job.totalRecords > 0) {
+                      <p-progressBar 
+                        [value]="(job.processedRecords || 0) / job.totalRecords * 100"
+                      ></p-progressBar>
+                      <small>{{ job.processedRecords || 0 }} / {{ job.totalRecords }}</small>
+                    } @else {
+                      <span>-</span>
+                    }
+                  </td>
+                  <td>
+                    <div>Total: {{ job.totalRecords || 0 }}</div>
+                    <div class="text-success">Success: {{ job.successfulRecords || 0 }}</div>
+                    @if (job.failedRecords && job.failedRecords > 0) {
+                      <div class="text-danger">Failed: {{ job.failedRecords }}</div>
+                    }
+                  </td>
+                  <td>{{ job.createdAt | date:'short' }}</td>
+                  <td>
+                    @if (job.status === 'PENDING' || job.status === 'PROCESSING') {
+                      <p-button 
+                        icon="pi pi-times" 
+                        [rounded]="true"
+                        [text]="true"
+                        severity="danger"
+                        (onClick)="cancelImportJob(job)"
+                        pTooltip="Cancel"
+                      ></p-button>
+                    }
+                    @if (job.errorFilePath) {
+                      <p-button 
+                        icon="pi pi-download" 
+                        [rounded]="true"
+                        [text]="true"
+                        severity="secondary"
+                        (onClick)="downloadErrorFile(job)"
+                        pTooltip="Download Error File"
+                      ></p-button>
+                    }
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" class="text-center">No import jobs found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+
+            <p-paginator
+              [rows]="pageSize"
+              [totalRecords]="importTotalRecords"
+              [first]="importFirst"
+              (onPageChange)="onImportPageChange($event)"
+            ></p-paginator>
+          }
+        </p-tabpanel>
+
+        <!-- Export Jobs Tab -->
+        <p-tabpanel header="Export Jobs">
+          <div class="filter-section">
+            <p-select 
+              [options]="entityTypeOptions" 
+              [(ngModel)]="exportEntityType"
+              placeholder="Filter by Entity Type"
+              (onChange)="loadExportJobs()"
+            ></p-select>
+          </div>
+
+          @if (exportLoading) {
+            <p>Loading export jobs...</p>
+          } @else {
+            <p-table 
+              [value]="exportJobs" 
+              [paginator]="false"
+              [lazy]="true"
+              (onLazyLoad)="loadExportJobs($event)"
+              [totalRecords]="exportTotalRecords"
+              [rows]="pageSize"
+            >
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>File Name</th>
+                  <th>Entity Type</th>
+                  <th>File Type</th>
+                  <th>Status</th>
+                  <th>Records</th>
+                  <th>Created</th>
+                  <th>Actions</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-job>
+                <tr>
+                  <td>{{ job.fileName || '-' }}</td>
+                  <td>
+                    <p-tag [value]="job.entityType" severity="info"></p-tag>
+                  </td>
+                  <td>
+                    <p-tag [value]="job.fileType || 'CSV'" severity="secondary"></p-tag>
+                  </td>
+                  <td>
+                    <p-tag [value]="job.status || 'PENDING'" [severity]="getStatusSeverity(job.status)"></p-tag>
+                  </td>
+                  <td>{{ job.exportedRecords || 0 }} / {{ job.totalRecords || 0 }}</td>
+                  <td>{{ job.createdAt | date:'short' }}</td>
+                  <td>
+                    @if (job.status === 'COMPLETED' && job.fileName) {
+                      <p-button 
+                        icon="pi pi-download" 
+                        [rounded]="true"
+                        [text]="true"
+                        severity="success"
+                        (onClick)="downloadExportFile(job)"
+                        pTooltip="Download"
+                      ></p-button>
+                    }
+                    @if (job.status === 'PENDING' || job.status === 'PROCESSING') {
+                      <p-button 
+                        icon="pi pi-times" 
+                        [rounded]="true"
+                        [text]="true"
+                        severity="danger"
+                        (onClick)="cancelExportJob(job)"
+                        pTooltip="Cancel"
+                      ></p-button>
+                    }
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" class="text-center">No export jobs found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+
+            <p-paginator
+              [rows]="pageSize"
+              [totalRecords]="exportTotalRecords"
+              [first]="exportFirst"
+              (onPageChange)="onExportPageChange($event)"
+            ></p-paginator>
+          }
+        </p-tabpanel>
+      </p-tabs>
+    </p-card>
+  </div>
+
+  <!-- Import Dialog -->
+  <p-dialog 
+    [(visible)]="showImportDialog" 
+    header="Import Data"
+    [modal]="true"
+    [style]="{width: '600px'}"
+  >
+    <div class="import-form">
+      <div class="form-group">
+        <label>Entity Type *</label>
+        <p-select 
+          [(ngModel)]="importForm.entityType"
+          [options]="entityTypeOptions"
+          placeholder="Select entity type"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+
+      <div class="form-group">
+        <label>File *</label>
+        <p-fileUpload 
+          mode="basic"
+          [auto]="false"
+          [chooseLabel]="'Choose File'"
+          (onSelect)="onFileSelect($event)"
+          accept=".csv,.xlsx,.xls"
+          styleClass="w-full"
+        ></p-fileUpload>
+        @if (selectedFile) {
+          <small>Selected: {{ selectedFile.name }} ({{ formatFileSize(selectedFile.size) }})</small>
+        }
+      </div>
+
+      <div class="form-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showImportDialog = false"
+        ></p-button>
+        <p-button 
+          label="Import" 
+          [disabled]="!importForm.entityType || !selectedFile"
+          (onClick)="submitImport()"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+
+  <!-- Export Dialog -->
+  <p-dialog 
+    [(visible)]="showExportDialog" 
+    header="Export Data"
+    [modal]="true"
+    [style]="{width: '600px'}"
+  >
+    <div class="export-form">
+      <div class="form-group">
+        <label>Entity Type *</label>
+        <p-select 
+          [(ngModel)]="exportForm.entityType"
+          [options]="entityTypeOptions"
+          placeholder="Select entity type"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+
+      <div class="form-group">
+        <label>File Type *</label>
+        <p-select 
+          [(ngModel)]="exportForm.fileType"
+          [options]="fileTypeOptions"
+          placeholder="Select file type"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+
+      <div class="form-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showExportDialog = false"
+        ></p-button>
+        <p-button 
+          label="Export" 
+          [disabled]="!exportForm.entityType || !exportForm.fileType"
+          (onClick)="submitExport()"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+</div>

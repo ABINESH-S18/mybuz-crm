@@ -1,0 +1,206 @@
+<div class="calendar-container">
+  <p-toast></p-toast>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Calendar</h2>
+          <div class="header-actions">
+            <p-button
+              label="Today"
+              icon="pi pi-calendar"
+              severity="secondary"
+              (onClick)="goToToday()"
+            ></p-button>
+            <p-button
+              label="Previous"
+              icon="pi pi-chevron-left"
+              severity="secondary"
+              (onClick)="previousPeriod()"
+            ></p-button>
+            <p-button
+              label="Next"
+              icon="pi pi-chevron-right"
+              severity="secondary"
+              (onClick)="nextPeriod()"
+            ></p-button>
+            <p-button
+              label="New Event"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      <div class="view-selector">
+        <p-button
+          [label]="'Month'"
+          [outlined]="view !== 'month'"
+          (onClick)="setView('month')"
+        ></p-button>
+        <p-button
+          [label]="'Week'"
+          [outlined]="view !== 'week'"
+          (onClick)="setView('week')"
+        ></p-button>
+        <p-button
+          [label]="'Day'"
+          [outlined]="view !== 'day'"
+          (onClick)="setView('day')"
+        ></p-button>
+        <p-button
+          [label]="'List'"
+          [outlined]="view !== 'list'"
+          (onClick)="setView('list')"
+        ></p-button>
+      </div>
+
+      <div class="current-period">
+        <h3>{{ getPeriodLabel() }}</h3>
+      </div>
+
+      @if (loading) {
+        <p>Loading events...</p>
+      } @else {
+        @if (view === 'month') {
+          <div class="calendar-month">
+            <div class="calendar-header">
+              @for (day of weekDays; track day) {
+                <div class="calendar-day-header">{{ day }}</div>
+              }
+            </div>
+            <div class="calendar-grid">
+              @for (week of calendarWeeks; track week.weekNumber) {
+                @for (day of week.days; track day.date) {
+                  <div class="calendar-day" [class.today]="isToday(day.date)" [class.other-month]="!day.isCurrentMonth">
+                    <div class="day-number">{{ day.dayNumber }}</div>
+                    <div class="day-events">
+                      @for (event of getEventsForDay(day.date); track event.id) {
+                        <div class="event-item" (click)="viewEvent(event)" [title]="event.title">
+                          <p-tag [value]="event.title" [severity]="getEventSeverity(event)"></p-tag>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
+              }
+            </div>
+          </div>
+        } @else if (view === 'week') {
+          <div class="calendar-week">
+            <div class="week-header">
+              <div class="time-column"></div>
+              @for (day of weekDays; track day) {
+                <div class="week-day-header">{{ day }}<br>{{ getWeekDayDate(day) }}</div>
+              }
+            </div>
+            <div class="week-grid">
+              @for (hour of hours; track hour) {
+                <div class="week-row">
+                  <div class="time-slot">{{ hour }}</div>
+                  @for (day of weekDays; track day) {
+                    <div class="week-cell">
+                      @for (event of getEventsForHour(day, hour); track event.id) {
+                        <div class="event-block" (click)="viewEvent(event)" [title]="event.title">
+                          {{ event.title }}
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        } @else if (view === 'day') {
+          <div class="calendar-day-view">
+            <div class="day-header">
+              <h3>{{ currentDate | date:'fullDate' }}</h3>
+            </div>
+            <div class="day-timeline">
+              @for (hour of hours; track hour) {
+                <div class="timeline-row">
+                  <div class="time-label">{{ hour }}</div>
+                  <div class="timeline-content">
+                    @for (event of getEventsForHour('', hour); track event.id) {
+                      <div class="event-block" (click)="viewEvent(event)" [title]="event.title">
+                        <strong>{{ event.title }}</strong>
+                        @if (event.location) {
+                          <span class="event-location">{{ event.location }}</span>
+                        }
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="event-list">
+            @for (event of events; track event.id) {
+              <div class="event-list-item" (click)="viewEvent(event)">
+                <div class="event-date">
+                  <strong>{{ event.startDate | date:'short' }}</strong>
+                </div>
+                <div class="event-details">
+                  <h4>{{ event.title }}</h4>
+                  @if (event.location) {
+                    <p class="event-location">{{ event.location }}</p>
+                  }
+                  @if (event.description) {
+                    <p class="event-description">{{ event.description }}</p>
+                  }
+                </div>
+                <div class="event-status">
+                  <p-tag [value]="event.status || 'Scheduled'" [severity]="getEventSeverity(event)"></p-tag>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="selectedEvent ? 'Edit Event' : 'Create Event'"
+    [modal]="true"
+    [style]="{width: '700px'}"
+    (onHide)="resetForm()"
+  >
+    <app-event-form
+      [event]="selectedEvent"
+      (saved)="onEventSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-event-form>
+  </p-dialog>
+
+  <!-- View Event Dialog -->
+  <p-dialog
+    [(visible)]="showViewDialog"
+    [header]="viewingEvent?.title"
+    [modal]="true"
+    [style]="{width: '600px'}"
+    (onHide)="showViewDialog = false"
+  >
+    @if (viewingEvent) {
+      <div class="event-detail">
+        <p><strong>Start:</strong> {{ viewingEvent.startDate | date:'short' }}</p>
+        <p><strong>End:</strong> {{ viewingEvent.endDate | date:'short' }}</p>
+        @if (viewingEvent.location) {
+          <p><strong>Location:</strong> {{ viewingEvent.location }}</p>
+        }
+        @if (viewingEvent.description) {
+          <p><strong>Description:</strong> {{ viewingEvent.description }}</p>
+        }
+        <p><strong>Status:</strong> {{ viewingEvent.status || 'Scheduled' }}</p>
+        <div class="event-actions">
+          <p-button label="Edit" icon="pi pi-pencil" (onClick)="editEvent(viewingEvent)"></p-button>
+          <p-button label="Close" severity="secondary" (onClick)="showViewDialog = false"></p-button>
+        </div>
+      </div>
+    }
+  </p-dialog>
+</div>

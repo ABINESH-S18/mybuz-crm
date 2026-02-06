@@ -1,0 +1,128 @@
+<div class="workflow-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+      <p>Loading workflow...</p>
+    } @else if (workflow) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <div>
+              <h2>{{ workflow.name }}</h2>
+              <div class="workflow-meta">
+                <p-tag [value]="workflow.status || 'Draft'" [severity]="getStatusSeverity(workflow.status)"></p-tag>
+                <p-tag [value]="workflow.entityType" severity="info"></p-tag>
+                <p-tag [value]="workflow.triggerType" severity="secondary"></p-tag>
+              </div>
+            </div>
+            <div class="header-actions">
+              <p-button
+                label="Edit"
+                icon="pi pi-pencil"
+                (onClick)="editWorkflow()"
+              ></p-button>
+              <p-button
+                label="Back"
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                routerLink="/workflows"
+              ></p-button>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-tabs>
+          <p-tabpanel header="Overview">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Name</label>
+                <p>{{ workflow.name }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Status</label>
+                <p-tag [value]="workflow.status || 'Draft'" [severity]="getStatusSeverity(workflow.status)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Entity Type</label>
+                <p-tag [value]="workflow.entityType" severity="info"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Trigger Type</label>
+                <p-tag [value]="workflow.triggerType" severity="secondary"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Trigger Field</label>
+                <p>{{ workflow.triggerField || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Trigger Value</label>
+                <p>{{ workflow.triggerValue || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Active</label>
+                <p>{{ workflow.isActive ? 'Yes' : 'No' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Execution Count</label>
+                <p>{{ workflow.executionCount || 0 }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Last Executed</label>
+                <p>{{ workflow.lastExecutedAt ? (workflow.lastExecutedAt | date:'short') : '-' }}</p>
+              </div>
+              <div class="detail-item full-width">
+                <label>Description</label>
+                <p>{{ workflow.description || '-' }}</p>
+              </div>
+            </div>
+          </p-tabpanel>
+
+          <p-tabpanel header="Rules">
+            <p-table [value]="workflow.rules || []">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Sort Order</th>
+                  <th>Action Type</th>
+                  <th>Condition</th>
+                  <th>Action Config</th>
+                  <th>Active</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-rule let-i="rowIndex">
+                <tr>
+                  <td>{{ rule.sortOrder || i }}</td>
+                  <td>
+                    <p-tag [value]="rule.actionType" severity="info"></p-tag>
+                  </td>
+                  <td>
+                    @if (rule.conditionField) {
+                      {{ rule.conditionField }} {{ rule.conditionOperator }} {{ rule.conditionValue }}
+                    } @else {
+                      Always
+                    }
+                  </td>
+                  <td>
+                    <code>{{ rule.actionConfig || '-' }}</code>
+                  </td>
+                  <td>
+                    <p-tag [value]="rule.isActive ? 'Yes' : 'No'" [severity]="rule.isActive ? 'success' : 'secondary'"></p-tag>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="5" class="text-center">No rules found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </p-tabpanel>
+        </p-tabs>
+      </p-card>
+    } @else {
+      <p-card>
+        <p>Workflow not found</p>
+        <p-button label="Back to Workflows" routerLink="/workflows"></p-button>
+      </p-card>
+    }
+  </div>
+</div>

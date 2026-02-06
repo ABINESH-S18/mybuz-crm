@@ -1,0 +1,103 @@
+.field-permission-matrix-container {
+  padding: 1rem;
+  display: flex;
+  gap: 2rem;
+
+  .card {
+    flex: 1;
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .header {
+      margin-bottom: 2rem;
+
+      .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      h2 {
+        margin: 0;
+        color: #333;
+      }
+    }
+
+    .filter-section {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-end;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+
+      .filter-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        label {
+          font-weight: 500;
+          font-size: 0.875rem;
+        }
+      }
+    }
+
+    .permissions-table {
+      margin-top: 1rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #999;
+
+      i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+    }
+  }
+
+  .info-section {
+    width: 300px;
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+
+    h3 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+
+        .permission-badge {
+          display: inline-block;
+          padding: 0.25rem 0.75rem;
+          border-radius: 4px;
+          color: white;
+          font-weight: 500;
+          font-size: 0.75rem;
+          min-width: 100px;
+          text-align: center;
+        }
+      }
+    }
+  }
+}
+

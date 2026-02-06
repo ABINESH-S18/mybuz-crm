@@ -1,0 +1,101 @@
+<div class="saved-searches">
+  <div class="searches-section" *ngIf="savedSearches.length > 0">
+    <h4>My Saved Searches</h4>
+    <div class="searches-list">
+      <div *ngFor="let search of savedSearches" class="search-item">
+        <span class="search-name" (click)="loadSearch(search)">
+          <i class="pi pi-bookmark" *ngIf="search.isDefault"></i>
+          {{ search.searchName }}
+        </span>
+        <div class="search-actions">
+          <p-button 
+            icon="pi pi-pencil" 
+            severity="secondary"
+            [text]="true"
+            size="small"
+            (onClick)="selectedSearch = search; displayDialog = true"
+            pTooltip="Edit">
+          </p-button>
+          <p-button 
+            icon="pi pi-trash" 
+            severity="danger"
+            [text]="true"
+            size="small"
+            (onClick)="deleteSearch(search)"
+            pTooltip="Delete">
+          </p-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="searches-section" *ngIf="sharedSearches.length > 0">
+    <h4>Shared Searches</h4>
+    <div class="searches-list">
+      <div *ngFor="let search of sharedSearches" class="search-item">
+        <span class="search-name" (click)="loadSearch(search)">
+          {{ search.searchName }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Search Dialog -->
+  <p-dialog 
+    [(visible)]="displayDialog" 
+    [header]="selectedSearch?.id ? 'Edit Saved Search' : 'Save Search'"
+    [modal]="true"
+    [style]="{width: '500px'}"
+  (onHide)="selectedSearch = null">
+    <div *ngIf="selectedSearch" class="save-search-form">
+      <div class="form-group">
+        <label for="searchName">Search Name *</label>
+        <input 
+          pInputText 
+          id="searchName"
+          [(ngModel)]="selectedSearch.searchName"
+          placeholder="Enter search name" />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea 
+          pInputTextarea 
+          id="description"
+          [(ngModel)]="selectedSearch.description"
+          rows="2"
+          placeholder="Search description">
+        </textarea>
+      </div>
+
+      <div class="checkbox-group">
+        <p-checkbox 
+          [(ngModel)]="selectedSearch.isShared"
+          label="Share with all users"
+          binary="true">
+        </p-checkbox>
+        <p-checkbox 
+          [(ngModel)]="selectedSearch.isDefault"
+          label="Set as default"
+          binary="true">
+        </p-checkbox>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="displayDialog = false">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="saveSearch()">
+      </p-button>
+    </ng-template>
+  </p-dialog>
+</div>
+
+

@@ -1,0 +1,120 @@
+<div class="register-container">
+  <p-toast></p-toast>
+  <div class="register-card-wrapper wider">
+    <p-card styleClass="register-card">
+      <ng-template pTemplate="header">
+        <div class="register-header">
+          <h1>MyBuz CRM</h1>
+          <p>Create your account</p>
+        </div>
+      </ng-template>
+      
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="username" class="form-label">Username</label>
+            <span class="p-input-icon-left w-full">
+              <i class="pi pi-user"></i>
+              <input 
+                id="username"
+                type="text" 
+                pInputText 
+                formControlName="username"
+                placeholder="Choose a username"
+                class="w-full"
+              />
+            </span>
+            @if (registerForm.get('username')?.invalid && registerForm.get('username')?.touched) {
+              <small class="p-error">Username is required (min 3 characters)</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <span class="p-input-icon-left w-full">
+              <i class="pi pi-envelope"></i>
+              <input 
+                id="email"
+                type="email" 
+                pInputText 
+                formControlName="email"
+                placeholder="you@company.com"
+                class="w-full"
+              />
+            </span>
+            @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+              <small class="p-error">Valid email is required</small>
+            }
+          </div>
+
+          <div class="form-group half-width">
+            <label for="firstName" class="form-label">First Name</label>
+            <input 
+              id="firstName"
+              type="text" 
+              pInputText 
+              formControlName="firstName"
+              placeholder="First name"
+              class="w-full"
+            />
+          </div>
+
+          <div class="form-group half-width">
+            <label for="lastName" class="form-label">Last Name</label>
+            <input 
+              id="lastName"
+              type="text" 
+              pInputText 
+              formControlName="lastName"
+              placeholder="Last name"
+              class="w-full"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <p-password 
+              id="password"
+              formControlName="password"
+              placeholder="Choose a password"
+              [feedback]="true"
+              [toggleMask]="true"
+              styleClass="w-full"
+            ></p-password>
+            <small class="help-text">Min 6 characters, mix of letters and numbers recommended.</small>
+            @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+              <small class="p-error">Password is required (min 6 characters)</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <p-password 
+              id="confirmPassword"
+              formControlName="confirmPassword"
+              placeholder="Re-enter your password"
+              [feedback]="false"
+              [toggleMask]="true"
+              styleClass="w-full"
+            ></p-password>
+            @if (registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched) {
+              <small class="p-error">Passwords must match</small>
+            }
+          </div>
+        </div>
+
+        <p-button 
+          type="submit" 
+          label="Create Account" 
+          [loading]="loading"
+          [disabled]="registerForm.invalid"
+          styleClass="w-full"
+        ></p-button>
+
+        <div class="text-center mt-3">
+          <p class="muted-text">Already have an account? <a routerLink="/login">Sign in</a></p>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</div>

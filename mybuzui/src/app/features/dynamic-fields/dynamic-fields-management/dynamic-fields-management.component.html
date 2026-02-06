@@ -1,0 +1,255 @@
+<div class="dynamic-fields-container">
+  <div class="card">
+    <div class="header">
+      <h2>Dynamic Fields Management</h2>
+      <p-button 
+        label="Add Field" 
+        icon="pi pi-plus"
+        (onClick)="createField()"
+        [disabled]="!selectedEntityType">
+      </p-button>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-group">
+        <label for="entityType">Entity Type:</label>
+        <p-select 
+          id="entityType"
+          [options]="entityTypes" 
+          [(ngModel)]="selectedEntityType"
+          (onChange)="onEntityTypeChange()"
+          placeholder="Select Entity Type"
+          [style.width]="'250px'">
+        </p-select>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <i class="pi pi-spin pi-spinner"></i>
+      <p>Loading fields...</p>
+    </div>
+
+    <div *ngIf="!loading && fields.length === 0 && selectedEntityType" class="empty-state">
+      <i class="pi pi-list"></i>
+      <p>No dynamic fields found</p>
+      <small>Add custom fields to this entity type</small>
+    </div>
+
+    <p-table 
+      *ngIf="!loading && fields.length > 0"
+      [value]="fields"
+      [paginator]="true"
+      [rows]="10"
+      styleClass="p-datatable-striped">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Field Label</th>
+          <th>Field Name</th>
+          <th>Type</th>
+          <th>Required</th>
+          <th>Status</th>
+          <th>Column Added</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-field>
+        <tr>
+          <td><strong>{{ field.fieldLabel }}</strong></td>
+          <td><code>{{ field.fieldName }}</code></td>
+          <td>
+            <p-tag [value]="field.fieldType" severity="info"></p-tag>
+          </td>
+          <td>
+            <i [class]="field.isRequired ? 'pi pi-check-circle text-green-500' : 'pi pi-times-circle text-gray-400'"></i>
+          </td>
+          <td>
+            <p-tag 
+              [value]="field.isActive ? 'Active' : 'Inactive'"
+              [severity]="field.isActive ? 'success' : 'secondary'">
+            </p-tag>
+          </td>
+          <td>
+            <i [class]="field.columnAdded ? 'pi pi-check-circle text-green-500' : 'pi pi-times-circle text-gray-400'"></i>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <p-button 
+                icon="pi pi-pencil" 
+                severity="secondary"
+                [text]="true"
+                (onClick)="editField(field)"
+                pTooltip="Edit">
+              </p-button>
+              <p-button 
+                *ngIf="!field.isActive"
+                icon="pi pi-check" 
+                severity="success"
+                [text]="true"
+                (onClick)="activateField(field)"
+                pTooltip="Activate">
+              </p-button>
+              <p-button 
+                *ngIf="field.isActive"
+                icon="pi pi-times" 
+                severity="secondary"
+                [text]="true"
+                (onClick)="deactivateField(field)"
+                pTooltip="Deactivate">
+              </p-button>
+              <p-button 
+                icon="pi pi-trash" 
+                severity="danger"
+                [text]="true"
+                (onClick)="deleteField(field)"
+                pTooltip="Delete">
+              </p-button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+    <!-- Field Editor Dialog -->
+    <p-dialog 
+      [(visible)]="displayFieldDialog" 
+      header="{{ selectedField?.id ? 'Edit Field' : 'Add Field' }}"
+      [modal]="true"
+      [style]="{width: '700px'}"
+      (onHide)="selectedField = undefined">
+      <div *ngIf="selectedField" class="field-editor">
+        <div class="form-group">
+          <label for="fieldLabel">Field Label *</label>
+          <input 
+            pInputText 
+            id="fieldLabel"
+            [(ngModel)]="selectedField.fieldLabel"
+            (input)="onFieldLabelChange()"
+            placeholder="e.g., Custom Field" />
+        </div>
+
+        <div class="form-group">
+          <label for="fieldName">Field Name *</label>
+          <input 
+            pInputText 
+            id="fieldName"
+            [(ngModel)]="selectedField.fieldName"
+            placeholder="e.g., custom_field"
+            [disabled]="!!selectedField.id" />
+          <small>Database column name (auto-generated from label)</small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fieldType">Field Type *</label>
+            <p-select 
+              id="fieldType"
+              [options]="fieldTypes" 
+              [(ngModel)]="selectedField.fieldType"
+              placeholder="Select Type"
+              [disabled]="!!selectedField.id">
+            </p-select>
+          </div>
+
+          <div class="form-group">
+            <label for="displayOrder">Display Order</label>
+            <input 
+              type="number"
+              pInputText 
+              id="displayOrder"
+              [(ngModel)]="selectedField.displayOrder"
+              placeholder="0" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="isRequired">Required</label>
+            <p-toggleSwitch 
+              id="isRequired"
+              [(ngModel)]="selectedField.isRequired">
+            </p-toggleSwitch>
+          </div>
+
+          <div class="form-group">
+            <label for="isUnique">Unique</label>
+            <p-toggleSwitch 
+              id="isUnique"
+              [(ngModel)]="selectedField.isUnique">
+            </p-toggleSwitch>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="defaultValue">Default Value</label>
+          <input 
+            pInputText 
+            id="defaultValue"
+            [(ngModel)]="selectedField.defaultValue"
+            placeholder="Default value" />
+        </div>
+
+        <div class="form-group">
+          <label for="helpText">Help Text</label>
+          <input 
+            pInputText 
+            id="helpText"
+            [(ngModel)]="selectedField.helpText"
+            placeholder="Help text for users" />
+        </div>
+
+        <div *ngIf="selectedField.fieldType === 'PICKLIST' || selectedField.fieldType === 'MULTISELECT'" class="form-group">
+          <label>Options (one per line)</label>
+          <textarea 
+            pInputTextarea 
+            [value]="selectedField.options?.join('\n') || ''"
+            (input)="updateOptions($event)"
+            rows="5"
+            placeholder="Option 1&#10;Option 2&#10;Option 3">
+          </textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="isSearchable">Searchable</label>
+            <p-toggleSwitch 
+              id="isSearchable"
+              [(ngModel)]="selectedField.isSearchable">
+            </p-toggleSwitch>
+          </div>
+
+          <div class="form-group">
+            <label for="isListView">List View</label>
+            <p-toggleSwitch 
+              id="isListView"
+              [(ngModel)]="selectedField.isListView">
+            </p-toggleSwitch>
+          </div>
+
+          <div class="form-group">
+            <label for="isDetailView">Detail View</label>
+            <p-toggleSwitch 
+              id="isDetailView"
+              [(ngModel)]="selectedField.isDetailView">
+            </p-toggleSwitch>
+          </div>
+        </div>
+      </div>
+
+      <ng-template pTemplate="footer">
+        <p-button 
+          label="Cancel" 
+          icon="pi pi-times" 
+          severity="secondary"
+          (onClick)="displayFieldDialog = false">
+        </p-button>
+        <p-button 
+          label="Save" 
+          icon="pi pi-check" 
+          (onClick)="saveField()">
+        </p-button>
+      </ng-template>
+    </p-dialog>
+  </div>
+</div>
+
+

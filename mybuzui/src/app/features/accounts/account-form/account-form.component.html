@@ -1,0 +1,99 @@
+<p-toast></p-toast>
+<form [formGroup]="accountForm" (ngSubmit)="onSubmit()">
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="name" class="form-label">Account Name *</label>
+      <input
+        id="name"
+        type="text"
+        pInputText
+        formControlName="name"
+        placeholder="Enter account name"
+      />
+      @if (accountForm.get('name')?.invalid && accountForm.get('name')?.touched) {
+        <small class="p-error">Account name is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="accountType" class="form-label">Account Type</label>
+      <p-select
+        id="accountType"
+        formControlName="accountType"
+        [options]="accountTypes"
+        placeholder="Select account type"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="email1" class="form-label">Email</label>
+      <input
+        id="email1"
+        type="email"
+        pInputText
+        formControlName="email1"
+        placeholder="Enter email"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="phoneOffice" class="form-label">Phone</label>
+      <input
+        id="phoneOffice"
+        type="text"
+        pInputText
+        formControlName="phoneOffice"
+        placeholder="Enter phone number"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="website" class="form-label">Website</label>
+      <input
+        id="website"
+        type="url"
+        pInputText
+        formControlName="website"
+        placeholder="Enter website URL"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="industry" class="form-label">Industry</label>
+      <p-select
+        id="industry"
+        formControlName="industry"
+        [options]="industries"
+        placeholder="Select industry"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        id="description"
+        pInputTextarea
+        formControlName="description"
+        rows="3"
+        placeholder="Enter description"
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <p-button
+      type="button"
+      label="Cancel"
+      severity="secondary"
+      (onClick)="onCancel()"
+    ></p-button>
+    <p-button
+      type="submit"
+      label="Save"
+      [loading]="loading"
+      [disabled]="accountForm.invalid"
+    ></p-button>
+  </div>
+</form>

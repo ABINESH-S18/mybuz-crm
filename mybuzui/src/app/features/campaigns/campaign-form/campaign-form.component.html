@@ -1,0 +1,164 @@
+<p-toast></p-toast>
+<form [formGroup]="campaignForm" (ngSubmit)="onSubmit()">
+  <div class="form-grid">
+    <div class="form-group full-width">
+      <label for="name" class="form-label">Campaign Name *</label>
+      <input 
+        id="name"
+        type="text" 
+        pInputText 
+        formControlName="name"
+        placeholder="Enter campaign name"
+      />
+      @if (campaignForm.get('name')?.invalid && campaignForm.get('name')?.touched) {
+        <small class="p-error">Campaign name is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="campaignType" class="form-label">Campaign Type</label>
+      <p-select 
+        id="campaignType"
+        formControlName="campaignType"
+        [options]="typeOptions"
+        placeholder="Select type"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="targetProductId" class="form-label">Target Product</label>
+      <p-select 
+        id="targetProductId"
+        formControlName="targetProductId"
+        [options]="productOptions"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select product (optional)"
+        [showClear]="true"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="status" class="form-label">Status</label>
+      <p-select 
+        id="status"
+        formControlName="status"
+        [options]="statusOptions"
+        placeholder="Select status"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="startDate" class="form-label">Start Date</label>
+      <p-datepicker 
+        id="startDate"
+        formControlName="startDate"
+        dateFormat="yy-mm-dd"
+        styleClass="w-full"
+      ></p-datepicker>
+    </div>
+
+    <div class="form-group">
+      <label for="endDate" class="form-label">End Date</label>
+      <p-datepicker 
+        id="endDate"
+        formControlName="endDate"
+        dateFormat="yy-mm-dd"
+        styleClass="w-full"
+      ></p-datepicker>
+    </div>
+
+    <div class="form-group">
+      <label for="budgetedCost" class="form-label">Budgeted Cost</label>
+      <p-inputNumber 
+        id="budgetedCost"
+        formControlName="budgetedCost"
+        mode="decimal"
+        [min]="0"
+        [maxFractionDigits]="2"
+        placeholder="Enter budget"
+        styleClass="w-full"
+      ></p-inputNumber>
+    </div>
+
+    <div class="form-group">
+      <label for="actualCost" class="form-label">Actual Cost</label>
+      <p-inputNumber 
+        id="actualCost"
+        formControlName="actualCost"
+        mode="decimal"
+        [min]="0"
+        [maxFractionDigits]="2"
+        placeholder="Enter actual cost"
+        styleClass="w-full"
+      ></p-inputNumber>
+    </div>
+
+    <div class="form-group">
+      <label for="expectedRevenue" class="form-label">Expected Revenue</label>
+      <p-inputNumber 
+        id="expectedRevenue"
+        formControlName="expectedRevenue"
+        mode="decimal"
+        [min]="0"
+        [maxFractionDigits]="2"
+        placeholder="Enter expected revenue"
+        styleClass="w-full"
+      ></p-inputNumber>
+    </div>
+
+    <div class="form-group">
+      <label for="expectedResponse" class="form-label">Expected Response (%)</label>
+      <p-inputNumber 
+        id="expectedResponse"
+        formControlName="expectedResponse"
+        mode="decimal"
+        [min]="0"
+        [max]="100"
+        [maxFractionDigits]="2"
+        placeholder="Enter expected response"
+        styleClass="w-full"
+      ></p-inputNumber>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="description" class="form-label">Description</label>
+      <textarea 
+        id="description"
+        pInputTextarea 
+        formControlName="description"
+        rows="3"
+        placeholder="Enter description"
+      ></textarea>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="objective" class="form-label">Objective</label>
+      <textarea 
+        id="objective"
+        pInputTextarea 
+        formControlName="objective"
+        rows="3"
+        placeholder="Enter campaign objective"
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <p-button 
+      type="button" 
+      label="Cancel" 
+      severity="secondary"
+      (onClick)="onCancel()"
+    ></p-button>
+    <p-button 
+      type="submit" 
+      label="Save" 
+      [loading]="loading"
+      [disabled]="campaignForm.invalid"
+    ></p-button>
+  </div>
+</form>

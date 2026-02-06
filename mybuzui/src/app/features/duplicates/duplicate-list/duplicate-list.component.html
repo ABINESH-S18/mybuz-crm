@@ -1,0 +1,108 @@
+<div class="duplicate-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Duplicate Records</h2>
+          <div class="header-actions">
+            <p-select
+              [options]="moduleOptions"
+              [(ngModel)]="selectedModule"
+              placeholder="Filter by Module"
+              (onChange)="loadDuplicates()"
+            ></p-select>
+            <p-select
+              [options]="statusOptions"
+              [(ngModel)]="selectedStatus"
+              placeholder="Filter by Status"
+              (onChange)="loadDuplicates()"
+            ></p-select>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading duplicates...</p>
+      } @else {
+        <p-table
+          [value]="duplicates"
+          [paginator]="true"
+          [rows]="10"
+          [rowsPerPageOptions]="[10, 20, 50]"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Module</th>
+              <th>Primary Record</th>
+              <th>Duplicate Record</th>
+              <th>Similarity</th>
+              <th>Status</th>
+              <th>Detected At</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-duplicate>
+            <tr>
+              <td>
+                <p-tag [value]="duplicate.moduleName" severity="info"></p-tag>
+              </td>
+              <td>
+                <a [routerLink]="getRecordLink(duplicate.moduleName, duplicate.primaryRecordId)">
+                  {{ getRecordName(duplicate.primaryRecord) }}
+                </a>
+              </td>
+              <td>
+                <a [routerLink]="getRecordLink(duplicate.moduleName, duplicate.duplicateRecordId)">
+                  {{ getRecordName(duplicate.duplicateRecord) }}
+                </a>
+              </td>
+              <td>
+                @if (duplicate.similarityScore) {
+                  <span>{{ (duplicate.similarityScore * 100).toFixed(0) }}%</span>
+                } @else {
+                  <span>-</span>
+                }
+              </td>
+              <td>
+                <p-tag
+                  [value]="duplicate.status || 'Pending'"
+                  [severity]="getStatusSeverity(duplicate.status)"
+                ></p-tag>
+              </td>
+              <td>{{ duplicate.detectedAt | date:'short' }}</td>
+              <td>
+                <div class="action-buttons">
+                  @if (duplicate.status === 'Pending') {
+                    <p-button
+                      icon="pi pi-check"
+                      [rounded]="true"
+                      [text]="true"
+                      severity="success"
+                      pTooltip="Mark as Not Duplicate"
+                      (onClick)="updateStatus(duplicate, 'NotDuplicate')"
+                    ></p-button>
+                    <p-button
+                      icon="pi pi-times"
+                      [rounded]="true"
+                      [text]="true"
+                      severity="secondary"
+                      pTooltip="Ignore"
+                      (onClick)="updateStatus(duplicate, 'Ignored')"
+                    ></p-button>
+                  }
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="7">No duplicates found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+</div>

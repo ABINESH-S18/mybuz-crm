@@ -1,0 +1,177 @@
+.opportunity-detail-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 2rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.card-header h2 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+}
+
+.opportunity-meta {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.amount-badge {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+
+  &.full-width {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  p {
+    margin: 0;
+    color: #333;
+  }
+}
+
+.amount-large {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.products-section {
+  margin-top: 1rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  h3 {
+    margin: 0;
+    color: #333;
+  }
+}
+
+.no-items {
+  text-align: center;
+  color: #999;
+  padding: 2rem;
+  font-style: italic;
+}
+
+.text-muted {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.line-total {
+  font-weight: 600;
+  color: #667eea;
+}
+
+.related-section {
+  margin-top: 1rem;
+
+  h3 {
+    margin: 1.5rem 0 0.5rem 0;
+    color: #333;
+    font-size: 1rem;
+  }
+
+  p {
+    color: #666;
+    margin-bottom: 1rem;
+  }
+}
+
+.product-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    font-weight: 500;
+    color: #333;
+  }
+}
+
+.line-total-display {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #667eea;
+  margin: 0;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+::ng-deep {
+  .p-card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .p-inputnumber {
+    width: 100%;
+  }
+
+  .p-inputtextarea {
+    width: 100%;
+  }
+}
+

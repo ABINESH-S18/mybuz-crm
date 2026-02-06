@@ -1,0 +1,103 @@
+<div class="account-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Accounts</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search accounts..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-button
+              label="New Account"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading accounts...</p>
+      } @else {
+        <p-table
+          [value]="accounts"
+          [paginator]="true"
+          [rows]="10"
+          [rowsPerPageOptions]="[10, 20, 50]"
+          [globalFilterFields]="['name', 'email1', 'phoneOffice', 'industry']"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Industry</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-account>
+            <tr>
+              <td>
+                <a [routerLink]="['/accounts', account.id]" class="account-link">
+                  {{ account.name }}
+                </a>
+              </td>
+              <td>{{ account.accountType || '-' }}</td>
+              <td>{{ account.email1 || '-' }}</td>
+              <td>{{ account.phoneOffice || '-' }}</td>
+              <td>{{ account.industry || '-' }}</td>
+              <td>
+                <p-button
+                  icon="pi pi-pencil"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editAccount(account)"
+                  pTooltip="Edit"
+                ></p-button>
+                <p-button
+                  icon="pi pi-trash"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="confirmDelete(account)"
+                  pTooltip="Delete"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="6" class="text-center">No accounts found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="selectedAccount ? 'Edit Account' : 'Create Account'"
+    [modal]="true"
+    [style]="{width: '600px'}"
+    (onHide)="resetForm()"
+  >
+    <app-account-form
+      [account]="selectedAccount"
+      (saved)="onAccountSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-account-form>
+  </p-dialog>
+</div>

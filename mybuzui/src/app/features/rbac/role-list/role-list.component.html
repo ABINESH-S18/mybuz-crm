@@ -1,0 +1,113 @@
+<div class="role-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Roles</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search roles..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-checkbox
+              [(ngModel)]="activeOnly"
+              label="Active Only"
+              (onChange)="toggleActiveOnly()"
+            ></p-checkbox>
+            <p-button
+              label="New Role"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading roles...</p>
+      } @else {
+        <p-table
+          [value]="roles"
+          [paginator]="true"
+          [rows]="10"
+          [rowsPerPageOptions]="[10, 20, 50]"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Permissions</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-role>
+            <tr>
+              <td>
+                <a [routerLink]="['/rbac/roles', role.id]" class="role-link">
+                  {{ role.name }}
+                </a>
+                @if (role.isSystem) {
+                  <p-tag value="System" severity="info" styleClass="ml-2"></p-tag>
+                }
+              </td>
+              <td>{{ role.description || '-' }}</td>
+              <td>{{ role.permissions?.length || 0 }}</td>
+              <td>
+                <p-tag [value]="role.isActive ? 'Active' : 'Inactive'" [severity]="role.isActive ? 'success' : 'secondary'"></p-tag>
+              </td>
+              <td>
+                <p-button
+                  icon="pi pi-pencil"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  [disabled]="role.isSystem"
+                  (onClick)="editRole(role)"
+                  pTooltip="Edit"
+                ></p-button>
+                <p-button
+                  icon="pi pi-trash"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  [disabled]="role.isSystem"
+                  (onClick)="confirmDelete(role)"
+                  pTooltip="Delete"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="5" class="text-center">No roles found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="selectedRole ? 'Edit Role' : 'Create Role'"
+    [modal]="true"
+    [style]="{width: '90vw', maxWidth: '1000px'}"
+    [maximizable]="true"
+    (onHide)="resetForm()"
+  >
+    <app-role-form
+      [role]="selectedRole"
+      (saved)="onRoleSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-role-form>
+  </p-dialog>
+</div>

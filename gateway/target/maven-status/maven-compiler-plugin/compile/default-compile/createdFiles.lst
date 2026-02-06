@@ -1,0 +1,4 @@
+com\mybuz\gateway\config\GatewayConfig.class
+com\mybuz\gateway\GatewayApplication.class
+com\mybuz\gateway\filter\JwtAuthenticationFilter$Config.class
+com\mybuz\gateway\filter\JwtAuthenticationFilter.class

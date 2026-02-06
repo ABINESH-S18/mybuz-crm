@@ -1,0 +1,323 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+
+  cloud:
+    gateway:
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: true
+
+      routes:
+
+        # ---------- AUTH ----------
+        - id: auth-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/api/auth/**
+
+        # ---------- USER ----------
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- ACCOUNT ----------
+        - id: account-service
+          uri: lb://ACCOUNT-SERVICE
+          predicates:
+            - Path=/api/accounts/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- CONTACT ----------
+        - id: contact-service
+          uri: lb://CONTACT-SERVICE
+          predicates:
+            - Path=/api/contacts/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- LEAD ----------
+        - id: lead-service
+          uri: lb://LEAD-SERVICE
+          predicates:
+            - Path=/api/leads/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- OPPORTUNITY ----------
+        - id: opportunity-service
+          uri: lb://OPPORTUNITY-SERVICE
+          predicates:
+            - Path=/api/opportunities/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- ACTIVITY ----------
+        - id: activity-service
+          uri: lb://ACTIVITY-SERVICE
+          predicates:
+            - Path=/api/activities/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- CASE ----------
+        - id: case-service
+          uri: lb://CASE-SERVICE
+          predicates:
+            - Path=/api/cases/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- DOCUMENT ----------
+        - id: document-service
+          uri: lb://DOCUMENT-SERVICE
+          predicates:
+            - Path=/api/documents/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- CALENDAR ----------
+        - id: calendar-service
+          uri: lb://CALENDAR-SERVICE
+          predicates:
+            - Path=/api/events/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- REPORT ----------
+        - id: report-service
+          uri: lb://REPORT-SERVICE
+          predicates:
+            - Path=/api/reports/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- EMAIL ----------
+        - id: email-service
+          uri: lb://EMAIL-SERVICE
+          predicates:
+            - Path=/api/emails/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- PRODUCT ----------
+        - id: product-service
+          uri: lb://PRODUCT-SERVICE
+          predicates:
+            - Path=/api/products/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- QUOTE ----------
+        - id: quote-service
+          uri: lb://QUOTE-SERVICE
+          predicates:
+            - Path=/api/quotes/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- CAMPAIGN ----------
+        - id: campaign-service
+          uri: lb://CAMPAIGN-SERVICE
+          predicates:
+            - Path=/api/campaigns/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- INVOICE ----------
+        - id: invoice-service
+          uri: lb://INVOICE-SERVICE
+          predicates:
+            - Path=/api/invoices/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- PAYMENT ----------
+        - id: payment-service
+          uri: lb://PAYMENT-SERVICE
+          predicates:
+            - Path=/api/payments/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- PRICE BOOK ----------
+        - id: price-book-service
+          uri: lb://PRICEBOOK-SERVICE
+          predicates:
+            - Path=/api/price-books/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- SLA ----------
+        - id: sla-service
+          uri: lb://SLA-SERVICE
+          predicates:
+            - Path=/api/sla/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- FIELD PERMISSIONS ----------
+        - id: field-permissions-service
+          uri: lb://FIELD-PERMISSIONS-SERVICE
+          predicates:
+            - Path=/api/field-permissions/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- ORDER ----------
+        - id: order-service
+          uri: lb://ORDER-SERVICE
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- NOTIFICATION ----------
+        - id: notification-service
+          uri: lb://NOTIFICATION-SERVICE
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- KNOWLEDGE BASE ----------
+        - id: knowledge-base-service
+          uri: lb://KNOWLEDGE-BASE-SERVICE
+          predicates:
+            - Path=/api/knowledge-base/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- VALIDATION RULES ----------
+        - id: validation-rules-service
+          uri: lb://VALIDATION-RULES-SERVICE
+          predicates:
+            - Path=/api/validation-rules/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- WORKFLOW ----------
+        - id: workflow-service
+          uri: lb://WORKFLOW-SERVICE
+          predicates:
+            - Path=/api/workflows/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- INTEGRATION ----------
+        - id: integration-service
+          uri: lb://INTEGRATION-SERVICE
+          predicates:
+            - Path=/api/integrations/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- SETTINGS (PUBLIC) ----------
+        - id: settings-service-public
+          uri: lb://SETTINGS-SERVICE
+          predicates:
+            - Path=/api/settings/public
+
+        # ---------- SETTINGS (SECURED) ----------
+        - id: settings-service
+          uri: lb://SETTINGS-SERVICE
+          predicates:
+            - Path=/api/settings/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- RBAC ----------
+        - id: rbac-service
+          uri: lb://RBAC-SERVICE
+          predicates:
+            - Path=/api/roles/**,/api/permissions/**,/api/user-roles/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- AUDIT ----------
+        - id: audit-service
+          uri: lb://AUDIT-SERVICE
+          predicates:
+            - Path=/api/audit/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- IMPORT / EXPORT ----------
+        - id: import-export-service
+          uri: lb://IMPORT-EXPORT-SERVICE
+          predicates:
+            - Path=/api/import/**,/api/export/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- SEARCH ----------
+        - id: search-service
+          uri: lb://SEARCH-SERVICE
+          predicates:
+            - Path=/api/search/**
+
+        # ---------- DASHBOARD ----------
+        - id: dashboard-service
+          uri: lb://DASHBOARD-SERVICE
+          predicates:
+            - Path=/api/dashboards/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- SECURITY GROUP ----------
+        - id: security-groups-service
+          uri: lb://SECURITY-GROUPS-SERVICE
+          predicates:
+            - Path=/api/security-groups/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+        # ---------- TERRITORY ----------
+        - id: territory-service
+          uri: lb://TERRITORY-SERVICE
+          predicates:
+            - Path=/api/territories/**
+          filters:
+            - name: JwtAuthenticationFilter
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+jwt:
+  secret: mybuz-secret-key-for-jwt-token-generation-minimum-256-bits
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.mybuz.gateway: DEBUG

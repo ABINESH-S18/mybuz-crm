@@ -1,0 +1,58 @@
+<div class="theme-selector">
+  <p-button
+    icon="pi pi-palette"
+    severity="secondary"
+    [text]="true"
+    (onClick)="showThemeDialog()"
+    pTooltip="Change Theme"
+  >
+  </p-button>
+</div>
+
+<p-dialog
+  [(visible)]="displayDialog"
+  header="Select Theme"
+  [modal]="true"
+  [style]="{width: '600px'}"
+  (onHide)="selectedTheme = undefined"
+>
+  <div class="theme-dialog">
+    <div class="theme-list">
+      <div
+        *ngFor="let theme of themes"
+        class="theme-item"
+        [class.selected]="selectedTheme?.id === theme.id"
+        (click)="selectTheme(theme)"
+      >
+        <div class="theme-preview" [style.background-color]="theme.primaryColor">
+          <div class="preview-colors">
+            <div class="color-box" [style.background-color]="theme.primaryColor"></div>
+            <div class="color-box" [style.background-color]="theme.secondaryColor"></div>
+            <div class="color-box" [style.background-color]="theme.accentColor"></div>
+          </div>
+        </div>
+        <div class="theme-info">
+          <h4>{{ theme.name }}</h4>
+          <p *ngIf="theme.description">{{ theme.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <p-button
+      label="Cancel"
+      icon="pi pi-times"
+      severity="secondary"
+      (onClick)="displayDialog = false"
+    >
+    </p-button>
+    <p-button
+      label="Apply"
+      icon="pi pi-check"
+      [disabled]="!selectedTheme"
+      (onClick)="applyTheme()"
+    >
+    </p-button>
+  </ng-template>
+</p-dialog>

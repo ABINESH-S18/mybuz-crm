@@ -1,0 +1,119 @@
+<div class="kanban-container">
+  <p-toast></p-toast>
+  <div class="kanban-header">
+    <h2>Sales Pipeline - Kanban View</h2>
+    <div class="header-actions">
+      <p-button 
+        label="Refresh" 
+        icon="pi pi-refresh" 
+        (onClick)="loadKanbanBoard()"
+        [loading]="loading"
+      ></p-button>
+      <p-button 
+        label="List View" 
+        icon="pi pi-list" 
+        (onClick)="navigateToList()"
+        severity="secondary"
+      ></p-button>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="loading-container">
+      <p-progressSpinner></p-progressSpinner>
+      <p>Loading pipeline...</p>
+    </div>
+  } @else if (kanbanBoard) {
+    <div class="kanban-summary">
+      <div class="summary-item">
+        <span class="label">Total Opportunities:</span>
+        <span class="value">{{ kanbanBoard.totalOpportunities || 0 }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">Total Value:</span>
+        <span class="value">$ {{ (kanbanBoard.totalAmount || 0) | number:'1.0-0' }}</span>
+      </div>
+    </div>
+
+    <div class="kanban-board" pDroppable="kanban" (onDrop)="onDrop($event)">
+      @for (column of kanbanBoard.columns; track column.stage) {
+        <div 
+          class="kanban-column" 
+          [pDroppable]="column.stage"
+          (onDrop)="onCardDrop($event, column.stage)"
+        >
+          <div class="column-header">
+            <h3>{{ column.label }}</h3>
+            <div class="column-stats">
+              <span class="count">{{ column.count || 0 }}</span>
+              @if (column.totalAmount) {
+                <span class="amount">$ {{ column.totalAmount | number:'1.0-0' }}</span>
+              }
+            </div>
+          </div>
+          <div class="column-content">
+            @for (opportunity of column.opportunities; track opportunity.id) {
+              <div 
+                class="kanban-card"
+                [pDraggable]="opportunity.id"
+                (click)="viewOpportunity(opportunity.id!)"
+                [class.closed-won]="column.stage === 'Closed Won'"
+                [class.closed-lost]="column.stage === 'Closed Lost'"
+              >
+                <div class="card-header">
+                  <h4 class="card-title">{{ opportunity.name }}</h4>
+                  @if (opportunity.probability) {
+                    <p-tag 
+                      [value]="opportunity.probability + '%'" 
+                      [severity]="getProbabilitySeverity(opportunity.probability)"
+                    ></p-tag>
+                  }
+                </div>
+                <div class="card-body">
+                  @if (opportunity.amount) {
+                    <div class="card-field">
+                      <i class="pi pi-dollar"></i>
+                      <span class="amount-value">$ {{ opportunity.amount | number:'1.0-0' }}</span>
+                    </div>
+                  }
+                  @if (opportunity.accountId) {
+                    <div class="card-field">
+                      <i class="pi pi-building"></i>
+                      <span>Account Linked</span>
+                    </div>
+                  }
+                  @if (opportunity.dateClosed) {
+                    <div class="card-field">
+                      <i class="pi pi-calendar"></i>
+                      <span>{{ opportunity.dateClosed | date:'shortDate' }}</span>
+                    </div>
+                  }
+                  @if (opportunity.nextStep) {
+                    <div class="card-field next-step">
+                      <i class="pi pi-arrow-right"></i>
+                      <span>{{ opportunity.nextStep }}</span>
+                    </div>
+                  }
+                </div>
+                <div class="card-footer">
+                  <small class="card-date">
+                    Updated: {{ opportunity.updatedAt | date:'short' }}
+                  </small>
+                </div>
+              </div>
+            }
+            @if (column.opportunities.length === 0) {
+              <div class="empty-column">
+                <p>No opportunities in this stage</p>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="no-data">
+      <p>No pipeline data available</p>
+    </div>
+  }
+</div>

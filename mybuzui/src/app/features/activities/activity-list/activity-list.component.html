@@ -1,0 +1,293 @@
+<div class="activity-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Activities</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input type="text" pInputText placeholder="Search activities..." [(ngModel)]="searchTerm"
+                (input)="onSearch()" />
+            </span>
+            <p-select [options]="statusOptions" [(ngModel)]="selectedStatus" placeholder="Filter by Status"
+              (onChange)="onStatusFilter()"></p-select>
+            <p-select [options]="priorityOptions" [(ngModel)]="selectedPriority" placeholder="Filter by Priority"
+              (onChange)="onPriorityFilter()"></p-select>
+            <p-button label="New Activity" icon="pi pi-plus" (onClick)="showCreateDialog = true"></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      <p-tabs [value]="activeTabIndex" (valueChange)="onTabChange($event)">
+        <p-tablist>
+          <p-tab [value]="0">All Activities</p-tab>
+          <p-tab [value]="1">Tasks</p-tab>
+          <p-tab [value]="2">Calls</p-tab>
+          <p-tab [value]="3">Meetings</p-tab>
+        </p-tablist>
+
+        <p-tabpanels>
+          <p-tabpanel [value]="0">
+            @if (loading) {
+            <p>Loading activities...</p>
+            } @else {
+            <p-table [value]="allActivities" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 50]">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Type</th>
+                  <th>Subject</th>
+                  <th>Status</th>
+                  <th>Priority</th>
+                  <th>Related To</th>
+                  <th>Assignee</th>
+                  <th>Due Date</th>
+                  <th>Actions</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-activity>
+                <tr>
+                  <td>
+                    <p-tag [value]="activity.activityType" [severity]="getTypeSeverity(activity.activityType)"></p-tag>
+                  </td>
+                  <td>
+                    <a [routerLink]="['/activities', activity.id]" class="activity-link">
+                      {{ activity.subject }}
+                    </a>
+                  </td>
+                  <td>
+                    <p-tag [value]="activity.status || 'Not Started'"
+                      [severity]="getStatusSeverity(activity.status)"></p-tag>
+                  </td>
+                  <td>
+                    <p-tag [value]="activity.priority || 'Medium'"
+                      [severity]="getPrioritySeverity(activity.priority)"></p-tag>
+                  </td>
+                  <td>{{ getRelatedInfo(activity) }}</td>
+                  <td>{{ activity.dueDate ? (activity.dueDate | date:'short') : '-' }}</td>
+                  <td>
+                    <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                      (onClick)="editActivity(activity)" pTooltip="Edit"></p-button>
+                    <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                      (onClick)="confirmDelete(activity)" pTooltip="Delete"></p-button>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="8" class="text-center">No activities found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+            }
+          </p-tabpanel>
+
+          <p-tabpanel [value]="1">
+            @if (loading) {
+            <p>Loading tasks...</p>
+            } @else {
+            <p-table [value]="tasks" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 50]">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Subject</th>
+                  <th>Status</th>
+                  <th>Priority</th>
+                  <th>Related To</th>
+                  <th>Assignee</th>
+                  <th>Due Date</th>
+                  <th>Actions</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-activity>
+                <tr>
+                  <td>
+                    <a [routerLink]="['/activities', activity.id]" class="activity-link">
+                      {{ activity.subject }}
+                    </a>
+                  </td>
+                  <td>
+                    <p-tag [value]="activity.status || 'Not Started'"
+                      [severity]="getStatusSeverity(activity.status)"></p-tag>
+                  </td>
+                  <td>
+                    <p-tag [value]="activity.priority || 'Medium'"
+                      [severity]="getPrioritySeverity(activity.priority)"></p-tag>
+                  </td>
+                  <td>{{ getRelatedInfo(activity) }}</td>
+                  <td>{{ activity.dueDate ? (activity.dueDate | date:'short') : '-' }}</td>
+                  <td>
+                    <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                      (onClick)="editActivity(activity)" pTooltip="Edit"></p-button>
+                    <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                      (onClick)="confirmDelete(activity)" pTooltip="Delete"></p-button>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" class="text-center">No tasks found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+            }
+          </p-tabpanel>
+
+          <p-tabpanel [value]="2">
+            @if (loading) {
+            <p>Loading calls...</p>
+            } @else {
+            <p-table [value]="calls" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 50]">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Subject</th>
+                  <th>Direction</th>
+                  <th>Status</th>
+                  <th>Phone Number</th>
+                  <th>Due Date</th>
+                  <th>Actions</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-activity>
+                <tr>
+                  <td>
+                    <a [routerLink]="['/activities', activity.id]" class="activity-link">
+                      {{ activity.subject }}
+                    </a>
+                  </td>
+                  <td>{{ activity.callDirection || '-' }}</td>
+                  <td>
+                    <p-tag [value]="activity.status || 'Not Started'"
+                      [severity]="getStatusSeverity(activity.status)"></p-tag>
+                  </td>
+                  <td>{{ activity.phoneNumber || '-' }}</td>
+                  <td>{{ activity.dueDate ? (activity.dueDate | date:'short') : '-' }}</td>
+                  <td>
+                    <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                      (onClick)="editActivity(activity)" pTooltip="Edit"></p-button>
+                    <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                      (onClick)="confirmDelete(activity)" pTooltip="Delete"></p-button>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="6" class="text-center">No calls found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+            }
+          </p-tabpanel>
+
+          <p-tabpanel [value]="3">
+            @if (loading) {
+            <p>Loading meetings...</p>
+            } @else {
+            <p-table [value]="meetings" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 50]">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Subject</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Start Date</th>
+                  <th>Due Date</th>
+                  <th>Actions</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-activity>
+                <tr>
+                  <td>
+                    <a [routerLink]="['/activities', activity.id]" class="activity-link">
+                      {{ activity.subject }}
+                    </a>
+                  </td>
+                  <td>{{ activity.location || '-' }}</td>
+                  <td>
+                    <p-tag [value]="activity.status || 'Not Started'"
+                      [severity]="getStatusSeverity(activity.status)"></p-tag>
+                  </td>
+                  <td>{{ activity.startDate ? (activity.startDate | date:'short') : '-' }}</td>
+                  <td>{{ activity.dueDate ? (activity.dueDate | date:'short') : '-' }}</td>
+                  <td>
+                    <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                      (onClick)="editActivity(activity)" pTooltip="Edit"></p-button>
+                    <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                      (onClick)="confirmDelete(activity)" pTooltip="Delete"></p-button>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="6" class="text-center">No meetings found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+            }
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog [(visible)]="showCreateDialog" [header]="selectedActivity ? 'Edit Activity' : 'Create Activity'"
+    [modal]="true" [style]="{width: '700px'}" (onHide)="resetForm()">
+    <app-activity-form [activity]="selectedActivity" (saved)="onActivitySaved()"
+      (cancelled)="showCreateDialog = false"></app-activity-form>
+  </p-dialog>
+</div>
+
+<!-- Activity Table Component -->
+<ng-template #activityTable>
+  @if (loading) {
+  <p>Loading activities...</p>
+  } @else {
+  <p-table [value]="allActivities" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 50]">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Type</th>
+        <th>Subject</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Related To</th>
+        <th>Assignee</th>
+        <th>Due Date</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-activity>
+      <tr>
+        <td>
+          <p-tag [value]="activity.activityType" [severity]="getTypeSeverity(activity.activityType)"></p-tag>
+        </td>
+        <td>
+          <a [routerLink]="['/activities', activity.id]" class="activity-link">
+            {{ activity.subject }}
+          </a>
+        </td>
+        <td>
+          <p-tag [value]="activity.status || 'Not Started'" [severity]="getStatusSeverity(activity.status)"></p-tag>
+        </td>
+        <td>
+          <p-tag [value]="activity.priority || 'Medium'" [severity]="getPrioritySeverity(activity.priority)"></p-tag>
+        </td>
+        <td>{{ getRelatedInfo(activity) }}</td>
+        <td>{{ activity.assignedEmployeeName || '-' }}</td>
+        <td>{{ activity.dueDate ? (activity.dueDate | date:'short') : '-' }}</td>
+        <td>
+          <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+            (onClick)="editActivity(activity)" pTooltip="Edit"></p-button>
+          <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+            (onClick)="confirmDelete(activity)" pTooltip="Delete"></p-button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="8" class="text-center">No activities found</td>
+      </tr>
+    </ng-template>
+  </p-table>
+  }
+</ng-template>

@@ -1,0 +1,121 @@
+<p-toast></p-toast>
+<form [formGroup]="caseForm" (ngSubmit)="onSubmit()">
+  <div class="form-grid">
+    <div class="form-group full-width">
+      <label for="subject" class="form-label">Subject *</label>
+      <input
+        id="subject"
+        type="text"
+        pInputText
+        formControlName="subject"
+        placeholder="Enter case subject"
+      />
+      @if (caseForm.get('subject')?.invalid && caseForm.get('subject')?.touched) {
+        <small class="p-error">Subject is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="status" class="form-label">Status</label>
+      <p-select
+        id="status"
+        formControlName="status"
+        [options]="statusOptions"
+        placeholder="Select status"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="priority" class="form-label">Priority</label>
+      <p-select
+        id="priority"
+        formControlName="priority"
+        [options]="priorityOptions"
+        placeholder="Select priority"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="type" class="form-label">Type</label>
+      <p-select
+        id="type"
+        formControlName="type"
+        [options]="typeOptions"
+        placeholder="Select type"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="accountId" class="form-label">Account ID</label>
+      <input
+        id="accountId"
+        type="text"
+        pInputText
+        formControlName="accountId"
+        placeholder="Enter account ID"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="contactId" class="form-label">Contact ID</label>
+      <input
+        id="contactId"
+        type="text"
+        pInputText
+        formControlName="contactId"
+        placeholder="Enter contact ID"
+      />
+    </div>
+
+    <div class="form-group full-width">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        id="description"
+        pInputTextarea
+        formControlName="description"
+        rows="4"
+        placeholder="Enter case description"
+      ></textarea>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="resolution" class="form-label">Resolution</label>
+      <textarea
+        id="resolution"
+        pInputTextarea
+        formControlName="resolution"
+        rows="3"
+        placeholder="Enter resolution details"
+      ></textarea>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="workLog" class="form-label">Work Log</label>
+      <textarea
+        id="workLog"
+        pInputTextarea
+        formControlName="workLog"
+        rows="3"
+        placeholder="Enter work log notes"
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <p-button
+      type="button"
+      label="Cancel"
+      severity="secondary"
+      (onClick)="onCancel()"
+    ></p-button>
+    <p-button
+      type="submit"
+      label="Save"
+      [loading]="loading"
+      [disabled]="caseForm.invalid"
+    ></p-button>
+  </div>
+</form>

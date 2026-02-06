@@ -1,0 +1,195 @@
+<div class="report-list-container">
+  <div class="card">
+    <div class="header">
+      <h2>Reports Management</h2>
+      <p-button 
+        label="Create Report" 
+        icon="pi pi-plus" 
+        (onClick)="createReport()">
+      </p-button>
+    </div>
+
+    <div class="filter-section">
+      <label for="entityType">Entity Type:</label>
+      <p-select 
+        id="entityType"
+        [options]="entityTypeOptions" 
+        optionLabel="label"
+        optionValue="value"
+        [(ngModel)]="selectedEntityType"
+        (onChange)="onEntityTypeChange()"
+        placeholder="All Entity Types">
+      </p-select>
+    </div>
+
+    <p-table 
+      [value]="reports" 
+      [loading]="loading"
+      [paginator]="true" 
+      [rows]="10"
+      styleClass="p-datatable-striped">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Report Name</th>
+          <th>Entity Type</th>
+          <th>Type</th>
+          <th>Category</th>
+          <th>Shared</th>
+          <th>Active</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-report>
+        <tr>
+          <td>{{ report.reportName }}</td>
+          <td>{{ report.entityType }}</td>
+          <td>{{ getReportTypeLabel(report.reportType) }}</td>
+          <td>{{ report.category || '-' }}</td>
+          <td>
+            <i [class]="report.isShared ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+          </td>
+          <td>
+            <i [class]="report.isActive ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+          </td>
+          <td>
+            <p-button 
+              icon="pi pi-play" 
+              severity="success"
+              [text]="true"
+              (onClick)="executeReport(report)"
+              pTooltip="Execute">
+            </p-button>
+            <p-button 
+              icon="pi pi-pencil" 
+              severity="secondary"
+              [text]="true"
+              (onClick)="editReport(report)"
+              pTooltip="Edit">
+            </p-button>
+            <p-button 
+              icon="pi pi-trash" 
+              severity="danger"
+              [text]="true"
+              (onClick)="deleteReport(report)"
+              pTooltip="Delete">
+            </p-button>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7">No reports found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Report Dialog -->
+  <p-dialog 
+    [(visible)]="displayDialog" 
+    [header]="selectedReport?.id ? 'Edit Report' : 'Create Report'"
+    [modal]="true"
+    [style]="{width: '700px'}"
+    (onHide)="selectedReport = undefined">
+    <div *ngIf="selectedReport" class="report-form">
+      <div class="form-group">
+        <label for="reportName">Report Name *</label>
+        <input 
+          pInputText 
+          id="reportName"
+          [(ngModel)]="selectedReport.reportName"
+          placeholder="Report name" />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea 
+          pInputTextarea 
+          id="description"
+          [(ngModel)]="selectedReport.description"
+          rows="2"
+          placeholder="Report description">
+        </textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="entityType">Entity Type *</label>
+        <p-select 
+          id="entityType"
+          [options]="entityTypeOptions" 
+          optionLabel="label"
+          optionValue="value"
+          [(ngModel)]="selectedReport.entityType"
+          placeholder="Select Entity Type">
+        </p-select>
+      </div>
+
+      <div class="form-group">
+        <label for="reportType">Report Type *</label>
+        <p-select 
+          id="reportType"
+          [options]="reportTypeOptions" 
+          optionLabel="label"
+          optionValue="value"
+          [(ngModel)]="selectedReport.reportType"
+          placeholder="Select Report Type">
+        </p-select>
+      </div>
+
+      <div class="form-group" *ngIf="selectedReport.reportType === 'CHART'">
+        <label for="chartType">Chart Type *</label>
+        <p-select 
+          id="chartType"
+          [options]="chartTypeOptions" 
+          optionLabel="label"
+          optionValue="value"
+          [(ngModel)]="selectedReport.chartType"
+          placeholder="Select Chart Type">
+        </p-select>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <input 
+          pInputText 
+          id="category"
+          [(ngModel)]="selectedReport.category"
+          placeholder="Report category" />
+      </div>
+
+      <div class="checkbox-group">
+        <p-checkbox 
+          [(ngModel)]="selectedReport.isActive"
+          label="Active"
+          binary="true">
+        </p-checkbox>
+        <p-checkbox 
+          [(ngModel)]="selectedReport.isShared"
+          label="Share with all users"
+          binary="true">
+        </p-checkbox>
+        <p-checkbox 
+          [(ngModel)]="selectedReport.isScheduled"
+          label="Scheduled"
+          binary="true">
+        </p-checkbox>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="displayDialog = false">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="saveReport()">
+      </p-button>
+    </ng-template>
+  </p-dialog>
+</div>
+
+

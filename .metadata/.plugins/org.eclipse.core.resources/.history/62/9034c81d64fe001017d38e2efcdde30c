@@ -1,0 +1,186 @@
+package com.mybuz.activity.service;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mybuz.activity.model.*;
+import com.mybuz.activity.repository.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class TaskAssignmentServiceTest {
+
+    @Mock
+    private ActivityRepository activityRepository;
+    
+    @Mock
+    private WorkItemRepository workItemRepository;
+    
+    @Mock
+    private MasterTaskRepository masterTaskRepository;
+    
+    @Mock
+    private EmployeeRepository employeeRepository;
+    
+    @Mock
+    private ObjectMapper objectMapper;
+
+    @InjectMocks
+    private TaskAssignmentService taskAssignmentService;
+
+    private UUID entityId;
+    private MasterTask masterTask;
+    private Employee employee;
+
+    @BeforeEach
+    void setUp() {
+        entityId = UUID.randomUUID();
+        
+        masterTask = new MasterTask();
+        masterTask.setId(UUID.randomUUID());
+        masterTask.setName("Welcome Call");
+        masterTask.setEntityType("Lead");
+        masterTask.setTriggerAction("CREATED");
+        masterTask.setAutoAssign(true);
+        masterTask.setRequiredSkills("[\"Sales\", \"Communication\"]");
+        masterTask.setSlaHours(24);
+
+        employee = new Employee();
+        employee.setId(UUID.randomUUID());
+        employee.setUserId(UUID.randomUUID());
+        employee.setFirstName("John");
+        employee.setLastName("Doe");
+        employee.setSkillLevels("{\"Sales\": 5, \"Communication\": 4}");
+        employee.setCurrentTaskCount(2);
+        employee.setMaxConcurrentTasks(10);
+        employee.setAvailabilityStatus("AVAILABLE");
+    }
+
+    @Test
+    void testCreateTasksForEntity_Success() throws Exception {
+        // Arrange
+        when(masterTaskRepository.findByEntityTypeAndTriggerActionAndActiveTrue(anyString(), anyString()))
+            .thenReturn(Collections.singletonList(masterTask));
+        
+        when(employeeRepository.findEmployeesWithCapacity())
+            .thenReturn(Collections.singletonList(employee));
+            
+        when(objectMapper.readValue(eq(masterTask.getRequiredSkills()), any(com.fasterxml.jackson.core.type.TypeReference.class)))
+            .thenReturn(Arrays.asList("Sales", "Communication"));
+            
+        Map<String, Integer> skillLevels = new HashMap<>();
+        skillLevels.put("Sales", 5);
+        skillLevels.put("Communication", 4);
+        when(objectMapper.readValue(eq(employee.getSkillLevels()), any(com.fasterxml.jackson.core.type.TypeReference.class)))
+            .thenReturn(skillLevels);
+            
+        when(activityRepository.save(any(Task.class))).thenAnswer(i -> i.getArguments()[0]);
+        when(workItemRepository.save(any(WorkItem.class))).thenAnswer(i -> i.getArguments()[0]);
+
+        // Act
+        List<WorkItem> results = taskAssignmentService.createTasksForEntity("Lead", entityId, "CREATED");
+
+        // Assert
+        assertNotNull(results);
+        assertEquals(1, results.size());
+        WorkItem workItem = results.get(0);
+        assertEquals("Welcome Call", workItem.getActivity().getSubject());
+        assertEquals("Active", workItem.getStatus());
+        assertEquals(employee, workItem.getAssignedEmployee());
+        assertTrue(workItem.getSkillMatchScore() > 0.8);
+        
+        verify(employeeRepository).incrementTaskCount(employee.getId());
+        verify(activityRepository).save(any(Task.class));
+        verify(workItemRepository).save(any(WorkItem.class));
+    }
+
+    @Test
+    void testFindBestEmployee_NoOneAvailable() {
+        // Arrange
+        masterTask.setAutoAssign(true);
+        when(employeeRepository.findEmployeesWithCapacity()).thenReturn(Collections.emptyList());
+
+        // Act
+        List<WorkItem> results = taskAssignmentService.createTasksForEntity("Lead", entityId, "CREATED");
+
+        // Assert
+        // The task should still be created but unassigned
+        assertFalse(results.isEmpty());
+        assertNull(results.get(0).getAssignedEmployee());
+        verify(employeeRepository, never()).incrementTaskCount(any());
+    }
+
+    @Test
+    void testSkillMatchingLogic() throws Exception {
+        // Arrange
+        List<String> required = Arrays.asList("Sales", "Tech");
+        Map<String, Integer> empSkills = new HashMap<>();
+        empSkills.put("Sales", 5); // 1.0 score for this skill
+        // Tech is missing (0.0 score)
+        
+        when(objectMapper.readValue(eq(masterTask.getRequiredSkills()), any(com.fasterxml.jackson.core.type.TypeReference.class)))
+            .thenReturn(required);
+        when(objectMapper.readValue(eq(employee.getSkillLevels()), any(com.fasterxml.jackson.core.type.TypeReference.class)))
+            .thenReturn(empSkills);
+            
+        when(masterTaskRepository.findByEntityTypeAndTriggerActionAndActiveTrue(anyString(), anyString()))
+            .thenReturn(Collections.singletonList(masterTask));
+        when(employeeRepository.findEmployeesWithCapacity())
+            .thenReturn(Collections.singletonList(employee));
+        when(activityRepository.save(any())).thenAnswer(i -> i.getArguments()[0]);
+        when(workItemRepository.save(any())).thenAnswer(i -> i.getArguments()[0]);
+
+        // Act
+        List<WorkItem> results = taskAssignmentService.createTasksForEntity("Lead", entityId, "CREATED");
+
+        // Assert
+        // Matched 1 out of 2 skills. Proficiency 5/5 = 1.0. 
+        // Score = (1/2) * (1.0) = 0.5
+        assertEquals(0.5, results.get(0).getSkillMatchScore(), 0.01);
+    }
+
+    @Test
+    void testHandleActivityLifecycle_StatusToTerminal() {
+        // Arrange
+        UUID oldUser = employee.getUserId();
+        when(employeeRepository.findByUserId(oldUser)).thenReturn(Optional.of(employee));
+        when(workItemRepository.findByActivity(any())).thenReturn(Optional.of(new WorkItem()));
+
+        // Act
+        taskAssignmentService.handleActivityLifecycle(new Task(), "Active", "Completed", oldUser, oldUser);
+
+        // Assert
+        verify(employeeRepository).decrementTaskCount(employee.getId());
+        verify(workItemRepository).save(any());
+    }
+
+    @Test
+    void testHandleActivityLifecycle_Reassignment() {
+        // Arrange
+        UUID oldUser = UUID.randomUUID();
+        UUID newUser = employee.getUserId();
+        Employee oldEmployee = new Employee();
+        oldEmployee.setId(UUID.randomUUID());
+        
+        when(employeeRepository.findByUserId(oldUser)).thenReturn(Optional.of(oldEmployee));
+        when(employeeRepository.findByUserId(newUser)).thenReturn(Optional.of(employee));
+        when(workItemRepository.findByActivity(any())).thenReturn(Optional.of(new WorkItem()));
+
+        // Act
+        taskAssignmentService.handleActivityLifecycle(new Task(), "Active", "Active", oldUser, newUser);
+
+        // Assert
+        verify(employeeRepository).decrementTaskCount(oldEmployee.getId());
+        verify(employeeRepository).incrementTaskCount(employee.getId());
+        verify(workItemRepository).save(any());
+    }
+}

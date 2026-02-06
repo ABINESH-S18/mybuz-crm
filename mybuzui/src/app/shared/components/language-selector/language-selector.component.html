@@ -1,0 +1,22 @@
+<p-dropdown
+  [options]="languages"
+  [(ngModel)]="selectedLanguage"
+  (onChange)="onLanguageChange()"
+  optionLabel="name"
+  [showClear]="false"
+  [style]="{width: '150px'}"
+>
+  <ng-template let-language pTemplate="selectedItem">
+    <span *ngIf="language.flagIcon" [innerHTML]="language.flagIcon"></span>
+    <span>{{ language.name }}</span>
+  </ng-template>
+  <ng-template let-language pTemplate="item">
+    <div class="language-item">
+      <span *ngIf="language.flagIcon" [innerHTML]="language.flagIcon"></span>
+      <span>{{ language.name }}</span>
+      <span *ngIf="language.nativeName && language.nativeName !== language.name" class="native-name">
+        ({{ language.nativeName }})
+      </span>
+    </div>
+  </ng-template>
+</p-dropdown>

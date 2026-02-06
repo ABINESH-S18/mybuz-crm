@@ -1,0 +1,129 @@
+<div class="contract-detail-container">
+  <p-toast></p-toast>
+  @if (loading) {
+    <p>Loading contract...</p>
+  } @else if (contract) {
+    <div class="container">
+      <div class="header-actions">
+        <p-button
+          label="Back"
+          icon="pi pi-arrow-left"
+          severity="secondary"
+          routerLink="/contracts"
+        ></p-button>
+        <div class="action-buttons">
+          <p-button
+            label="Generate PDF"
+            icon="pi pi-file-pdf"
+            (onClick)="generatePdf()"
+          ></p-button>
+          <p-button
+            label="Renew Contract"
+            icon="pi pi-refresh"
+            severity="success"
+            (onClick)="renewContract()"
+            [disabled]="contract.status === 'Expired' || contract.status === 'Cancelled'"
+          ></p-button>
+        </div>
+      </div>
+
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <h2>{{ contract.name }}</h2>
+            <p-tag
+              [value]="contract.status || 'Draft'"
+              [severity]="getStatusSeverity(contract.status)"
+            ></p-tag>
+          </div>
+        </ng-template>
+
+        <div class="contract-details">
+          <div class="detail-section">
+            <h3>Contract Information</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Contract Number:</label>
+                <span>{{ contract.contractNumber }}</span>
+              </div>
+              <div class="detail-item">
+                <label>Type:</label>
+                <span>{{ contract.contractType || '-' }}</span>
+              </div>
+              <div class="detail-item">
+                <label>Account:</label>
+                <span>{{ contract.accountName || contract.accountId }}</span>
+              </div>
+              <div class="detail-item">
+                <label>Contact:</label>
+                <span>{{ contract.contactName || contract.contactId || '-' }}</span>
+              </div>
+              <div class="detail-item">
+                <label>Start Date:</label>
+                <span>{{ contract.startDate | date:'shortDate' }}</span>
+              </div>
+              <div class="detail-item">
+                <label>End Date:</label>
+                <span>{{ contract.endDate | date:'shortDate' }}</span>
+              </div>
+              <div class="detail-item">
+                <label>Days Until Expiration:</label>
+                <span>
+                  @if (contract.daysUntilExpiration !== undefined) {
+                    @if (contract.daysUntilExpiration < 0) {
+                      <p-tag value="Expired" severity="danger"></p-tag>
+                    } @else {
+                      {{ contract.daysUntilExpiration }} days
+                    }
+                  } @else {
+                    -
+                  }
+                </span>
+              </div>
+              <div class="detail-item">
+                <label>Total Value:</label>
+                <span>{{ contract.totalContractValue | currency:contract.currency || 'USD' }}</span>
+              </div>
+            </div>
+          </div>
+
+          @if (contract.description) {
+            <div class="detail-section">
+              <h3>Description</h3>
+              <p>{{ contract.description }}</p>
+            </div>
+          }
+
+          @if (contract.termsAndConditions) {
+            <div class="detail-section">
+              <h3>Terms and Conditions</h3>
+              <p>{{ contract.termsAndConditions }}</p>
+            </div>
+          }
+
+          <div class="detail-section">
+            <h3>Renewal Information</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Auto Renew:</label>
+                <span>{{ contract.autoRenew ? 'Yes' : 'No' }}</span>
+              </div>
+              @if (contract.autoRenew) {
+                <div class="detail-item">
+                  <label>Renewal Period:</label>
+                  <span>{{ contract.renewalPeriodMonths }} months</span>
+                </div>
+                <div class="detail-item">
+                  <label>Renewal Date:</label>
+                  <span>{{ contract.renewalDate | date:'shortDate' }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </p-card>
+    </div>
+  } @else {
+    <p>Contract not found</p>
+  }
+</div>

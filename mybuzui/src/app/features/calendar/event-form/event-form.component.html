@@ -1,0 +1,152 @@
+<p-toast></p-toast>
+<form [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+  <div class="form-grid">
+    <div class="form-group full-width">
+      <label for="title" class="form-label">Title *</label>
+      <input
+        id="title"
+        type="text"
+        pInputText
+        formControlName="title"
+        placeholder="Enter event title"
+      />
+      @if (eventForm.get('title')?.invalid && eventForm.get('title')?.touched) {
+        <small class="p-error">Title is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="startDate" class="form-label">Start Date *</label>
+      <p-datepicker
+        id="startDate"
+        formControlName="startDate"
+        dateFormat="yy-mm-dd"
+        styleClass="w-full"
+      ></p-datepicker>
+      @if (eventForm.get('startDate')?.invalid && eventForm.get('startDate')?.touched) {
+        <small class="p-error">Start date is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="endDate" class="form-label">End Date *</label>
+      <p-datepicker
+        id="endDate"
+        formControlName="endDate"
+        dateFormat="yy-mm-dd"
+        styleClass="w-full"
+      ></p-datepicker>
+      @if (eventForm.get('endDate')?.invalid && eventForm.get('endDate')?.touched) {
+        <small class="p-error">End date is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="eventType" class="form-label">Event Type</label>
+      <p-select
+        id="eventType"
+        formControlName="eventType"
+        [options]="eventTypeOptions"
+        placeholder="Select event type"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="status" class="form-label">Status</label>
+      <p-select
+        id="status"
+        formControlName="status"
+        [options]="statusOptions"
+        placeholder="Select status"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="location" class="form-label">Location</label>
+      <input
+        id="location"
+        type="text"
+        pInputText
+        formControlName="location"
+        placeholder="Enter location"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="reminderMinutes" class="form-label">Reminder (minutes)</label>
+      <p-inputNumber
+        id="reminderMinutes"
+        formControlName="reminderMinutes"
+        [min]="0"
+        placeholder="Enter reminder time"
+        styleClass="w-full"
+      ></p-inputNumber>
+    </div>
+
+    <div class="form-group">
+      <p-checkbox
+        formControlName="allDay"
+        label="All Day"
+      ></p-checkbox>
+    </div>
+
+    <div class="form-group">
+      <p-checkbox
+        formControlName="recurring"
+        label="Recurring"
+        (onChange)="onRecurringChange()"
+      ></p-checkbox>
+    </div>
+
+    @if (eventForm.get('recurring')?.value) {
+      <div class="form-group">
+        <label for="recurrencePattern" class="form-label">Recurrence Pattern</label>
+        <p-select
+          id="recurrencePattern"
+          formControlName="recurrencePattern"
+          [options]="recurrencePatternOptions"
+          placeholder="Select pattern"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+
+      <div class="form-group">
+        <label for="recurrenceEndDate" class="form-label">Recurrence End Date</label>
+        <p-datepicker
+          id="recurrenceEndDate"
+          formControlName="recurrenceEndDate"
+          dateFormat="yy-mm-dd"
+          styleClass="w-full"
+        ></p-datepicker>
+      </div>
+    }
+
+    <div class="form-group full-width">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        id="description"
+        pInputTextarea
+        formControlName="description"
+        rows="3"
+        placeholder="Enter description"
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <p-button
+      type="button"
+      label="Cancel"
+      severity="secondary"
+      (onClick)="onCancel()"
+    ></p-button>
+    <p-button
+      type="submit"
+      label="Save"
+      [loading]="loading"
+      [disabled]="eventForm.invalid"
+    ></p-button>
+  </div>
+</form>

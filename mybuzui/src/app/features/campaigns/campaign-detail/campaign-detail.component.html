@@ -1,0 +1,265 @@
+<div class="campaign-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+    <p>Loading campaign...</p>
+    } @else if (campaign) {
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <div>
+            <h2>{{ campaign.name }}</h2>
+            <div class="campaign-meta">
+              <p-tag [value]="campaign.status || 'Planning'" [severity]="getStatusSeverity(campaign.status)"></p-tag>
+              <p-tag [value]="campaign.campaignType || '-'" severity="info"></p-tag>
+            </div>
+          </div>
+          <div class="header-actions">
+            <p-button label="Edit" icon="pi pi-pencil" (onClick)="editCampaign()"></p-button>
+            <p-button label="Back" icon="pi pi-arrow-left" severity="secondary" routerLink="/campaigns"></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      <p-tabs>
+        <p-tabpanel header="Overview">
+          <div class="detail-grid">
+            <div class="detail-item">
+              <label>Campaign Type</label>
+              <p-tag [value]="campaign.campaignType || '-'" severity="info"></p-tag>
+            </div>
+            <div class="detail-item">
+              <label>Status</label>
+              <p-tag [value]="campaign.status || 'Planning'" [severity]="getStatusSeverity(campaign.status)"></p-tag>
+            </div>
+            <div class="detail-item">
+              <label>Start Date</label>
+              <p>{{ campaign.startDate ? (campaign.startDate | date:'shortDate') : '-' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>End Date</label>
+              <p>{{ campaign.endDate ? (campaign.endDate | date:'shortDate') : '-' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>Budgeted Cost</label>
+              <p>${{ campaign.budgetedCost?.toLocaleString() || '-' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>Actual Cost</label>
+              <p>${{ campaign.actualCost?.toLocaleString() || '-' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>Expected Revenue</label>
+              <p class="revenue-large">${{ campaign.expectedRevenue?.toLocaleString() || '-' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>Expected Response</label>
+              <p>{{ campaign.expectedResponse || '-' }}%</p>
+            </div>
+            <div class="detail-item full-width">
+              <label>Description</label>
+              <p>{{ campaign.description || '-' }}</p>
+            </div>
+            <div class="detail-item full-width">
+              <label>Objective</label>
+              <p>{{ campaign.objective || '-' }}</p>
+            </div>
+          </div>
+        </p-tabpanel>
+
+        <p-tabpanel header="Products">
+          <ng-template pTemplate="content">
+            @if (campaign?.id && products.length === 0) {
+            {{ loadProducts(campaign.id!) }}
+            }
+            <div class="products-section">
+              <div class="section-header">
+                <h3>Campaign Products</h3>
+                <p-button label="Add Product" icon="pi pi-plus" (onClick)="addProduct()"></p-button>
+              </div>
+
+              @if (products.length > 0) {
+              <p-table [value]="products">
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th>Product</th>
+                    <th>Primary</th>
+                    <th>Promotion Discount</th>
+                    <th>Promotion Message</th>
+                    <th>Actions</th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-product>
+                  <tr>
+                    <td>
+                      <div>
+                        <strong>{{ getProductName(product.productId) }}</strong>
+                      </div>
+                    </td>
+                    <td>
+                      @if (product.isPrimary) {
+                      <p-tag value="Primary" severity="success"></p-tag>
+                      } @else {
+                      <span class="text-muted">-</span>
+                      }
+                    </td>
+                    <td>
+                      @if (product.promotionDiscount) {
+                      {{ product.promotionDiscount }}%
+                      } @else {
+                      <span class="text-muted">-</span>
+                      }
+                    </td>
+                    <td>
+                      {{ product.promotionMessage || '-' }}
+                    </td>
+                    <td>
+                      <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                        (onClick)="editProduct(product)"></p-button>
+                      <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                        (onClick)="deleteProduct(product)"></p-button>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+              } @else {
+              <p class="no-items">No products found. Click "Add Product" to associate products with this campaign.</p>
+              }
+            </div>
+          </ng-template>
+        </p-tabpanel>
+
+        <p-tabpanel header="Performance">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <label>Sent</label>
+              <p class="metric-value">{{ campaign.numSent || 0 }}</p>
+            </div>
+            <div class="metric-card">
+              <label>Responded</label>
+              <p class="metric-value">{{ campaign.numResponded || 0 }}</p>
+            </div>
+            <div class="metric-card">
+              <label>Won</label>
+              <p class="metric-value success">{{ campaign.numWon || 0 }}</p>
+            </div>
+            <div class="metric-card">
+              <label>Lost</label>
+              <p class="metric-value danger">{{ campaign.numLost || 0 }}</p>
+            </div>
+            <div class="metric-card">
+              <label>Response Rate</label>
+              <p class="metric-value">
+                @if (campaign.responseRate) {
+                {{ campaign.responseRate | number:'1.2-2' }}%
+                } @else {
+                -
+                }
+              </p>
+            </div>
+            <div class="metric-card">
+              <label>Win Rate</label>
+              <p class="metric-value">
+                @if (campaign.winRate) {
+                {{ campaign.winRate | number:'1.2-2' }}%
+                } @else {
+                -
+                }
+              </p>
+            </div>
+            <div class="metric-card">
+              <label>ROI</label>
+              <p class="metric-value">
+                @if (campaign.roi) {
+                {{ campaign.roi | number:'1.2-2' }}%
+                } @else {
+                -
+                }
+              </p>
+            </div>
+          </div>
+        </p-tabpanel>
+
+        <p-tabpanel header="Members">
+          <ng-template pTemplate="content">
+            @if (campaign?.id && members.length === 0 && !membersLoading) {
+            {{ loadMembers(campaign.id!) }}
+            }
+            @if (membersLoading) {
+            <p>Loading members...</p>
+            } @else {
+            <p-table [value]="members">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Type</th>
+                  <th>Related ID</th>
+                  <th>Status</th>
+                  <th>Responded Date</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-member>
+                <tr>
+                  <td>{{ member.relatedType }}</td>
+                  <td>{{ member.relatedId }}</td>
+                  <td>
+                    <p-tag [value]="member.status || 'Sent'" severity="info"></p-tag>
+                  </td>
+                  <td>{{ member.respondedDate ? (member.respondedDate | date:'short') : '-' }}</td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="4" class="text-center">No members found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+            }
+          </ng-template>
+        </p-tabpanel>
+      </p-tabs>
+    </p-card>
+    } @else {
+    <p-card>
+      <p>Campaign not found</p>
+      <p-button label="Back to Campaigns" routerLink="/campaigns"></p-button>
+    </p-card>
+    }
+  </div>
+
+  <!-- Product Dialog -->
+  <p-dialog [(visible)]="showProductDialog" [header]="selectedProduct ? 'Edit Product' : 'Add Product'" [modal]="true"
+    [style]="{width: '600px'}" (onHide)="resetProductForm()">
+    <div class="product-dialog">
+      <div class="form-group">
+        <label for="product">Product *</label>
+        <p-select id="product" [options]="allProducts" [(ngModel)]="selectedProductForForm" optionLabel="name"
+          placeholder="Select Product" (onChange)="onProductSelect(selectedProductForForm!)">
+          <ng-template let-product pTemplate="item">
+            <div>{{ product.name }} - ${{ product.unitPrice }}</div>
+          </ng-template>
+        </p-select>
+      </div>
+      <div class="form-group">
+        <label>
+          <p-checkbox [(ngModel)]="productForm.isPrimary" [binary]="true" inputId="isPrimary"></p-checkbox>
+          Set as Primary Product
+        </label>
+      </div>
+      <div class="form-group">
+        <label for="promotionDiscount">Promotion Discount (%)</label>
+        <p-inputNumber id="promotionDiscount" [(ngModel)]="productForm.promotionDiscount" [min]="0" [max]="100"
+          [suffix]="'%'" [showButtons]="true"></p-inputNumber>
+      </div>
+      <div class="form-group">
+        <label for="promotionMessage">Promotion Message</label>
+        <textarea id="promotionMessage" pInputTextarea [(ngModel)]="productForm.promotionMessage" rows="3"
+          placeholder="Product-specific promotion message"></textarea>
+      </div>
+      <div class="dialog-actions">
+        <p-button label="Cancel" severity="secondary"
+          (onClick)="showProductDialog = false; resetProductForm()"></p-button>
+        <p-button label="Save" (onClick)="saveProduct()" [disabled]="!productForm.productId"></p-button>
+      </div>
+    </div>
+  </p-dialog>
+</div>

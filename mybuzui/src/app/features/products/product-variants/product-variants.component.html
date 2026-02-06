@@ -1,0 +1,172 @@
+<div class="product-variants-container">
+  <p-toast></p-toast>
+  <div class="variants-section">
+    <div class="section-header">
+      <h3>Product Variants</h3>
+      <p-button 
+        label="Add Variant" 
+        icon="pi pi-plus" 
+        (onClick)="addVariant()"
+      ></p-button>
+    </div>
+
+    @if (loading) {
+      <p>Loading variants...</p>
+    } @else if (variants.length > 0) {
+      <p-table [value]="variants">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Variant Code</th>
+            <th>Variant Name</th>
+            <th>Unit Price</th>
+            <th>Stock</th>
+            <th>Default</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-variant>
+          <tr>
+            <td>{{ variant.variantCode || '-' }}</td>
+            <td>{{ variant.variantName || '-' }}</td>
+            <td>${{ variant.unitPrice?.toLocaleString() || '0' }}</td>
+            <td>{{ variant.quantityInStock || 0 }}</td>
+            <td>
+              @if (variant.isDefault) {
+                <i class="pi pi-check-circle text-green-500"></i>
+              } @else {
+                <span class="text-muted">-</span>
+              }
+            </td>
+            <td>
+              @if (variant.isActive) {
+                <span class="status-active">Active</span>
+              } @else {
+                <span class="status-inactive">Inactive</span>
+              }
+            </td>
+            <td>
+              <p-button 
+                icon="pi pi-pencil" 
+                [rounded]="true"
+                [text]="true"
+                severity="info"
+                (onClick)="editVariant(variant)"
+              ></p-button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    } @else {
+      <p class="no-items">No variants found. Click "Add Variant" to create one.</p>
+    }
+  </div>
+
+  <!-- Variant Dialog -->
+  <p-dialog 
+    [(visible)]="showVariantDialog" 
+    [header]="selectedVariant ? 'Edit Variant' : 'Add Variant'"
+    [modal]="true"
+    [style]="{width: '600px'}"
+    (onHide)="resetForm()"
+  >
+    <div class="variant-dialog">
+      <div class="form-group">
+        <label for="variantCode">Variant Code (SKU)</label>
+        <input 
+          type="text" 
+          id="variantCode" 
+          pInputText 
+          [(ngModel)]="variantForm.variantCode"
+          placeholder="Enter variant code"
+        />
+      </div>
+      <div class="form-group">
+        <label for="variantName">Variant Name *</label>
+        <input 
+          type="text" 
+          id="variantName" 
+          pInputText 
+          [(ngModel)]="variantForm.variantName"
+          placeholder="e.g., Red - Large"
+        />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="unitPrice">Unit Price *</label>
+          <p-inputNumber 
+            id="unitPrice"
+            [(ngModel)]="variantForm.unitPrice"
+            mode="currency"
+            currency="USD"
+            [min]="0"
+            [showButtons]="true"
+          ></p-inputNumber>
+        </div>
+        <div class="form-group">
+          <label for="costPrice">Cost Price</label>
+          <p-inputNumber 
+            id="costPrice"
+            [(ngModel)]="variantForm.costPrice"
+            mode="currency"
+            currency="USD"
+            [min]="0"
+            [showButtons]="true"
+          ></p-inputNumber>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="quantityInStock">Quantity in Stock</label>
+          <p-inputNumber 
+            id="quantityInStock"
+            [(ngModel)]="variantForm.quantityInStock"
+            [min]="0"
+            [showButtons]="true"
+          ></p-inputNumber>
+        </div>
+        <div class="form-group">
+          <label for="reorderLevel">Reorder Level</label>
+          <p-inputNumber 
+            id="reorderLevel"
+            [(ngModel)]="variantForm.reorderLevel"
+            [min]="0"
+            [showButtons]="true"
+          ></p-inputNumber>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="isDefault">Default Variant</label>
+          <p-checkbox 
+            id="isDefault"
+            [(ngModel)]="variantForm.isDefault"
+            [binary]="true"
+          ></p-checkbox>
+        </div>
+        <div class="form-group">
+          <label for="isActive">Active</label>
+          <p-checkbox 
+            id="isActive"
+            [(ngModel)]="variantForm.isActive"
+            [binary]="true"
+          ></p-checkbox>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <p-button 
+          label="Cancel" 
+          severity="secondary"
+          (onClick)="showVariantDialog = false; resetForm()"
+        ></p-button>
+        <p-button 
+          label="Save" 
+          (onClick)="saveVariant()"
+          [disabled]="!variantForm.variantName || !variantForm.unitPrice"
+        ></p-button>
+      </div>
+    </div>
+  </p-dialog>
+</div>
+
+

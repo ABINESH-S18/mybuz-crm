@@ -1,0 +1,54 @@
+package com.mybuz.activity.repository;
+
+import com.mybuz.activity.dto.ActivityDTO;
+import com.mybuz.activity.model.Activity;
+import com.mybuz.activity.model.WorkItem;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+@Repository
+public interface WorkItemRepository extends JpaRepository<WorkItem, UUID> {
+    
+    List<WorkItem> findByAssignedEmployeeId(UUID employeeId);
+    
+    List<WorkItem> findByStatus(String status);
+    
+    @Query("SELECT wi FROM WorkItem wi WHERE wi.assignedEmployee.id = :employeeId AND wi.status IN ('PENDING', 'IN_PROGRESS')")
+    List<WorkItem> findActiveWorkItemsByEmployee(@Param("employeeId") UUID employeeId);
+    
+    @Query("SELECT wi FROM WorkItem wi WHERE wi.status IN ('PENDING', 'IN_PROGRESS')")
+    List<WorkItem> findActiveWorkItems();
+    
+    @Query("SELECT wi FROM WorkItem wi WHERE wi.slaDueDate < :currentTime AND wi.status IN ('PENDING', 'IN_PROGRESS')")
+    List<WorkItem> findOverdueWorkItems(@Param("currentTime") LocalDateTime currentTime);
+    
+    @Query("SELECT wi FROM WorkItem wi WHERE wi.slaDueDate BETWEEN :startTime AND :endTime AND wi.status IN ('PENDING', 'IN_PROGRESS')")
+    List<WorkItem> findWorkItemsDueSoon(@Param("startTime") LocalDateTime startTime, @Param("endTime") LocalDateTime endTime);
+    
+    @Query("SELECT wi FROM WorkItem wi WHERE wi.activity.relatedModule = :entityType AND wi.activity.relatedId = :entityId")
+    List<WorkItem> findByRelatedEntity(@Param("entityType") String entityType, @Param("entityId") UUID entityId);
+    
+    @Query("SELECT COUNT(wi) FROM WorkItem wi WHERE wi.assignedEmployee.id = :employeeId AND wi.status IN ('PENDING', 'IN_PROGRESS')")
+    Long countActiveWorkItemsByEmployee(@Param("employeeId") UUID employeeId);
+    
+    @Query("SELECT wi FROM WorkItem wi WHERE wi.masterTask.id = :masterTaskId")
+    List<WorkItem> findByMasterTaskId(@Param("masterTaskId") UUID masterTaskId);
+    
+    //Optional<WorkItem> findByActivity(Activity activity);
+
+    
+    @Query("SELECT AVG(wi.skillMatchScore) FROM WorkItem wi WHERE wi.assignedEmployee.id = :employeeId AND wi.skillMatchScore IS NOT NULL")
+    Double getAverageSkillMatchScoreForEmployee(@Param("employeeId") UUID employeeId);
+    
+    @Query("SELECT wi FROM WorkItem wi WHERE wi.status = 'COMPLETED' AND wi.completedAt BETWEEN :startDate AND :endDate")
+    List<WorkItem> findCompletedWorkItemsBetween(@Param("startDate") LocalDateTime startDate, @Param("endDate") LocalDateTime endDate);
+
+	Optional<ActivityDTO> findByActivityId(Activity activity);
+}

@@ -1,0 +1,106 @@
+<div class="survey-list-container">
+  <div class="card">
+    <div class="header">
+      <h2>Surveys</h2>
+      <p-button 
+        label="Create Survey" 
+        icon="pi pi-plus"
+        (onClick)="createSurvey()">
+      </p-button>
+    </div>
+
+    <div class="filter-section">
+      <label for="status">Filter by Status:</label>
+      <p-select 
+        id="status"
+        [options]="statusOptions" 
+        [(ngModel)]="selectedStatus"
+        (onChange)="onStatusChange()"
+        placeholder="All Statuses">
+      </p-select>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <i class="pi pi-spin pi-spinner"></i>
+      <p>Loading surveys...</p>
+    </div>
+
+    <div *ngIf="!loading && surveys.length === 0" class="empty-state">
+      <i class="pi pi-file"></i>
+      <p>No surveys found</p>
+      <small>Create your first survey to get started</small>
+    </div>
+
+    <p-table 
+      *ngIf="!loading && surveys.length > 0"
+      [value]="surveys"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      styleClass="p-datatable-striped">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Responses</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-survey>
+        <tr>
+          <td>
+            <strong>{{ survey.title }}</strong>
+            <div *ngIf="survey.description" class="description">
+              {{ survey.description | slice:0:100 }}{{ survey.description.length > 100 ? '...' : '' }}
+            </div>
+          </td>
+          <td>
+            <p-tag 
+              [value]="survey.status || 'DRAFT'"
+              [severity]="getStatusSeverity(survey.status)">
+            </p-tag>
+          </td>
+          <td>
+            <span>{{ survey.completeResponseCount || 0 }} / {{ survey.responseCount || 0 }}</span>
+          </td>
+          <td>{{ survey.createdAt | date:'short' }}</td>
+          <td>
+            <div class="action-buttons">
+              <p-button 
+                icon="pi pi-eye" 
+                severity="secondary"
+                [text]="true"
+                (onClick)="viewSurvey(survey)"
+                pTooltip="View">
+              </p-button>
+              <p-button 
+                icon="pi pi-pencil" 
+                severity="secondary"
+                [text]="true"
+                (onClick)="editSurvey(survey)"
+                pTooltip="Edit">
+              </p-button>
+              <p-button 
+                icon="pi pi-chart-bar" 
+                severity="secondary"
+                [text]="true"
+                (onClick)="viewResponses(survey)"
+                pTooltip="View Responses">
+              </p-button>
+              <p-button 
+                icon="pi pi-trash" 
+                severity="danger"
+                [text]="true"
+                (onClick)="deleteSurvey(survey)"
+                pTooltip="Delete">
+              </p-button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+

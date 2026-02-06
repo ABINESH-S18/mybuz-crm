@@ -1,0 +1,187 @@
+<div class="territory-form-container">
+  <p-toast></p-toast>
+  <form class="territory-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Territory Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          pInputText 
+          [(ngModel)]="territoryForm.name"
+          placeholder="Enter territory name"
+          name="name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="type">Territory Type *</label>
+        <p-select 
+          id="type"
+          [options]="typeOptions" 
+          [(ngModel)]="territoryForm.type"
+          placeholder="Select Type"
+          (onChange)="onTypeChange()"
+          name="type"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="status">Status *</label>
+        <p-select 
+          id="status"
+          [options]="statusOptions" 
+          [(ngModel)]="territoryForm.status"
+          placeholder="Select Status"
+          name="status"
+        ></p-select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full-width">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          pInputTextarea 
+          [(ngModel)]="territoryForm.description"
+          rows="3"
+          placeholder="Enter territory description"
+          name="description"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="parentId">Parent Territory ID</label>
+        <input 
+          type="text" 
+          id="parentId" 
+          pInputText 
+          [(ngModel)]="territoryForm.parentId"
+          placeholder="Enter parent territory ID"
+          name="parentId"
+        />
+      </div>
+      <div class="form-group">
+        <label for="assignedUserId">Assigned User ID</label>
+        <input 
+          type="text" 
+          id="assignedUserId" 
+          pInputText 
+          [(ngModel)]="territoryForm.assignedUserId"
+          placeholder="Enter assigned user ID"
+          name="assignedUserId"
+        />
+      </div>
+      <div class="form-group">
+        <label for="salesQuota">Sales Quota</label>
+        <p-inputNumber 
+          id="salesQuota"
+          [(ngModel)]="territoryForm.salesQuota"
+          mode="currency"
+          currency="USD"
+          [min]="0"
+          [showButtons]="true"
+          name="salesQuota"
+        ></p-inputNumber>
+      </div>
+    </div>
+
+    <!-- Geographic Fields -->
+    @if (territoryForm.type === 'Geographic') {
+      <div class="form-row">
+        <div class="form-group">
+          <label for="region">Region</label>
+          <input 
+            type="text" 
+            id="region" 
+            pInputText 
+            [(ngModel)]="territoryForm.region"
+            placeholder="Enter region"
+            name="region"
+          />
+        </div>
+        <div class="form-group">
+          <label for="country">Country</label>
+          <input 
+            type="text" 
+            id="country" 
+            pInputText 
+            [(ngModel)]="territoryForm.country"
+            placeholder="Enter country"
+            name="country"
+          />
+        </div>
+        <div class="form-group">
+          <label for="state">State/Province</label>
+          <input 
+            type="text" 
+            id="state" 
+            pInputText 
+            [(ngModel)]="territoryForm.state"
+            placeholder="Enter state or province"
+            name="state"
+          />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="city">City</label>
+          <input 
+            type="text" 
+            id="city" 
+            pInputText 
+            [(ngModel)]="territoryForm.city"
+            placeholder="Enter city"
+            name="city"
+          />
+        </div>
+        <div class="form-group">
+          <label for="postalCode">Postal Code</label>
+          <input 
+            type="text" 
+            id="postalCode" 
+            pInputText 
+            [(ngModel)]="territoryForm.postalCode"
+            placeholder="Enter postal code"
+            name="postalCode"
+          />
+        </div>
+      </div>
+    }
+
+    <!-- Industry-Based Fields -->
+    @if (territoryForm.type === 'Industry-Based') {
+      <div class="form-row">
+        <div class="form-group">
+          <label for="industry">Industry *</label>
+          <input 
+            type="text" 
+            id="industry" 
+            pInputText 
+            [(ngModel)]="territoryForm.industry"
+            placeholder="Enter industry"
+            name="industry"
+          />
+        </div>
+      </div>
+    }
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="cancel()"
+      ></p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="save()"
+      ></p-button>
+    </div>
+  </form>
+</div>
+
+

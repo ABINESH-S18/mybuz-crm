@@ -1,0 +1,102 @@
+package com.mybuz.lead.event;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public class LeadCreatedEvent {
+    private String leadId;
+    private String firstName;
+    private String lastName;
+    private String email;
+    private String phone;
+    private String status;
+    private String leadSource;
+    private String assignedUserId;
+    private LocalDateTime createdAt;
+    
+    public LeadCreatedEvent() {}
+
+    public LeadCreatedEvent(String leadId, String firstName, String lastName, String email, String phone, String status, String leadSource, String assignedUserId, LocalDateTime createdAt) {
+        this.leadId = leadId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.phone = phone;
+        this.status = status;
+        this.leadSource = leadSource;
+        this.assignedUserId = assignedUserId;
+        this.createdAt = createdAt;
+    }
+
+    public String getLeadId() {
+        return leadId;
+    }
+
+    public void setLeadId(String leadId) {
+        this.leadId = leadId;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getLeadSource() {
+        return leadSource;
+    }
+
+    public void setLeadSource(String leadSource) {
+        this.leadSource = leadSource;
+    }
+
+    public String getAssignedUserId() {
+        return assignedUserId;
+    }
+
+    public void setAssignedUserId(String assignedUserId) {
+        this.assignedUserId = assignedUserId;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}

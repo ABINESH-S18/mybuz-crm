@@ -1,0 +1,133 @@
+<div class="workflow-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Workflows</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search workflows..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select
+              [options]="entityTypeOptions"
+              [(ngModel)]="selectedEntityType"
+              placeholder="Filter by Entity"
+              (onChange)="onEntityTypeFilter()"
+              [showClear]="true"
+            ></p-select>
+            <p-select
+              [options]="triggerTypeOptions"
+              [(ngModel)]="selectedTriggerType"
+              placeholder="Filter by Trigger"
+              (onChange)="onTriggerTypeFilter()"
+              [showClear]="true"
+            ></p-select>
+            <p-button
+              label="Active Only"
+              [outlined]="activeOnly"
+              (onClick)="toggleActiveOnly()"
+            ></p-button>
+            <p-button
+              label="New Workflow"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading workflows...</p>
+      } @else {
+        <p-table
+          [value]="workflows"
+          [paginator]="true"
+          [rows]="10"
+          [rowsPerPageOptions]="[10, 20, 50]"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Name</th>
+              <th>Entity Type</th>
+              <th>Trigger Type</th>
+              <th>Status</th>
+              <th>Rules</th>
+              <th>Executions</th>
+              <th>Last Executed</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-workflow>
+            <tr>
+              <td>
+                <a [routerLink]="['/workflows', workflow.id]" class="workflow-link">
+                  {{ workflow.name }}
+                </a>
+              </td>
+              <td>
+                <p-tag [value]="workflow.entityType" severity="info"></p-tag>
+              </td>
+              <td>
+                <p-tag [value]="workflow.triggerType" severity="secondary"></p-tag>
+              </td>
+              <td>
+                <p-tag [value]="workflow.status || 'Draft'" [severity]="getStatusSeverity(workflow.status)"></p-tag>
+              </td>
+              <td>{{ workflow.rules?.length || 0 }}</td>
+              <td>{{ workflow.executionCount || 0 }}</td>
+              <td>{{ workflow.lastExecutedAt ? (workflow.lastExecutedAt | date:'short') : '-' }}</td>
+              <td>
+                <p-button
+                  icon="pi pi-pencil"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editWorkflow(workflow)"
+                  pTooltip="Edit"
+                ></p-button>
+                <p-button
+                  icon="pi pi-trash"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="confirmDelete(workflow)"
+                  pTooltip="Delete"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="8" class="text-center">No workflows found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="selectedWorkflow ? 'Edit Workflow' : 'Create Workflow'"
+    [modal]="true"
+    [style]="{width: '90vw', maxWidth: '1200px'}"
+    [maximizable]="true"
+    (onHide)="resetForm()"
+  >
+    <app-workflow-form
+      [workflow]="selectedWorkflow"
+      (saved)="onWorkflowSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-workflow-form>
+  </p-dialog>
+</div>

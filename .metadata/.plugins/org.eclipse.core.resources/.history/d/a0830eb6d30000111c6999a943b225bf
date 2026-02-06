@@ -1,0 +1,159 @@
+package com.mybuz.activity.model;
+
+import jakarta.persistence.*;
+import org.hibernate.annotations.GenericGenerator;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "task_types")
+public class TaskType {
+    
+    @Id
+    @GeneratedValue(generator = "UUID")
+    @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
+    @Column(name = "id", updatable = false, nullable = false)
+    private UUID id;
+    
+    @Column(nullable = false, unique = true, length = 50)
+    private String code; // CALL, EMAIL, MEETING, etc.
+    
+    @Column(nullable = false, length = 100)
+    private String name; // Call Lead, Send Email, etc.
+    
+    @Column(columnDefinition = "TEXT")
+    private String description;
+    
+    @Column(nullable = false)
+    private Boolean active = true;
+    
+    @Column(name = "default_priority", length = 20)
+    private String defaultPriority;
+    
+//    @Column(name = "default_sla_hours")
+//    private Integer defaultSlaHours;
+//    
+//    @Column(name = "default_reminder_minutes")
+//    private Integer defaultReminderMinutes;
+    
+    @Column(name = "required_skill", length = 50)
+    private String requiredSkill;
+    
+    @Column(name = "default_activity_type", length = 20)
+    private String defaultActivityType;
+    
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+    
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+    
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+    
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+    
+    // Getters and Setters
+    public UUID getId() {
+        return id;
+    }
+    
+    public void setId(UUID id) {
+        this.id = id;
+    }
+    
+    public String getCode() {
+        return code;
+    }
+    
+    public void setCode(String code) {
+        this.code = code;
+    }
+    
+    public String getName() {
+        return name;
+    }
+    
+    public void setName(String name) {
+        this.name = name;
+    }
+    
+    public String getDescription() {
+        return description;
+    }
+    
+    public void setDescription(String description) {
+        this.description = description;
+    }
+    
+    public Boolean getActive() {
+        return active;
+    }
+    
+    public void setActive(Boolean active) {
+        this.active = active;
+    }
+    
+    public String getDefaultPriority() {
+        return defaultPriority;
+    }
+    
+    public void setDefaultPriority(String defaultPriority) {
+        this.defaultPriority = defaultPriority;
+    }
+    
+    public Integer getDefaultSlaHours() {
+        return defaultSlaHours;
+    }
+    
+    public void setDefaultSlaHours(Integer defaultSlaHours) {
+        this.defaultSlaHours = defaultSlaHours;
+    }
+    
+    public Integer getDefaultReminderMinutes() {
+        return defaultReminderMinutes;
+    }
+    
+    public void setDefaultReminderMinutes(Integer defaultReminderMinutes) {
+        this.defaultReminderMinutes = defaultReminderMinutes;
+    }
+    
+    public String getRequiredSkill() {
+        return requiredSkill;
+    }
+    
+    public void setRequiredSkill(String requiredSkill) {
+        this.requiredSkill = requiredSkill;
+    }
+    
+    public String getDefaultActivityType() {
+        return defaultActivityType;
+    }
+    
+    public void setDefaultActivityType(String defaultActivityType) {
+        this.defaultActivityType = defaultActivityType;
+    }
+    
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+    
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+    
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+    
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+}

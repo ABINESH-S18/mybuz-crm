@@ -1,0 +1,102 @@
+<div class="contact-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Contacts</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search contacts..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-button
+              label="New Contact"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading contacts...</p>
+      } @else {
+        <p-table
+          [value]="contacts"
+          [paginator]="true"
+          [rows]="10"
+          [rowsPerPageOptions]="[10, 20, 50]"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Name</th>
+              <th>Title</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Account</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-contact>
+            <tr>
+              <td>
+                <a [routerLink]="['/contacts', contact.id]" class="contact-link">
+                  {{ contact.fullName || (contact.firstName + ' ' + contact.lastName) }}
+                </a>
+              </td>
+              <td>{{ contact.title || '-' }}</td>
+              <td>{{ contact.email1 || '-' }}</td>
+              <td>{{ contact.phoneMobile || contact.phoneWork || '-' }}</td>
+              <td>{{ contact.accountId ? 'Linked' : '-' }}</td>
+              <td>
+                <p-button
+                  icon="pi pi-pencil"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editContact(contact)"
+                  pTooltip="Edit"
+                ></p-button>
+                <p-button
+                  icon="pi pi-trash"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="confirmDelete(contact)"
+                  pTooltip="Delete"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="6" class="text-center">No contacts found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="selectedContact ? 'Edit Contact' : 'Create Contact'"
+    [modal]="true"
+    [style]="{width: '700px'}"
+    (onHide)="resetForm()"
+  >
+    <app-contact-form
+      [contact]="selectedContact"
+      (saved)="onContactSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-contact-form>
+  </p-dialog>
+</div>

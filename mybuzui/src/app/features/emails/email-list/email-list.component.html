@@ -1,0 +1,424 @@
+<div class="email-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Emails</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search emails..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select
+              [options]="statusOptions"
+              [(ngModel)]="selectedStatus"
+              placeholder="Filter by Status"
+              (onChange)="onStatusFilter()"
+            ></p-select>
+            <p-button
+              label="Templates"
+              icon="pi pi-file"
+              severity="secondary"
+              routerLink="/emails/templates"
+            ></p-button>
+            <p-button
+              label="Compose"
+              icon="pi pi-pencil"
+              (onClick)="showComposeDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      <p-tabs>
+        <p-tabpanel header="Inbox">
+          @if (loading) {
+            <p>Loading emails...</p>
+          } @else {
+            <p-table
+              [value]="inboxEmails"
+              [paginator]="true"
+              [rows]="20"
+              [rowsPerPageOptions]="[10, 20, 50]"
+            >
+              <ng-template pTemplate="header">
+                <tr>
+                  <th style="width: 50px"></th>
+                  <th style="width: 50px"></th>
+                  <th>From</th>
+                  <th>Subject</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-email>
+                <tr [class.unread]="!email.isRead">
+                  <td>
+                    @if (email.isStarred) {
+                      <i class="pi pi-star-fill" style="color: gold;"></i>
+                    }
+                    @if (email.isImportant) {
+                      <i class="pi pi-exclamation-circle" style="color: red;"></i>
+                    }
+                  </td>
+                  <td>
+                    <p-button
+                      icon="pi pi-star"
+                      [rounded]="true"
+                      [text]="true"
+                      [severity]="email.isStarred ? 'secondary' : 'secondary'"
+                      (onClick)="toggleStar(email)"
+                      pTooltip="Star"
+                    ></p-button>
+                  </td>
+                  <td>{{ email.fromAddress }}</td>
+                  <td>
+                    <a (click)="viewEmail(email)" class="email-link">
+                      {{ email.subject }}
+                    </a>
+                  </td>
+                  <td>{{ (email.sentDate || email.receivedDate || email.createdAt) | date:'short' }}</td>
+                  <td>
+                    <p-button
+                      icon="pi pi-eye"
+                      [rounded]="true"
+                      [text]="true"
+                      severity="info"
+                      (onClick)="viewEmail(email)"
+                      pTooltip="View"
+                    ></p-button>
+                    <p-button
+                      icon="pi pi-reply"
+                      [rounded]="true"
+                      [text]="true"
+                      severity="info"
+                      (onClick)="replyToEmail(email)"
+                      pTooltip="Reply"
+                    ></p-button>
+                    <p-button
+                      icon="pi pi-trash"
+                      [rounded]="true"
+                      [text]="true"
+                      severity="danger"
+                      (onClick)="confirmDelete(email)"
+                      pTooltip="Delete"
+                    ></p-button>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="6" class="text-center">No emails found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          }
+        </p-tabpanel>
+        <p-tabpanel header="Sent">
+          @if (loading) {
+            <p>Loading emails...</p>
+          } @else {
+            <p-table
+              [value]="sentEmails"
+              [paginator]="true"
+              [rows]="20"
+              [rowsPerPageOptions]="[10, 20, 50]"
+            >
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>To</th>
+                  <th>Subject</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-email>
+                <tr>
+                  <td>{{ email.toAddresses?.join(', ') }}</td>
+                  <td>
+                    <a (click)="viewEmail(email)" class="email-link">
+                      {{ email.subject }}
+                    </a>
+                  </td>
+                  <td>{{ email.sentDate | date:'short' }}</td>
+                  <td>
+                    <p-button
+                      icon="pi pi-eye"
+                      [rounded]="true"
+                      [text]="true"
+                      severity="info"
+                      (onClick)="viewEmail(email)"
+                      pTooltip="View"
+                    ></p-button>
+                    <p-button
+                      icon="pi pi-trash"
+                      [rounded]="true"
+                      [text]="true"
+                      severity="danger"
+                      (onClick)="confirmDelete(email)"
+                      pTooltip="Delete"
+                    ></p-button>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="4" class="text-center">No sent emails found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          }
+        </p-tabpanel>
+        <p-tabpanel header="Drafts">
+          @if (loading) {
+            <p>Loading emails...</p>
+          } @else {
+            <p-table
+              [value]="draftEmails"
+              [paginator]="true"
+              [rows]="20"
+              [rowsPerPageOptions]="[10, 20, 50]"
+            >
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>To</th>
+                  <th>Subject</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-email>
+                <tr>
+                  <td>{{ email.toAddresses?.join(', ') || '-' }}</td>
+                  <td>
+                    <a (click)="viewEmail(email)" class="email-link">
+                      {{ email.subject }}
+                    </a>
+                  </td>
+                  <td>{{ email.createdAt | date:'short' }}</td>
+                  <td>
+                    <p-button
+                      icon="pi pi-pencil"
+                      [rounded]="true"
+                      [text]="true"
+                      severity="info"
+                      (onClick)="editEmail(email)"
+                      pTooltip="Edit"
+                    ></p-button>
+                    <p-button
+                      icon="pi pi-trash"
+                      [rounded]="true"
+                      [text]="true"
+                      severity="danger"
+                      (onClick)="confirmDelete(email)"
+                      pTooltip="Delete"
+                    ></p-button>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="4" class="text-center">No drafts found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          }
+        </p-tabpanel>
+        <p-tabpanel header="Starred">
+          @if (loading) {
+            <p>Loading emails...</p>
+          } @else {
+            <p-table
+              [value]="starredEmails"
+              [paginator]="true"
+              [rows]="20"
+              [rowsPerPageOptions]="[10, 20, 50]"
+            >
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>From</th>
+                  <th>Subject</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-email>
+                <tr>
+                  <td>{{ email.fromAddress }}</td>
+                  <td>
+                    <a (click)="viewEmail(email)" class="email-link">
+                      {{ email.subject }}
+                    </a>
+                  </td>
+                  <td>{{ (email.sentDate || email.receivedDate || email.createdAt) | date:'short' }}</td>
+                  <td>
+                    <p-button
+                      icon="pi pi-eye"
+                      [rounded]="true"
+                      [text]="true"
+                      severity="info"
+                      (onClick)="viewEmail(email)"
+                      pTooltip="View"
+                    ></p-button>
+                    <p-button
+                      icon="pi pi-star-fill"
+                      [rounded]="true"
+                      [text]="true"
+                      severity="secondary"
+                      (onClick)="toggleStar(email)"
+                      pTooltip="Unstar"
+                    ></p-button>
+                    <p-button
+                      icon="pi pi-trash"
+                      [rounded]="true"
+                      [text]="true"
+                      severity="danger"
+                      (onClick)="confirmDelete(email)"
+                      pTooltip="Delete"
+                    ></p-button>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="4" class="text-center">No starred emails found</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          }
+        </p-tabpanel>
+      </p-tabs>
+    </p-card>
+  </div>
+
+  <p-dialog
+    [(visible)]="showComposeDialog"
+    [header]="replyingTo ? 'Reply' : editingEmail ? 'Edit Email' : 'Compose Email'"
+    [modal]="true"
+    [style]="{width: '800px'}"
+    (onHide)="resetCompose()"
+  >
+    <app-email-compose
+      [email]="editingEmail || replyingTo"
+      [replyTo]="replyingTo"
+      (saved)="onEmailSaved()"
+      (sent)="onEmailSent()"
+      (cancelled)="showComposeDialog = false"
+    ></app-email-compose>
+  </p-dialog>
+
+  <p-dialog
+    [(visible)]="showViewDialog"
+    [header]="viewingEmail?.subject"
+    [modal]="true"
+    [style]="{width: '800px'}"
+    (onHide)="showViewDialog = false"
+  >
+    @if (viewingEmail) {
+      <div class="email-view">
+        <div class="email-header">
+          <p><strong>From:</strong> {{ viewingEmail.fromAddress }}</p>
+          <p><strong>To:</strong> {{ viewingEmail.toAddresses?.join(', ') }}</p>
+          @if (viewingEmail.ccAddresses && viewingEmail.ccAddresses.length > 0) {
+            <p><strong>CC:</strong> {{ viewingEmail.ccAddresses.join(', ') }}</p>
+          }
+          <p><strong>Date:</strong> {{ viewingEmail.sentDate || viewingEmail.receivedDate | date:'short' }}</p>
+        </div>
+        <div class="email-body" [innerHTML]="viewingEmail.body || 'No content'"></div>
+        <div class="email-actions">
+          <p-button label="Reply" icon="pi pi-reply" (onClick)="replyToEmail(viewingEmail)"></p-button>
+          <p-button label="Close" severity="secondary" (onClick)="showViewDialog = false"></p-button>
+        </div>
+      </div>
+    }
+  </p-dialog>
+</div>
+
+<ng-template #emailTable>
+  @if (loading) {
+    <p>Loading emails...</p>
+  } @else {
+    <p-table
+      [value]="emails"
+      [paginator]="true"
+      [rows]="20"
+      [rowsPerPageOptions]="[10, 20, 50]"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 50px">
+            <p-checkbox></p-checkbox>
+          </th>
+          <th style="width: 50px"></th>
+          <th>From</th>
+          <th>Subject</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-email>
+        <tr [class.unread]="!email.isRead">
+          <td>
+            <p-checkbox></p-checkbox>
+          </td>
+          <td>
+            @if (email.isStarred) {
+              <i class="pi pi-star-fill" style="color: gold;"></i>
+            }
+            @if (email.isImportant) {
+              <i class="pi pi-exclamation-circle" style="color: red;"></i>
+            }
+          </td>
+          <td>{{ email.fromAddress }}</td>
+          <td>
+            <a (click)="viewEmail(email)" class="email-link">
+              {{ email.subject }}
+            </a>
+          </td>
+          <td>{{ (email.sentDate || email.receivedDate || email.createdAt) | date:'short' }}</td>
+          <td>
+            <p-button
+              icon="pi pi-eye"
+              [rounded]="true"
+              [text]="true"
+              severity="info"
+              (onClick)="viewEmail(email)"
+              pTooltip="View"
+            ></p-button>
+            @if (email.status === 'Draft') {
+              <p-button
+                icon="pi pi-pencil"
+                [rounded]="true"
+                [text]="true"
+                severity="info"
+                (onClick)="editEmail(email)"
+                pTooltip="Edit"
+              ></p-button>
+            }
+            <p-button
+              icon="pi pi-trash"
+              [rounded]="true"
+              [text]="true"
+              severity="danger"
+              (onClick)="confirmDelete(email)"
+              pTooltip="Delete"
+            ></p-button>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6" class="text-center">No emails found</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  }
+</ng-template>

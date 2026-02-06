@@ -1,0 +1,164 @@
+<div class="contract-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Contracts</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search contracts..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select
+              [options]="statusOptions"
+              [(ngModel)]="selectedStatus"
+              placeholder="Filter by Status"
+              (onChange)="onStatusFilter()"
+            ></p-select>
+            <p-button
+              label="Expiring"
+              icon="pi pi-calendar-times"
+              severity="secondary"
+              (onClick)="loadExpiringContracts()"
+            ></p-button>
+            <p-button
+              label="New Contract"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading contracts...</p>
+      } @else {
+        <p-table
+          [value]="contracts"
+          [paginator]="true"
+          [rows]="10"
+          [rowsPerPageOptions]="[10, 20, 50]"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Contract Number</th>
+              <th>Name</th>
+              <th>Account</th>
+              <th>Type</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Days Until Expiration</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-contract>
+            <tr>
+              <td>
+                <strong>{{ contract.contractNumber }}</strong>
+                @if (contract.version && contract.version > 1) {
+                  <p-tag [value]="'v' + contract.version" severity="info" styleClass="ml-2"></p-tag>
+                }
+              </td>
+              <td>{{ contract.name }}</td>
+              <td>{{ contract.accountName || '-' }}</td>
+              <td>
+                @if (contract.contractType) {
+                  <p-tag [value]="contract.contractType" severity="secondary"></p-tag>
+                } @else {
+                  <span>-</span>
+                }
+              </td>
+              <td>{{ contract.startDate | date:'shortDate' }}</td>
+              <td>{{ contract.endDate | date:'shortDate' }}</td>
+              <td>
+                @if (contract.daysUntilExpiration !== undefined) {
+                  @if (contract.daysUntilExpiration < 0) {
+                    <p-tag value="Expired" severity="danger"></p-tag>
+                  } @else if (contract.daysUntilExpiration <= 30) {
+                    <p-tag [value]="contract.daysUntilExpiration + ' days'" severity="warn"></p-tag>
+                  } @else {
+                    <span>{{ contract.daysUntilExpiration }} days</span>
+                  }
+                } @else {
+                  <span>-</span>
+                }
+              </td>
+              <td>
+                <p-tag
+                  [value]="contract.status || 'Draft'"
+                  [severity]="getStatusSeverity(contract.status)"
+                ></p-tag>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <p-button
+                    icon="pi pi-eye"
+                    [rounded]="true"
+                    [text]="true"
+                    severity="info"
+                    pTooltip="View"
+                    [routerLink]="'/contracts/' + contract.id"
+                  ></p-button>
+                  <p-button
+                    icon="pi pi-pencil"
+                    [rounded]="true"
+                    [text]="true"
+                    severity="secondary"
+                    pTooltip="Edit"
+                    (onClick)="editContract(contract)"
+                  ></p-button>
+                  <p-button
+                    icon="pi pi-refresh"
+                    [rounded]="true"
+                    [text]="true"
+                    severity="success"
+                    pTooltip="Renew"
+                    (onClick)="showRenewDialog(contract)"
+                    [disabled]="contract.status === 'Expired' || contract.status === 'Cancelled'"
+                  ></p-button>
+                  <p-button
+                    icon="pi pi-trash"
+                    [rounded]="true"
+                    [text]="true"
+                    severity="danger"
+                    pTooltip="Delete"
+                    (onClick)="deleteContract(contract)"
+                  ></p-button>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="9">No contracts found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="isEditMode ? 'Edit Contract' : 'Create Contract'"
+    [modal]="true"
+    [style]="{width: '900px'}"
+    [closable]="true"
+  >
+    <app-contract-form
+      [contract]="selectedContract"
+      (saved)="onContractSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-contract-form>
+  </p-dialog>
+</div>

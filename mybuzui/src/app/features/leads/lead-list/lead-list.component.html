@@ -1,0 +1,75 @@
+<div class="lead-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+
+  <p-card>
+    <ng-template pTemplate="header">
+      <div class="card-header">
+        <h2>Leads</h2>
+
+        <div class="header-actions">
+          <span class="p-input-icon-left">
+            <i class="pi pi-search"></i>
+            <input pInputText placeholder="Search leads..." [(ngModel)]="searchTerm" (input)="onSearch()" />
+          </span>
+
+          <p-select [options]="statusOptions" [(ngModel)]="selectedStatus" placeholder="Status"
+            (onChange)="onStatusFilter()"></p-select>
+
+          <p-select [options]="productOptions" [(ngModel)]="selectedProductId" placeholder="Product" [showClear]="true"
+            (onChange)="onProductFilter()"></p-select>
+
+          <p-button label="New Lead" icon="pi pi-plus" (onClick)="showCreateDialog = true"></p-button>
+        </div>
+      </div>
+    </ng-template>
+
+    @if (loading) {
+    <p class="text-center">Loading leads...</p>
+    } @else {
+    <p-table [value]="leads" [paginator]="true" [rows]="10" dataKey="id">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Status</th>
+          <th>Product</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-lead>
+        <tr>
+          <td>
+            <a [routerLink]="['/leads', lead.id]">
+              {{ lead.fullName || (lead.firstName + ' ' + lead.lastName) }}
+            </a>
+          </td>
+          <td>{{ lead.email1 || '-' }}</td>
+          <td>{{ lead.phoneMobile || '-' }}</td>
+          <td>
+            <p-tag [value]="lead.status" [severity]="getStatusSeverity(lead.status)">
+            </p-tag>
+          </td>
+          <td>{{ lead.productName || productNameLookup(lead.productId) || '-' }}</td>
+          <td>
+            <p-button icon="pi pi-pencil" text (onClick)="editLead(lead)"></p-button>
+            <p-button icon="pi pi-trash" text severity="danger" (onClick)="confirmDelete(lead)"></p-button>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6" class="text-center">No leads found</td>
+        </tr>
+      </ng-template>
+    </p-table>
+    }
+  </p-card>
+
+  <p-dialog [(visible)]="showCreateDialog" [modal]="true" [style]="{ width: '700px' }" (onHide)="selectedLead = null">
+    <app-lead-form [lead]="selectedLead" (saved)="onLeadSaved()" (cancelled)="showCreateDialog = false"></app-lead-form>
+  </p-dialog>
+</div>

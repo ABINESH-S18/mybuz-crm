@@ -1,0 +1,27 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.mybuz:mybuz-crm >-------------------------
+[INFO] Building MyBuz CRM 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ mybuz-crm ---
+[INFO] Deleting D:\mybuz wk-space\mybuz\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ mybuz-crm ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ mybuz-crm ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 488 source files with javac [debug parameters release 17] to target\classes
+[INFO] /D:/mybuz wk-space/mybuz/src/main/java/com/mybuz/account/model/Account.java: Some input files use or override a deprecated API.
+[INFO] /D:/mybuz wk-space/mybuz/src/main/java/com/mybuz/account/model/Account.java: Recompile with -Xlint:deprecation for details.
+[INFO] /D:/mybuz wk-space/mybuz/src/main/java/com/mybuz/duplicate/service/DuplicateDetectionService.java: Some input files use unchecked or unsafe operations.
+[INFO] /D:/mybuz wk-space/mybuz/src/main/java/com/mybuz/duplicate/service/DuplicateDetectionService.java: Recompile with -Xlint:unchecked for details.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.304 s
+[INFO] Finished at: 2026-02-05T17:08:54+05:30
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,67 @@
+<div class="revenue-summary-container">
+  <p-toast></p-toast>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Revenue Recognition Summary</h2>
+          <div class="header-actions">
+            <label>Start Date:</label>
+            <p-datepicker 
+              [(ngModel)]="startDate"
+              dateFormat="yy-mm-dd"
+              [showIcon]="true"
+            ></p-datepicker>
+            <label>End Date:</label>
+            <p-datepicker 
+              [(ngModel)]="endDate"
+              dateFormat="yy-mm-dd"
+              [showIcon]="true"
+            ></p-datepicker>
+            <label>Account ID:</label>
+            <input 
+              type="text" 
+              pInputText 
+              [(ngModel)]="accountId"
+              placeholder="Optional"
+            />
+            <p-button 
+              label="Load Summary" 
+              icon="pi pi-refresh"
+              (onClick)="loadSummary()"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading revenue summary...</p>
+      } @else if (summary) {
+        <div class="summary-section">
+          <div class="summary-grid">
+            <div class="summary-card">
+              <label>Total Revenue</label>
+              <p class="summary-value">${{ summary.totalRevenue?.toLocaleString() || '0' }}</p>
+            </div>
+            <div class="summary-card">
+              <label>Recognized Revenue</label>
+              <p class="summary-value recognized">${{ summary.recognizedRevenue?.toLocaleString() || '0' }}</p>
+            </div>
+            <div class="summary-card">
+              <label>Deferred Revenue</label>
+              <p class="summary-value deferred">${{ summary.deferredRevenue?.toLocaleString() || '0' }}</p>
+            </div>
+            <div class="summary-card">
+              <label>Recognition Rate</label>
+              <p class="summary-value">{{ getRecognitionRate().toFixed(2) }}%</p>
+            </div>
+          </div>
+        </div>
+      } @else {
+        <p class="no-data">Click "Load Summary" to view revenue recognition data.</p>
+      }
+    </p-card>
+  </div>
+</div>
+
+

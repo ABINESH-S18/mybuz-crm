@@ -1,0 +1,162 @@
+<div class="payment-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Payments</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input 
+                type="text" 
+                pInputText 
+                placeholder="Search payments..." 
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select 
+              [options]="statusOptions" 
+              [(ngModel)]="selectedStatus"
+              placeholder="Filter by Status"
+              (onChange)="onStatusFilter()"
+              [showClear]="true"
+            ></p-select>
+            <p-select 
+              [options]="methodOptions" 
+              [(ngModel)]="selectedMethod"
+              placeholder="Filter by Method"
+              (onChange)="onMethodFilter()"
+              [showClear]="true"
+            ></p-select>
+            <p-datepicker 
+              [(ngModel)]="startDate"
+              placeholder="Start Date"
+              dateFormat="yy-mm-dd"
+              (onSelect)="onDateFilter()"
+              [showIcon]="true"
+            ></p-datepicker>
+            <p-datepicker 
+              [(ngModel)]="endDate"
+              placeholder="End Date"
+              dateFormat="yy-mm-dd"
+              (onSelect)="onDateFilter()"
+              [showIcon]="true"
+            ></p-datepicker>
+            <p-button 
+              label="New Payment" 
+              icon="pi pi-plus" 
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading payments...</p>
+      } @else {
+        <p-table 
+          [value]="payments" 
+          [paginator]="true" 
+          [rows]="10" 
+          [rowsPerPageOptions]="[10, 20, 50]"
+          [sortMode]="'multiple'"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th pSortableColumn="paymentNumber">Payment Number <p-sortIcon field="paymentNumber"></p-sortIcon></th>
+              <th pSortableColumn="paymentDate">Payment Date <p-sortIcon field="paymentDate"></p-sortIcon></th>
+              <th>Invoice/Order</th>
+              <th>Account</th>
+              <th pSortableColumn="amount">Amount <p-sortIcon field="amount"></p-sortIcon></th>
+              <th>Method</th>
+              <th>Status</th>
+              <th>Reference</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-payment>
+            <tr>
+              <td>
+                <a [routerLink]="['/payments', payment.id]" class="payment-link">
+                  {{ payment.paymentNumber }}
+                </a>
+              </td>
+              <td>{{ payment.paymentDate | date:'shortDate' }}</td>
+              <td>
+                @if (payment.invoiceNumber) {
+                  <span>INV: {{ payment.invoiceNumber }}</span>
+                } @else if (payment.orderNumber) {
+                  <span>ORD: {{ payment.orderNumber }}</span>
+                } @else {
+                  <span class="text-muted">-</span>
+                }
+              </td>
+              <td>{{ payment.accountName || payment.accountId || '-' }}</td>
+              <td>${{ payment.amount?.toLocaleString() || '0' }}</td>
+              <td>
+                <div class="method-cell">
+                  <i [class]="getMethodIcon(payment.paymentMethod)"></i>
+                  <span>{{ payment.paymentMethod || '-' }}</span>
+                </div>
+              </td>
+              <td>
+                <p-tag [value]="payment.status || 'Pending'" [severity]="getStatusSeverity(payment.status)"></p-tag>
+              </td>
+              <td>
+                @if (payment.referenceNumber || payment.transactionId) {
+                  <span class="reference-number">{{ payment.referenceNumber || payment.transactionId }}</span>
+                } @else {
+                  <span class="text-muted">-</span>
+                }
+              </td>
+              <td>
+                <p-button 
+                  icon="pi pi-pencil" 
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editPayment(payment)"
+                  pTooltip="Edit"
+                ></p-button>
+                <p-button 
+                  icon="pi pi-trash" 
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="confirmDelete(payment)"
+                  pTooltip="Delete"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="9" class="text-center">No payments found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog 
+    [(visible)]="showCreateDialog" 
+    [header]="selectedPayment ? 'Edit Payment' : 'Create Payment'"
+    [modal]="true"
+    [style]="{width: '90vw', maxWidth: '800px'}"
+    [maximizable]="true"
+    (onHide)="resetForm()"
+  >
+    <app-payment-form
+      [payment]="selectedPayment"
+      (saved)="onPaymentSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-payment-form>
+  </p-dialog>
+</div>
+
+

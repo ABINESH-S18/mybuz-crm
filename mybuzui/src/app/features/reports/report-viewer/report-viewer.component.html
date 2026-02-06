@@ -1,0 +1,96 @@
+<div class="report-viewer-container">
+  <div class="card" *ngIf="report">
+    <div class="header">
+      <div>
+        <h2>{{ report.reportName }}</h2>
+        <p *ngIf="report.description" class="description">{{ report.description }}</p>
+      </div>
+      <div class="header-actions">
+        <p-button 
+          label="Refresh" 
+          icon="pi pi-refresh" 
+          severity="secondary"
+          (onClick)="executeReport()"
+          [loading]="executing">
+        </p-button>
+        <p-button 
+          label="Export CSV" 
+          icon="pi pi-file" 
+          severity="secondary"
+          (onClick)="exportReport('CSV')">
+        </p-button>
+        <p-button 
+          label="Export Excel" 
+          icon="pi pi-file-excel" 
+          severity="secondary"
+          (onClick)="exportReport('XLSX')">
+        </p-button>
+        <p-button 
+          label="Export PDF" 
+          icon="pi pi-file-pdf" 
+          severity="secondary"
+          (onClick)="exportReport('PDF')">
+        </p-button>
+      </div>
+    </div>
+
+    <div *ngIf="executing" class="loading-state">
+      <i class="pi pi-spin pi-spinner"></i>
+      <p>Executing report...</p>
+    </div>
+
+    <div *ngIf="reportData && !executing" class="report-content">
+      <div class="report-summary">
+        <div class="summary-item">
+          <label>Total Records:</label>
+          <span>{{ reportData.totalRecords || 0 }}</span>
+        </div>
+        <div class="summary-item" *ngIf="reportData.executionTimeMs">
+          <label>Execution Time:</label>
+          <span>{{ (reportData.executionTimeMs / 1000).toFixed(2) }}s</span>
+        </div>
+      </div>
+
+      <div *ngIf="report.reportType === 'CHART' && reportData?.data" class="chart-container">
+        <p-chart 
+          [type]="getChartType(report.chartType)"
+          [data]="getChartData(reportData!)"
+          [options]="chartOptions">
+        </p-chart>
+      </div>
+
+      <div *ngIf="report.reportType === 'TABLE' && reportData?.data" class="table-container">
+        <p-table 
+          [value]="reportData?.data || []" 
+          [paginator]="true" 
+          [rows]="50"
+          styleClass="p-datatable-striped">
+          <ng-template pTemplate="header">
+            <tr>
+              <th *ngFor="let column of reportData?.columns || []">{{ column }}</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-row>
+            <tr>
+              <td *ngFor="let column of reportData?.columns || []">
+                {{ row[column] || '-' }}
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <div *ngIf="reportData?.summary" class="summary-container">
+        <h3>Summary</h3>
+        <div class="summary-grid">
+          <div *ngFor="let item of (reportData?.summary | keyvalue)" class="summary-card">
+            <label>{{ item.key }}</label>
+            <span>{{ item.value }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

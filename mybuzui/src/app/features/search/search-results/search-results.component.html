@@ -1,0 +1,105 @@
+<div class="search-results-container">
+  <p-toast></p-toast>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="search-header">
+          <h2>Search Results</h2>
+          <div class="search-box">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                [(ngModel)]="searchQuery"
+                (keyup.enter)="performSearch()"
+                placeholder="Search..."
+                class="search-input"
+              />
+            </span>
+            <p-button
+              label="Search"
+              icon="pi pi-search"
+              (onClick)="performSearch()"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      <!-- Filters -->
+      <div class="filters-section">
+        <h3>Filter by Type</h3>
+        <div class="filter-checkboxes">
+          @for (entityType of entityTypes; track entityType) {
+            <p-checkbox
+              [(ngModel)]="selectedEntityTypes[entityType]"
+              (onChange)="performSearch()"
+            ></p-checkbox>
+            <span class="checkbox-label">{{ entityType }}</span>
+          }
+        </div>
+      </div>
+
+      @if (loading) {
+        <div class="loading-state">
+          <p>Searching...</p>
+        </div>
+      } @else if (searchResponse) {
+        <div class="results-summary">
+          <p>Found <strong>{{ searchResponse.totalResults }}</strong> result(s) for "<strong>{{ searchResponse.query }}</strong>"</p>
+          @if (searchResponse.searchTimeMs) {
+            <small>Search completed in {{ searchResponse.searchTimeMs }}ms</small>
+          }
+        </div>
+
+        @if (searchResponse.resultsByType) {
+          <div class="results-by-type">
+            @for (entry of searchResponse.resultsByType | keyvalue; track entry.key) {
+              <p-tag [value]="entry.key + ': ' + entry.value" severity="info"></p-tag>
+            }
+          </div>
+        }
+
+        @if (searchResponse.results && searchResponse.results.length > 0) {
+          <p-accordion>
+            @for (group of groupedResults | keyvalue; track group.key) {
+              <p-accordionpanel>
+                <ng-template pTemplate="header">
+                  {{ group.key }} ({{ group.value.length }})
+                </ng-template>
+                @for (result of group.value; track result.id) {
+                  <div class="result-card" (click)="navigateToResult(result)">
+                    <div class="result-header">
+                      <div class="result-title-section">
+                        <i [class]="'pi ' + (result.icon || 'pi-circle') + ' result-icon'"></i>
+                        <div>
+                          <h4 class="result-title">{{ result.title }}</h4>
+                          @if (result.subtitle) {
+                            <p class="result-subtitle">{{ result.subtitle }}</p>
+                          }
+                        </div>
+                      </div>
+                      <p-tag [value]="result.entityType" severity="info"></p-tag>
+                    </div>
+                    @if (result.description) {
+                      <p class="result-description">{{ result.description }}</p>
+                    }
+                    @if (result.relevanceScore) {
+                      <div class="result-footer">
+                        <small>Relevance Score: {{ result.relevanceScore | number:'1.1-1' }}</small>
+                      </div>
+                    }
+                  </div>
+                }
+              </p-accordionpanel>
+            }
+          </p-accordion>
+        } @else {
+          <div class="no-results">
+            <p>No results found</p>
+          </div>
+        }
+      }
+    </p-card>
+  </div>
+</div>

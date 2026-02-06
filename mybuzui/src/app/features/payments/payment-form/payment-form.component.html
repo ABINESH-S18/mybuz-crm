@@ -1,0 +1,240 @@
+<div class="payment-form-container">
+  <p-toast></p-toast>
+  <form class="payment-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="paymentNumber">Payment Number</label>
+        <input 
+          type="text" 
+          id="paymentNumber" 
+          pInputText 
+          [(ngModel)]="paymentForm.paymentNumber"
+          [disabled]="true"
+          name="paymentNumber"
+        />
+      </div>
+      <div class="form-group">
+        <label for="status">Status *</label>
+        <p-select 
+          id="status"
+          [options]="statusOptions" 
+          [(ngModel)]="paymentForm.status"
+          placeholder="Select Status"
+          name="status"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="paymentDate">Payment Date *</label>
+        <p-datepicker 
+          id="paymentDate"
+          [(ngModel)]="paymentDate"
+          dateFormat="yy-mm-dd"
+          [showIcon]="true"
+          name="paymentDate"
+        ></p-datepicker>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="invoiceId">Invoice ID *</label>
+        <input 
+          type="text" 
+          id="invoiceId" 
+          pInputText 
+          [(ngModel)]="paymentForm.invoiceId"
+          placeholder="Enter Invoice ID"
+          name="invoiceId"
+        />
+      </div>
+      <div class="form-group">
+        <label for="orderId">Order ID</label>
+        <input 
+          type="text" 
+          id="orderId" 
+          pInputText 
+          [(ngModel)]="paymentForm.orderId"
+          placeholder="Enter Order ID"
+          name="orderId"
+        />
+      </div>
+      <div class="form-group">
+        <label for="accountId">Account ID</label>
+        <input 
+          type="text" 
+          id="accountId" 
+          pInputText 
+          [(ngModel)]="paymentForm.accountId"
+          placeholder="Enter Account ID"
+          name="accountId"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="amount">Amount *</label>
+        <p-inputNumber 
+          id="amount"
+          [(ngModel)]="paymentForm.amount"
+          mode="currency"
+          currency="USD"
+          [min]="0"
+          [showButtons]="true"
+          name="amount"
+        ></p-inputNumber>
+      </div>
+      <div class="form-group">
+        <label for="paymentMethod">Payment Method *</label>
+        <p-select 
+          id="paymentMethod"
+          [options]="methodOptions" 
+          [(ngModel)]="paymentForm.paymentMethod"
+          placeholder="Select Payment Method"
+          (onChange)="onMethodChange()"
+          name="paymentMethod"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="paymentType">Payment Type</label>
+        <p-select 
+          id="paymentType"
+          [options]="typeOptions" 
+          [(ngModel)]="paymentForm.paymentType"
+          placeholder="Select Payment Type"
+          name="paymentType"
+        ></p-select>
+      </div>
+    </div>
+
+    <!-- Credit Card Fields -->
+    @if (showCreditCardFields) {
+      <div class="form-row">
+        <div class="form-group">
+          <label for="creditCardLast4">Last 4 Digits</label>
+          <input 
+            type="text" 
+            id="creditCardLast4" 
+            pInputText 
+            [(ngModel)]="paymentForm.creditCardLast4"
+            placeholder="1234"
+            maxlength="4"
+            name="creditCardLast4"
+          />
+        </div>
+        <div class="form-group">
+          <label for="creditCardType">Card Type</label>
+          <input 
+            type="text" 
+            id="creditCardType" 
+            pInputText 
+            [(ngModel)]="paymentForm.creditCardType"
+            placeholder="Visa, MasterCard, etc."
+            name="creditCardType"
+          />
+        </div>
+      </div>
+    }
+
+    <!-- Check Fields -->
+    @if (showCheckFields) {
+      <div class="form-row">
+        <div class="form-group">
+          <label for="checkNumber">Check Number</label>
+          <input 
+            type="text" 
+            id="checkNumber" 
+            pInputText 
+            [(ngModel)]="paymentForm.checkNumber"
+            placeholder="Enter check number"
+            name="checkNumber"
+          />
+        </div>
+        <div class="form-group">
+          <label for="bankName">Bank Name</label>
+          <input 
+            type="text" 
+            id="bankName" 
+            pInputText 
+            [(ngModel)]="paymentForm.bankName"
+            placeholder="Enter bank name"
+            name="bankName"
+          />
+        </div>
+      </div>
+    }
+
+    <!-- Bank Transfer Fields -->
+    @if (showBankFields) {
+      <div class="form-row">
+        <div class="form-group">
+          <label for="bankName">Bank Name</label>
+          <input 
+            type="text" 
+            id="bankName" 
+            pInputText 
+            [(ngModel)]="paymentForm.bankName"
+            placeholder="Enter bank name"
+            name="bankName"
+          />
+        </div>
+      </div>
+    }
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="referenceNumber">Reference Number</label>
+        <input 
+          type="text" 
+          id="referenceNumber" 
+          pInputText 
+          [(ngModel)]="paymentForm.referenceNumber"
+          placeholder="Transaction ID, Check #, etc."
+          name="referenceNumber"
+        />
+      </div>
+      <div class="form-group">
+        <label for="transactionId">Transaction ID</label>
+        <input 
+          type="text" 
+          id="transactionId" 
+          pInputText 
+          [(ngModel)]="paymentForm.transactionId"
+          placeholder="Enter transaction ID"
+          name="transactionId"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full-width">
+        <label for="notes">Notes</label>
+        <textarea 
+          id="notes" 
+          pInputTextarea 
+          [(ngModel)]="paymentForm.notes"
+          rows="3"
+          placeholder="Additional notes about this payment"
+          name="notes"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="cancel()"
+      ></p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="save()"
+      ></p-button>
+    </div>
+  </form>
+</div>
+
+

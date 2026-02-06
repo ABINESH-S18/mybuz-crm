@@ -1,0 +1,155 @@
+<div class="email-template-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Email Templates</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search templates..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select
+              [options]="categoryOptions"
+              [(ngModel)]="selectedCategory"
+              placeholder="Filter by Category"
+              (onChange)="onCategoryFilter()"
+            ></p-select>
+            <p-button
+              label="New Template"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading templates...</p>
+      } @else {
+        <p-table
+          [value]="templates"
+          [paginator]="true"
+          [rows]="10"
+          [rowsPerPageOptions]="[10, 20, 50]"
+          [globalFilterFields]="['name', 'subject', 'category', 'description']"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Name</th>
+              <th>Subject</th>
+              <th>Category</th>
+              <th>Related Module</th>
+              <th>Status</th>
+              <th>Language</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-template>
+            <tr>
+              <td>
+                <strong>{{ template.name }}</strong>
+                @if (template.isSystem) {
+                  <p-tag value="System" severity="info" styleClass="ml-2"></p-tag>
+                }
+              </td>
+              <td>{{ template.subject || '-' }}</td>
+              <td>
+                @if (template.category) {
+                  <p-tag [value]="template.category" severity="secondary"></p-tag>
+                } @else {
+                  <span>-</span>
+                }
+              </td>
+              <td>{{ template.relatedModule || '-' }}</td>
+              <td>
+                @if (template.isActive) {
+                  <p-tag value="Active" severity="success"></p-tag>
+                } @else {
+                  <p-tag value="Inactive" severity="danger"></p-tag>
+                }
+              </td>
+              <td>{{ template.language || 'en' }}</td>
+              <td>
+                <div class="action-buttons">
+                  <p-button
+                    icon="pi pi-eye"
+                    [rounded]="true"
+                    [text]="true"
+                    severity="info"
+                    pTooltip="Preview"
+                    (onClick)="openPreview(template)"
+                  ></p-button>
+                  <p-button
+                    icon="pi pi-pencil"
+                    [rounded]="true"
+                    [text]="true"
+                    severity="secondary"
+                    pTooltip="Edit"
+                    (onClick)="editTemplate(template)"
+                  ></p-button>
+                  <p-button
+                    icon="pi pi-trash"
+                    [rounded]="true"
+                    [text]="true"
+                    severity="danger"
+                    pTooltip="Delete"
+                    [disabled]="template.isSystem"
+                    (onClick)="deleteTemplate(template)"
+                  ></p-button>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="7">No templates found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="isEditMode ? 'Edit Template' : 'Create Template'"
+    [modal]="true"
+    [style]="{width: '800px'}"
+    [closable]="true"
+  >
+    <app-email-template-form
+      [template]="selectedTemplate"
+      (saved)="onTemplateSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-email-template-form>
+  </p-dialog>
+
+  <p-dialog
+    [(visible)]="showPreviewDialog"
+    header="Template Preview"
+    [modal]="true"
+    [style]="{width: '600px'}"
+  >
+    @if (previewTemplateData) {
+      <div class="preview-content">
+        <div class="preview-field">
+          <label><strong>Subject:</strong></label>
+          <p>{{ previewTemplateData.subject || '-' }}</p>
+        </div>
+        <div class="preview-field">
+          <label><strong>Body:</strong></label>
+          <div class="preview-body" [innerHTML]="previewTemplateData.body || '-'"></div>
+        </div>
+      </div>
+    }
+  </p-dialog>
+</div>

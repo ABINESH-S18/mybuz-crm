@@ -1,0 +1,389 @@
+package com.mybuz.activity.service;
+
+import com.mybuz.activity.model.*;
+import com.mybuz.activity.repository.*;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.*;
+import java.util.stream.Collectors;
+
+@Service
+@Transactional
+public class TaskAssignmentService {
+    
+    private static final Logger logger = LoggerFactory.getLogger(TaskAssignmentService.class);
+    
+    @Autowired
+    private MasterTaskRepository masterTaskRepository;
+    
+    @Autowired
+    private EmployeeRepository employeeRepository;
+    
+    @Autowired
+    private ActivityRepository activityRepository;
+    
+    @Autowired
+    private WorkItemRepository workItemRepository;
+    
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    
+    /**
+     * Main entry point to create tasks for an entity
+     * @param entityType The entity type (e.g., "Lead", "Campaign")
+     * @param entityId The ID of the entity
+     * @param triggerAction The trigger action (e.g., "CREATED", "UPDATED")
+     * @return List of created work items
+     */
+    public List<WorkItem> createTasksForEntity(String entityType, UUID entityId, String triggerAction) {
+        logger.info("Creating tasks for entity: {} with ID: {} on trigger: {}", entityType, entityId, triggerAction);
+        
+        List<WorkItem> createdWorkItems = new ArrayList<>();
+        
+        try {
+            // Find applicable master tasks
+            List<MasterTask> masterTasks = findApplicableMasterTasks(entityType, triggerAction);
+            logger.info("Found {} applicable master tasks for {}", masterTasks.size(), entityType);
+
+            for (MasterTask masterTask : masterTasks) {
+                try {
+                    WorkItem workItem = createSingleTask(masterTask, entityId, entityType);
+                    if (workItem != null) {
+                        createdWorkItems.add(workItem);
+                    }
+                } catch (Exception e) {
+                    logger.error("Failed to create task for master task '{}': {}", masterTask.getName(), e.getMessage());
+                    // Continue with next master task
+                }
+            }
+        } catch (Exception e) {
+            logger.error("Error in task creation flow for entity {}: {}", entityType, e.getMessage());
+        }
+
+        logger.info("Successfully created {} work items for {} with ID {}", createdWorkItems.size(), entityType, entityId);
+        return createdWorkItems;
+    }
+
+    private WorkItem createSingleTask(MasterTask masterTask, UUID entityId, String entityModule) {
+        logger.info("Processing master task: {}", masterTask.getName());
+
+        // Create the task activity
+        Task task = createTaskFromMasterTask(masterTask, entityId, entityModule);
+        
+        // Find best employee for assignment
+        Employee bestEmployee = findBestEmployee(masterTask);
+        
+        if (bestEmployee != null) {
+            logger.info("Selected best employee: {} with skill score: {} and {} current tasks", 
+                bestEmployee.getFirstName() + " " + bestEmployee.getLastName(),
+                calculateSkillMatchScore(bestEmployee, parseRequiredSkills(masterTask.getRequiredSkills())),
+                bestEmployee.getCurrentTaskCount());
+            
+            task.setAssignedUserId(bestEmployee.getUserId());
+        } else {
+            logger.warn("No suitable employee found for task '{}'. Task will remain unassigned.", masterTask.getName());
+        }
+
+        // Save the activity
+        Activity savedActivity = activityRepository.save(task);
+
+        // Create and save the work item
+        WorkItem workItem = createWorkItem(savedActivity, masterTask, bestEmployee);
+        WorkItem savedWorkItem = workItemRepository.save(workItem);
+
+        // Increment employee task count if assigned
+        if (bestEmployee != null) {
+            employeeRepository.incrementTaskCount(bestEmployee.getId());
+        }
+
+        return savedWorkItem;
+    }
+
+    private List<MasterTask> findApplicableMasterTasks(String entityType, String triggerAction) {
+        return masterTaskRepository.findByEntityTypeAndTriggerActionAndActiveTrue(entityType, triggerAction);
+    }
+
+    private Task createTaskFromMasterTask(MasterTask masterTask, UUID relatedId, String relatedModule) {
+        Task task = new Task();
+        task.setSubject(masterTask.getName());
+        task.setDescription(masterTask.getDescription());
+        task.setPriority(masterTask.getPriority() != null ? masterTask.getPriority() : "Medium");
+        task.setStatus("Not Started");
+        task.setRelatedModule(relatedModule + "s"); // pluralize for consistency (Leads, Campaigns)
+        task.setRelatedId(relatedId);
+        task.setTaskType(masterTask.getTaskType() != null ? masterTask.getTaskType() : "Follow-up");
+        
+        // Calculate SLA due date
+        task.setDueDate(calculateSlaDueDate(masterTask.getSlaHours()));
+        
+        return task;
+    }
+
+    private WorkItem createWorkItem(Activity activity, MasterTask masterTask, Employee employee) {
+        WorkItem workItem = new WorkItem();
+        workItem.setActivity(activity);
+        workItem.setMasterTask(masterTask);
+        workItem.setAssignedEmployee(employee);
+        workItem.setSlaDueDate(calculateSlaDueDate(masterTask.getSlaHours()));
+        
+        if (employee != null) {
+            List<String> requiredSkills = parseRequiredSkills(masterTask.getRequiredSkills());
+            double skillScore = calculateSkillMatchScore(employee, requiredSkills);
+            workItem.setSkillMatchScore(skillScore);
+            workItem.setAssignmentReason("Auto-assigned based on skill match and workload");
+        } else {
+            workItem.setAssignmentReason("No suitable employee found");
+        }
+        
+        return workItem;
+    }
+    
+    /**
+     * Find the best employee based on skills and workload
+     */
+    private Employee findBestEmployee(MasterTask masterTask) {
+        logger.debug("Finding best employee for master task: {}", masterTask.getName());
+        
+        // Parse required skills
+        List<String> requiredSkills = parseRequiredSkills(masterTask.getRequiredSkills());
+        logger.debug("Required skills: {}", requiredSkills);
+        
+        if (requiredSkills.isEmpty()) {
+            logger.warn("No required skills specified for master task: {}", masterTask.getName());
+            // If no skills required, just find employee with least tasks
+            List<Employee> availableEmployees = employeeRepository.findEmployeesWithCapacityOrderByTaskCount();
+            return availableEmployees.isEmpty() ? null : availableEmployees.get(0);
+        }
+        
+        // Get all available employees with capacity
+        List<Employee> availableEmployees = employeeRepository.findEmployeesWithCapacity();
+        logger.debug("Found {} available employees with capacity", availableEmployees.size());
+        
+        if (availableEmployees.isEmpty()) {
+            logger.warn("No available employees with capacity");
+            return null;
+        }
+        
+        // Calculate skill match score for each employee and sort
+        List<EmployeeScore> employeeScores = new ArrayList<>();
+        
+        for (Employee employee : availableEmployees) {
+            double skillScore = calculateSkillMatchScore(employee, requiredSkills);
+            
+            // Only consider employees with at least some skill match
+            if (skillScore > 0.0) {
+                employeeScores.add(new EmployeeScore(employee, skillScore));
+                logger.debug("Employee: {} {} - Skill Score: {}, Current Tasks: {}",
+                           employee.getFirstName(), employee.getLastName(),
+                           skillScore, employee.getCurrentTaskCount());
+            }
+        }
+        
+        if (employeeScores.isEmpty()) {
+            logger.warn("No employees found with matching skills");
+            return null;
+        }
+        
+        // Sort by skill score (descending), then by current task count (ascending)
+        employeeScores.sort((e1, e2) -> {
+            int scoreCompare = Double.compare(e2.skillScore, e1.skillScore);
+            if (scoreCompare != 0) {
+                return scoreCompare;
+            }
+            return Integer.compare(e1.employee.getCurrentTaskCount(), e2.employee.getCurrentTaskCount());
+        });
+        
+        Employee bestEmployee = employeeScores.get(0).employee;
+        logger.info("Selected best employee: {} {} with skill score: {} and {} current tasks",
+                  bestEmployee.getFirstName(), bestEmployee.getLastName(),
+                  employeeScores.get(0).skillScore, bestEmployee.getCurrentTaskCount());
+        
+        return bestEmployee;
+    }
+    
+    /**
+     * Calculate skill match score between employee and required skills
+     * @return Score between 0.0 and 1.0
+     */
+    private double calculateSkillMatchScore(Employee employee, List<String> requiredSkills) {
+        if (requiredSkills.isEmpty()) {
+            return 1.0; // If no skills required, perfect match
+        }
+        
+        // Parse employee skills and skill levels
+        Map<String, Integer> employeeSkillLevels = parseSkillLevels(employee.getSkillLevels());
+        
+        if (employeeSkillLevels.isEmpty()) {
+            return 0.0; // No skills defined for employee
+        }
+        
+        int matchedSkills = 0;
+        double totalSkillLevel = 0.0;
+        
+        for (String requiredSkill : requiredSkills) {
+            if (employeeSkillLevels.containsKey(requiredSkill)) {
+                matchedSkills++;
+                // Normalize skill level to 0.0-1.0 (level 1-5 becomes 0.2-1.0)
+                totalSkillLevel += employeeSkillLevels.get(requiredSkill) / 5.0;
+            }
+        }
+        
+        if (matchedSkills == 0) {
+            return 0.0; // No matching skills
+        }
+        
+        // Calculate score: (matched skills / required skills) * (average skill level)
+        double matchRatio = (double) matchedSkills / requiredSkills.size();
+        double avgSkillLevel = totalSkillLevel / matchedSkills;
+        
+        return matchRatio * avgSkillLevel;
+    }
+    
+    /**
+     * Calculate SLA due date from current time
+     */
+    private LocalDateTime calculateSlaDueDate(Integer slaHours) {
+        return LocalDateTime.now().plusHours(slaHours != null ? slaHours : 24);
+    }
+    
+    /**
+     * Parse required skills from JSON string
+     */
+    private List<String> parseRequiredSkills(String requiredSkillsJson) {
+        if (requiredSkillsJson == null || requiredSkillsJson.trim().isEmpty()) {
+            return new ArrayList<>();
+        }
+        
+        try {
+            return objectMapper.readValue(requiredSkillsJson, new TypeReference<List<String>>() {});
+        } catch (Exception e) {
+            logger.error("Failed to parse required skills JSON: {}", requiredSkillsJson, e);
+            return new ArrayList<>();
+        }
+    }
+    
+    /**
+     * Parse skill levels from JSON string
+     */
+    private Map<String, Integer> parseSkillLevels(String skillLevelsJson) {
+        if (skillLevelsJson == null || skillLevelsJson.trim().isEmpty()) {
+            return new HashMap<>();
+        }
+        
+        try {
+            return objectMapper.readValue(skillLevelsJson, new TypeReference<Map<String, Integer>>() {});
+        } catch (Exception e) {
+            logger.error("Failed to parse skill levels JSON: {}", skillLevelsJson, e);
+            return new HashMap<>();
+        }
+    }
+    
+    private static final Set<String> TERMINAL_STATUSES = Set.of("Completed", "Cancelled", "Closed");
+
+    @Transactional
+    public void handleActivityLifecycle(Activity activity, String oldStatus, String newStatus, UUID oldUser, UUID newUser) {
+        if (activity == null) return;
+
+        boolean wasTerminal = isTerminal(oldStatus);
+        boolean isTerminal = isTerminal(newStatus);
+        boolean userChanged = !Objects.equals(oldUser, newUser);
+        boolean statusChanged = !Objects.equals(oldStatus, newStatus);
+
+        logger.info("Handling lifecycle for activity {}: Status {} -> {}, User {} -> {}", 
+            activity.getId(), oldStatus, newStatus, oldUser, newUser);
+
+        // Case 1: Status moved from Active to Terminal
+        if (!wasTerminal && isTerminal) {
+            if (oldUser != null) {
+                decrementEmployeeTaskCount(oldUser);
+            }
+            updateWorkItemStatus(activity, "Completed");
+        }
+        // Case 2: Status moved from Terminal to Active
+        else if (wasTerminal && !isTerminal) {
+            if (newUser != null) {
+                incrementEmployeeTaskCount(newUser);
+            }
+            updateWorkItemStatus(activity, "Active");
+        }
+        // Case 3: Assignment changed while in active state
+        else if (!isTerminal && userChanged) {
+            if (oldUser != null) {
+                decrementEmployeeTaskCount(oldUser);
+            }
+            if (newUser != null) {
+                incrementEmployeeTaskCount(newUser);
+            }
+            updateWorkItemAssignment(activity, newUser);
+        }
+    }
+
+    private boolean isTerminal(String status) {
+        return status != null && TERMINAL_STATUSES.contains(status);
+    }
+
+    private void decrementEmployeeTaskCount(UUID userId) {
+        employeeRepository.findByUserId(userId).ifPresent(emp -> {
+            logger.info("Decrementing task count for employee: {}", emp.getFirstName() + " " + emp.getLastName());
+            employeeRepository.decrementTaskCount(emp.getId());
+        });
+    }
+
+    private void incrementEmployeeTaskCount(UUID userId) {
+        employeeRepository.findByUserId(userId).ifPresent(emp -> {
+            logger.info("Incrementing task count for employee: {}", emp.getFirstName() + " " + emp.getLastName());
+            employeeRepository.incrementTaskCount(emp.getId());
+        });
+    }
+
+    private void updateWorkItemStatus(Activity activity, String status) {
+        workItemRepository.findByActivityId(activity.getId()).forEach(wi -> {
+            wi.setStatus(status);
+            workItemRepository.save(wi);
+        });
+    }
+
+    private void updateWorkItemAssignment(Activity activity, UUID newUser) {
+        workItemRepository.findByActivityId(activity.getId()).forEach(wi -> {
+            if (newUser != null) {
+                employeeRepository.findByUserId(newUser).ifPresent(emp -> {
+                    wi.setAssignedEmployee(emp);
+                    workItemRepository.save(wi);
+                });
+            } else {
+                wi.setAssignedEmployee(null);
+                workItemRepository.save(wi);
+            }
+        });
+    }
+
+    private UUID safeUUID(String uuidString) {
+        if (uuidString == null || uuidString.isBlank() || uuidString.equals("undefined") || uuidString.equals("null")) {
+            return null;
+        }
+        try {
+            return UUID.fromString(uuidString);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Helper class to store employee with their skill score
+     */
+    private static class EmployeeScore {
+        Employee employee;
+        double skillScore;
+        
+        EmployeeScore(Employee employee, double skillScore) {
+            this.employee = employee;
+            this.skillScore = skillScore;
+        }
+    }
+}

@@ -1,0 +1,131 @@
+<div class="revenue-rule-form-container">
+  <p-toast></p-toast>
+  <form class="revenue-rule-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Rule Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          pInputText 
+          [(ngModel)]="ruleForm.name"
+          placeholder="Enter rule name"
+          name="name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="recognitionType">Recognition Type *</label>
+        <p-select 
+          id="recognitionType"
+          [options]="recognitionTypeOptions" 
+          [(ngModel)]="ruleForm.recognitionType"
+          placeholder="Select Recognition Type"
+          (onChange)="onRecognitionTypeChange()"
+          name="recognitionType"
+        ></p-select>
+      </div>
+      <div class="form-group">
+        <label for="entityType">Entity Type *</label>
+        <p-select 
+          id="entityType"
+          [options]="entityTypeOptions" 
+          [(ngModel)]="ruleForm.entityType"
+          placeholder="Select Entity Type"
+          name="entityType"
+        ></p-select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full-width">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          pInputTextarea 
+          [(ngModel)]="ruleForm.description"
+          rows="3"
+          placeholder="Enter rule description"
+          name="description"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="productCategory">Product Category</label>
+        <input 
+          type="text" 
+          id="productCategory" 
+          pInputText 
+          [(ngModel)]="ruleForm.productCategory"
+          placeholder="Enter product category"
+          name="productCategory"
+        />
+      </div>
+      @if (ruleForm.recognitionType === 'Time-Based') {
+        <div class="form-group">
+          <label for="recognitionPeriodMonths">Recognition Period (Months) *</label>
+          <p-inputNumber 
+            id="recognitionPeriodMonths"
+            [(ngModel)]="ruleForm.recognitionPeriodMonths"
+            [min]="1"
+            [showButtons]="true"
+            name="recognitionPeriodMonths"
+          ></p-inputNumber>
+        </div>
+      }
+      @if (ruleForm.recognitionType === 'Percentage-Based') {
+        <div class="form-group">
+          <label for="recognitionPercentage">Recognition Percentage *</label>
+          <p-inputNumber 
+            id="recognitionPercentage"
+            [(ngModel)]="ruleForm.recognitionPercentage"
+            [min]="0"
+            [max]="100"
+            [suffix]="'%'"
+            [showButtons]="true"
+            name="recognitionPercentage"
+          ></p-inputNumber>
+        </div>
+      }
+      @if (ruleForm.recognitionType === 'Milestone-Based') {
+        <div class="form-group">
+          <label for="milestoneCount">Milestone Count *</label>
+          <p-inputNumber 
+            id="milestoneCount"
+            [(ngModel)]="ruleForm.milestoneCount"
+            [min]="1"
+            [showButtons]="true"
+            name="milestoneCount"
+          ></p-inputNumber>
+        </div>
+      }
+      <div class="form-group">
+        <label for="isActive">Active</label>
+        <p-checkbox 
+          id="isActive"
+          [(ngModel)]="ruleForm.isActive"
+          [binary]="true"
+          name="isActive"
+        ></p-checkbox>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="cancel()"
+      ></p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="save()"
+      ></p-button>
+    </div>
+  </form>
+</div>
+
+

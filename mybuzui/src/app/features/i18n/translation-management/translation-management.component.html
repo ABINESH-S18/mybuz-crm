@@ -1,0 +1,175 @@
+<div class="translation-management-container">
+  <div class="card">
+    <div class="header">
+      <h2>Translation Management</h2>
+      <p-button 
+        label="Add Translation" 
+        icon="pi pi-plus"
+        (onClick)="addTranslation()"
+        [disabled]="!selectedLanguage">
+      </p-button>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-group">
+        <label for="language">Language:</label>
+        <p-select 
+          id="language"
+          [options]="languages" 
+          [(ngModel)]="selectedLanguage"
+          (onChange)="onLanguageChange()"
+          optionLabel="name"
+          placeholder="Select Language"
+          [style.width]="'200px'">
+        </p-select>
+      </div>
+
+      <div class="filter-group">
+        <label for="module">Module:</label>
+        <p-select 
+          id="module"
+          [options]="modules" 
+          [(ngModel)]="selectedModule"
+          (onChange)="onModuleChange()"
+          placeholder="All Modules"
+          [style.width]="'200px'">
+        </p-select>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <i class="pi pi-spin pi-spinner"></i>
+      <p>Loading translations...</p>
+    </div>
+
+    <p-table 
+      *ngIf="!loading"
+      [value]="translations"
+      [paginator]="true"
+      [rows]="20"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      styleClass="p-datatable-striped">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Translation Key</th>
+          <th>Translation Value</th>
+          <th>Module</th>
+          <th>Verified</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-translation>
+        <tr>
+          <td><strong>{{ translation.translationKey }}</strong></td>
+          <td>{{ translation.translationValue }}</td>
+          <td>{{ translation.module || '-' }}</td>
+          <td>
+            <i [class]="translation.isVerified ? 'pi pi-check-circle text-green-500' : 'pi pi-times-circle text-gray-400'"></i>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <p-button 
+                icon="pi pi-pencil" 
+                severity="secondary"
+                [text]="true"
+                (onClick)="editTranslation(translation)"
+                pTooltip="Edit">
+              </p-button>
+              <p-button 
+                icon="pi pi-trash" 
+                severity="danger"
+                [text]="true"
+                (onClick)="deleteTranslation(translation)"
+                pTooltip="Delete">
+              </p-button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5" class="text-center">
+            <p>No translations found</p>
+            <small>Add translations for the selected language</small>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Translation Dialog -->
+  <p-dialog 
+    [(visible)]="displayDialog" 
+    header="{{ selectedTranslation?.id ? 'Edit Translation' : 'Add Translation' }}"
+    [modal]="true"
+    [style]="{width: '600px'}"
+    (onHide)="selectedTranslation = undefined">
+    <div *ngIf="selectedTranslation as translation" class="translation-form">
+      <div class="form-group">
+        <label for="translationKey">Translation Key *</label>
+        <input 
+          pInputText 
+          id="translationKey"
+          [(ngModel)]="translation.translationKey"
+          placeholder="e.g., common.save"
+          [disabled]="!!translation.id" />
+      </div>
+
+      <div class="form-group">
+        <label for="translationValue">Translation Value *</label>
+        <textarea 
+          pInputTextarea 
+          id="translationValue"
+          [(ngModel)]="translation.translationValue"
+          rows="3"
+          placeholder="Enter translated text">
+        </textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="module">Module</label>
+          <p-select 
+            id="module"
+            [options]="modules" 
+            [(ngModel)]="translation.module"
+            placeholder="Select Module">
+          </p-select>
+        </div>
+
+        <div class="form-group">
+          <label for="isVerified">Verified</label>
+          <p-toggleSwitch 
+            id="isVerified"
+            [(ngModel)]="translation.isVerified">
+          </p-toggleSwitch>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="context">Context</label>
+        <input 
+          pInputText 
+          id="context"
+          [(ngModel)]="translation.context"
+          placeholder="Additional context" />
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="displayDialog = false">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="saveTranslation()">
+      </p-button>
+    </ng-template>
+  </p-dialog>
+</div>
+
+

@@ -1,0 +1,94 @@
+<div class="campaign-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2><i class="pi pi-megaphone header-icon"></i> Campaigns</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input type="text" pInputText placeholder="Search campaigns..." [(ngModel)]="searchTerm"
+                (input)="onSearch()" />
+            </span>
+            <p-select [options]="typeOptions" [(ngModel)]="selectedType" placeholder="Filter by Type"
+              (onChange)="onTypeFilter()" [showClear]="true"></p-select>
+            <p-select [options]="statusOptions" [(ngModel)]="selectedStatus" placeholder="Filter by Status"
+              (onChange)="onStatusFilter()" [showClear]="true"></p-select>
+            <p-select [options]="productOptions" [(ngModel)]="selectedProductId" placeholder="Filter by Product"
+              (onChange)="onProductFilter()" [showClear]="true"></p-select>
+            <p-button label="New Campaign" icon="pi pi-plus" (onClick)="showCreateDialog = true"></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+      <p>Loading campaigns...</p>
+      } @else {
+      <p-table [value]="campaigns" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 50]">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Budget</th>
+            <th>Target Product</th>
+            <th>Sent</th>
+            <th>Response Rate</th>
+            <th>Actions</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-campaign>
+          <tr>
+            <td>
+              <a [routerLink]="['/campaigns', campaign.id]" class="campaign-link">
+                {{ campaign.name }}
+              </a>
+            </td>
+            <td>
+              <p-tag [value]="campaign.campaignType || '-'" severity="info"></p-tag>
+            </td>
+            <td>
+              <p-tag [value]="campaign.status || 'Planning'"
+                [severity]="campaign.status | campaignStatusSeverity"></p-tag>
+            </td>
+            <td>{{ campaign.startDate ? (campaign.startDate | date:'shortDate') : '-' }}</td>
+            <td>{{ campaign.endDate ? (campaign.endDate | date:'shortDate') : '-' }}</td>
+            <td>$ {{ campaign.budgetedCost?.toLocaleString() || '-' }}</td>
+            <td>{{ campaign.targetProductName || productNameLookup(campaign.targetProductId) || '-' }}</td>
+            <td>{{ campaign.numSent || 0 }}</td>
+            <td>
+              @if (campaign.responseRate) {
+              {{ campaign.responseRate | number:'1.2-2' }}%
+              } @else {
+              -
+              }
+            </td>
+            <td>
+              <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info"
+                (onClick)="editCampaign(campaign)" pTooltip="Edit"></p-button>
+              <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                (onClick)="confirmDelete(campaign)" pTooltip="Delete"></p-button>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="9" class="text-center">No campaigns found</td>
+          </tr>
+        </ng-template>
+      </p-table>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog [(visible)]="showCreateDialog" [header]="selectedCampaign ? 'Edit Campaign' : 'Create Campaign'"
+    [modal]="true" [style]="{width: '700px'}" (onHide)="resetForm()">
+    <app-campaign-form [campaign]="selectedCampaign" (saved)="onCampaignSaved()"
+      (cancelled)="showCreateDialog = false"></app-campaign-form>
+  </p-dialog>
+</div>

@@ -1,0 +1,64 @@
+:host ::ng-deep .pwa-install-dialog {
+  .p-dialog-header {
+    padding: 1rem;
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    border-radius: 8px 8px 0 0;
+
+    .pwa-install-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      i {
+        font-size: 1.5rem;
+      }
+
+      h3 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+    }
+  }
+
+  .p-dialog-content {
+    padding: 1.5rem;
+
+    .pwa-install-content {
+      p {
+        margin-bottom: 1rem;
+        color: #333;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+          padding: 0.5rem 0;
+          padding-left: 1.5rem;
+          position: relative;
+          color: #666;
+
+          &:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+          }
+        }
+      }
+    }
+  }
+
+  .p-dialog-footer {
+    padding: 1rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    border-top: 1px solid #e0e0e0;
+  }
+}
+

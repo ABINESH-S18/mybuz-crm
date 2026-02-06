@@ -1,0 +1,105 @@
+<div class="activity-timeline-container">
+  <!-- Stats Section -->
+  <div *ngIf="showStats && activityCount > 0" class="stats-section">
+    <div class="stat-card">
+      <div class="stat-value">{{ activityCount }}</div>
+      <div class="stat-label">Total Activities</div>
+    </div>
+    <div *ngFor="let stat of activityStats | keyvalue" class="stat-card">
+      <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-label">{{ formatActivityType(stat.key) }}</div>
+    </div>
+  </div>
+
+  <!-- Filters Section -->
+  <div *ngIf="showFilters" class="filters-section">
+    <div class="filter-row">
+      <div class="filter-item">
+        <label>Activity Types</label>
+        <p-multiSelect
+          [options]="activityTypes"
+          [(ngModel)]="selectedActivityTypes"
+          placeholder="All Types"
+          (onChange)="onFilterChange()"
+          [displaySelectedLabel]="false">
+        </p-multiSelect>
+      </div>
+      
+      <div class="filter-item">
+        <label>Search</label>
+        <input 
+          pInputText 
+          [(ngModel)]="searchTerm"
+          placeholder="Search activities..."
+          (input)="onFilterChange()" />
+      </div>
+      
+      <div class="filter-item">
+        <p-checkbox 
+          [(ngModel)]="showImportantOnly"
+          label="Important Only"
+          binary="true"
+          (onChange)="onFilterChange()">
+        </p-checkbox>
+      </div>
+      
+      <div class="filter-item">
+        <p-checkbox 
+          [(ngModel)]="showPrivate"
+          label="Show Private"
+          binary="true"
+          (onChange)="onFilterChange()">
+        </p-checkbox>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline" *ngIf="!loading && activities.length > 0">
+    <div *ngFor="let activity of activities" class="timeline-item" [class.important]="activity.isImportant">
+      <div class="timeline-marker" [style.background-color]="getActivityColor(activity.activityType)">
+        <i [class]="'pi ' + getActivityIcon(activity.activityType)"></i>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <h4 class="timeline-title">{{ activity.title }}</h4>
+          <span class="timeline-date">{{ activity.activityDate | date:'medium' }}</span>
+        </div>
+        <div class="timeline-body">
+          <p *ngIf="activity.description" class="timeline-description">{{ activity.description }}</p>
+          <div class="timeline-meta">
+            <span class="activity-type">{{ formatActivityType(activity.activityType) }}</span>
+            <span *ngIf="activity.createdByName" class="created-by">
+              by {{ activity.createdByName }}
+            </span>
+            <span *ngIf="activity.isImportant" class="badge important-badge">Important</span>
+            <span *ngIf="activity.isPrivate" class="badge private-badge">Private</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && activities.length === 0" class="empty-state">
+    <i class="pi pi-clock"></i>
+    <p>No activities found</p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <i class="pi pi-spin pi-spinner"></i>
+    <p>Loading timeline...</p>
+  </div>
+
+  <!-- Pagination -->
+  <p-paginator
+    *ngIf="totalElements > size"
+    [rows]="size"
+    [totalRecords]="totalElements"
+    [first]="page * size"
+    (onPageChange)="onPageChange($event)">
+  </p-paginator>
+</div>
+
+

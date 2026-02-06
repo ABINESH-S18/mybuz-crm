@@ -1,0 +1,3382 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.mybuz:mybuz-crm >-------------------------
+[INFO] Building MyBuz CRM 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.5.10:run (default-cli) > test-compile @ mybuz-crm >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ mybuz-crm ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ mybuz-crm ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ mybuz-crm ---
+[INFO] Copying 0 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ mybuz-crm ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:3.5.10:run (default-cli) < test-compile @ mybuz-crm <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.5.10:run (default-cli) @ mybuz-crm ---
+[INFO] Attaching agents: []
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.10)
+
+2026-02-05 14:07:34 - Starting MybuzApplication using Java 17.0.12 with PID 18144 (D:\mybuz wk-space\mybuz\target\classes started by Abinesh S in D:\mybuz wk-space\mybuz)
+2026-02-05 14:07:34 - Running with Spring Boot v3.5.10, Spring v6.2.15
+2026-02-05 14:07:34 - No active profile set, falling back to 1 default profile: "default"
+2026-02-05 14:07:35 - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-02-05 14:07:35 - Bootstrapping Spring Data Elasticsearch repositories in DEFAULT mode.
+2026-02-05 14:07:35 - Finished Spring Data repository scanning in 78 ms. Found 1 Elasticsearch repository interface.
+2026-02-05 14:07:35 - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-02-05 14:07:35 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-05 14:07:35 - Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.mybuz.elasticsearch.repository.SearchDocumentRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-02-05 14:07:36 - Finished Spring Data repository scanning in 234 ms. Found 100 JPA repository interfaces.
+2026-02-05 14:07:36 - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-02-05 14:07:36 - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.account.repository.AccountRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.activity.repository.ActivityRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.audit.repository.AuditLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.auth.repository.PasswordPolicyRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.auth.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.auth.repository.UserSecurityRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.bulk.repository.BulkOperationRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.businesshours.repository.BusinessHoursRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.businesshours.repository.HolidayRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.calendar.repository.EventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.campaign.repository.CampaignMemberRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.campaign.repository.CampaignProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.campaign.repository.CampaignRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.commission.repository.CommissionPlanRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.commission.repository.CommissionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.commission.repository.CommissionTierRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.contact.repository.ContactRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.contract.repository.ContractRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.customfields.repository.CustomFieldRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.customfields.repository.CustomFieldValueRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.dashboard.repository.DashboardRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.dashboard.repository.DashboardWidgetRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.document.repository.DocumentRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.duplicate.repository.DuplicateRecordRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.duplicate.repository.DuplicateRuleRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.dynamicfields.repository.DynamicFieldRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.elasticsearch.repository.SearchDocumentRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.email.repository.EmailRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.email.repository.EmailTemplateRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.favorites.repository.FavoriteRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.i18n.repository.LanguageRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.i18n.repository.TranslationRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.importexport.repository.ExportJobRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.importexport.repository.ImportJobRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.integration.repository.IntegrationLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.integration.repository.IntegrationRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.invoice.repository.InvoiceLineItemRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.invoice.repository.InvoiceRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.invoice.repository.PaymentRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.knowledgebase.repository.ArticleRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.knowledgebase.repository.CategoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.lead.repository.LeadProductInterestRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.lead.repository.LeadRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.modulebuilder.repository.CustomFieldRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.modulebuilder.repository.CustomModuleRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.notification.repository.NotificationRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.opportunity.repository.OpportunityProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.opportunity.repository.OpportunityRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.order.repository.OrderRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.payment.repository.PaymentRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.pdf.repository.PdfTemplateRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.permissions.repository.FieldPermissionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.pricebook.repository.PriceBookEntryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.pricebook.repository.PriceBookRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.product.repository.InventoryMovementRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.product.repository.ProductAttributeRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.product.repository.ProductBundleRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.product.repository.ProductRelationshipRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.product.repository.ProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.product.repository.ProductVariantRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.quote.repository.QuoteLineItemRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.quote.repository.QuoteRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.rbac.repository.PermissionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.rbac.repository.RoleRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.rbac.repository.UserRoleRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.relationships.repository.RelationshipRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.reporting.repository.ReportExecutionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.reporting.repository.ReportRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.repository.CaseRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.revenuerecognition.repository.RevenueRecognitionRuleRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.revenuerecognition.repository.RevenueRecognitionScheduleRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.salesforecast.repository.SalesForecastRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.scheduledreports.repository.ReportExecutionHistoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.scheduledreports.repository.ScheduledReportRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.search.repository.SavedSearchRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.securitygroups.repository.ACLRuleRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.securitygroups.repository.SecurityGroupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.securitygroups.repository.UserSecurityGroupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.settings.repository.SettingRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.sla.repository.SlaDefinitionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.sla.repository.SlaEscalationHistoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.sla.repository.SlaTrackingRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.studio.repository.LayoutRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.studio.repository.WidgetRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.surveys.repository.AnswerRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.surveys.repository.QuestionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.surveys.repository.SurveyRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.surveys.repository.SurveyResponseRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.tags.repository.CategoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.tags.repository.EntityCategoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.tags.repository.EntityTagRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.tags.repository.TagRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.territory.repository.TerritoryAssignmentRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.territory.repository.TerritoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.theme.repository.ThemeRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.theme.repository.UserThemeRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.timeline.repository.ActivityTimelineRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.user.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.validation.repository.ValidationRuleRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.workflow.repository.WorkflowRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.mybuz.workflow.repository.WorkflowRuleRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-05 14:07:36 - Finished Spring Data repository scanning in 48 ms. Found 0 Redis repository interfaces.
+2026-02-05 14:07:36 - BeanFactory id=a93cd036-8ee4-33c9-8571-5d6effd75692
+2026-02-05 14:07:36 - Tomcat initialized with port 8080 (http)
+2026-02-05 14:07:36 - Starting service [Tomcat]
+2026-02-05 14:07:36 - Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-02-05 14:07:36 - Initializing Spring embedded WebApplicationContext
+2026-02-05 14:07:36 - Root WebApplicationContext: initialization completed in 2246 ms
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-02-05 14:07:37 - HikariPool-1 - Starting...
+2026-02-05 14:07:37 - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:mybuz user=SA
+2026-02-05 14:07:37 - HikariPool-1 - Start completed.
+2026-02-05 14:07:37 - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-02-05 14:07:37 - HHH000412: Hibernate ORM core version 6.6.41.Final
+2026-02-05 14:07:37 - HHH000026: Second-level cache disabled
+2026-02-05 14:07:37 - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-05 14:07:37 - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-05 14:07:37 - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-05 14:07:39 - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-05 14:07:39 - 
+    drop table if exists accounts cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists acl_rules cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists activities cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists activity_timeline cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists audit_logs cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists bulk_operations cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists business_hours cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists campaign_members cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists campaign_products cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists campaigns cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists cases cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists categories cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists commission_plans cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists commission_tiers cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists commissions cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists contacts cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists contracts cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists custom_field_values cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists custom_fields cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists custom_module_fields cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists custom_modules cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists dashboard_widgets cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists dashboards cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists documents cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists duplicate_records cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists duplicate_rules cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists dynamic_fields cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists email_templates cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists emails cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists entity_categories cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists entity_tags cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists events cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists export_jobs cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists favorites cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists field_permissions cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists holidays cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists import_jobs cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists integration_logs cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists integrations cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists inventory_movements cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists invoice_line_items cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists invoices cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists kb_articles cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists kb_categories cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists languages cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists layouts cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists lead_product_interests cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists leads cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists notifications cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists opportunities cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists opportunity_products cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists order_line_items cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists orders cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists password_policies cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists payments cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists pdf_templates cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists permissions cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists price_book_entries cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists price_books cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists product_attributes cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists product_bundles cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists product_relationships cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists product_variants cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists products cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists quote_line_items cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists quotes cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists relationships cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists report_execution_history cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists report_executions cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists reports cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists revenue_recognition_rules cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists revenue_recognition_schedules cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists role_permissions cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists roles cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists sales_forecasts cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists saved_searches cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists scheduled_reports cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists security_groups cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists settings cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists sla_definitions cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists sla_escalation_history cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists sla_escalation_rules cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists sla_tracking cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists survey_answers cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists survey_questions cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists survey_responses cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists surveys cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists tags cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists territories cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists territory_assignments cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists themes cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists translations cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists user_roles cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists user_security cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists user_security_groups cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists user_themes cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists users cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists validation_rules cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists widgets cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists workflow_rules cascade 
+2026-02-05 14:07:39 - 
+    drop table if exists workflows cascade 
+2026-02-05 14:07:39 - 
+    create table accounts (
+        annual_revenue numeric(18,2),
+        employees integer,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        sic_code varchar(10),
+        ticker_symbol varchar(10),
+        assigned_user_id uuid,
+        created_by uuid,
+        id uuid not null,
+        parent_id uuid,
+        updated_by uuid,
+        billing_address_postalcode varchar(20),
+        shipping_address_postalcode varchar(20),
+        phone_alternate varchar(50),
+        phone_office varchar(50),
+        rating varchar(50),
+        billing_address_city varchar(100),
+        billing_address_country varchar(100),
+        billing_address_state varchar(100),
+        industry varchar(100),
+        ownership varchar(100),
+        shipping_address_city varchar(100),
+        shipping_address_country varchar(100),
+        shipping_address_state varchar(100),
+        billing_address_street varchar(500),
+        shipping_address_street varchar(500),
+        account_type varchar(255),
+        description TEXT,
+        email1 varchar(255),
+        email2 varchar(255),
+        name varchar(255) not null,
+        website varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table acl_rules (
+        is_active boolean not null,
+        priority integer not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        security_group_id uuid not null,
+        entity_type varchar(100) not null,
+        resource_type varchar(100) not null,
+        conditions TEXT,
+        entity_id varchar(255),
+        field_access TEXT,
+        resource_id varchar(255),
+        access_level enum ('ALL','DELETE','NONE','READ','WRITE') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table activities (
+        call_duration numeric(21,0),
+        duration numeric(21,0),
+        recurring boolean not null,
+        reminder_sent boolean,
+        reminder_time integer,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        due_date timestamp(6),
+        start_date timestamp(6),
+        updated_at timestamp(6),
+        assigned_user_id uuid,
+        created_by uuid,
+        id uuid not null,
+        related_id uuid,
+        updated_by uuid,
+        call_direction varchar(20),
+        activity_type varchar(31) not null,
+        meeting_type varchar(50),
+        phone_number varchar(50),
+        priority varchar(50),
+        related_module varchar(50),
+        status varchar(50),
+        task_type varchar(50),
+        call_result varchar(100),
+        recurrence_pattern varchar(100),
+        attendees TEXT,
+        description TEXT,
+        location varchar(255),
+        subject varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table activity_timeline (
+        is_important boolean not null,
+        is_private boolean not null,
+        activity_date timestamp(6) not null,
+        created_at timestamp(6) not null,
+        entity_id uuid not null,
+        id uuid not null,
+        related_entity_id uuid,
+        entity_type varchar(100) not null,
+        related_entity_type varchar(100),
+        title varchar(500) not null,
+        created_by varchar(255),
+        created_by_name varchar(255),
+        description TEXT,
+        metadata TEXT,
+        activity_type enum ('ASSIGNED','CALL','CATEGORY_CHANGED','CREATED','CUSTOM','DELETED','EMAIL','FIELD_UPDATE','FILE_DOWNLOAD','FILE_UPLOAD','MEETING','NOTE','STATUS_CHANGE','TAG_ADDED','TAG_REMOVED','TASK','UNASSIGNED','UPDATED') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table audit_logs (
+        created_at timestamp(6) not null,
+        duration_ms bigint,
+        id uuid not null,
+        user_id uuid,
+        action varchar(50) not null,
+        ip_address varchar(50),
+        status varchar(50),
+        entity_type varchar(100) not null,
+        service_name varchar(100),
+        user_agent varchar(500),
+        changed_fields TEXT,
+        description TEXT,
+        entity_id varchar(255) not null,
+        error_message TEXT,
+        new_values TEXT,
+        old_values TEXT,
+        request_id varchar(255),
+        username varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table bulk_operations (
+        failed_records integer,
+        processed_records integer,
+        successful_records integer,
+        total_records integer,
+        completed_at timestamp(6),
+        created_at timestamp(6) not null,
+        started_at timestamp(6),
+        updated_at timestamp(6),
+        id uuid not null,
+        initiated_by uuid,
+        module_name varchar(50) not null,
+        operation_type varchar(50) not null,
+        status varchar(50) not null,
+        criteria TEXT,
+        description TEXT,
+        error_details TEXT,
+        error_message TEXT,
+        operation_name varchar(255),
+        selected_ids TEXT,
+        update_data TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table business_hours (
+        friday_end time(6),
+        friday_start time(6),
+        is_active boolean not null,
+        is_default boolean not null,
+        monday_end time(6),
+        monday_start time(6),
+        saturday_end time(6),
+        saturday_start time(6),
+        sunday_end time(6),
+        sunday_start time(6),
+        thursday_end time(6),
+        thursday_start time(6),
+        tuesday_end time(6),
+        tuesday_start time(6),
+        wednesday_end time(6),
+        wednesday_start time(6),
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        entity_type varchar(100),
+        timezone varchar(100) not null,
+        description varchar(1000),
+        entity_id varchar(255),
+        name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table campaign_members (
+        created_at timestamp(6) not null,
+        responded_date timestamp(6),
+        updated_at timestamp(6),
+        campaign_id uuid not null,
+        id uuid not null,
+        related_id uuid not null,
+        related_type varchar(50) not null,
+        status varchar(50),
+        primary key (id),
+        unique (campaign_id, related_type, related_id)
+    )
+2026-02-05 14:07:39 - 
+    create table campaign_products (
+        is_primary boolean,
+        promotion_discount numeric(5,2),
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        campaign_id uuid not null,
+        id uuid not null,
+        product_id uuid not null,
+        promotion_message TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table campaigns (
+        actual_cost numeric(18,2),
+        budgeted_cost numeric(18,2),
+        end_date date,
+        expected_response numeric(5,2),
+        expected_revenue numeric(18,2),
+        num_lost integer,
+        num_responded integer,
+        num_sent integer,
+        num_won integer,
+        start_date date,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        assigned_user_id uuid,
+        created_by uuid,
+        currency_id uuid,
+        id uuid not null,
+        updated_by uuid,
+        status varchar(50) not null,
+        campaign_type varchar(100),
+        content TEXT,
+        description TEXT,
+        name varchar(255) not null,
+        objective TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table cases (
+        closed_date timestamp(6),
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        first_response_date timestamp(6),
+        resolved_date timestamp(6),
+        updated_at timestamp(6),
+        account_id uuid,
+        assigned_user_id uuid,
+        contact_id uuid,
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        priority varchar(50),
+        status varchar(50) not null,
+        type varchar(50),
+        case_number varchar(255) not null unique,
+        description TEXT,
+        resolution TEXT,
+        subject varchar(255) not null,
+        work_log TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table categories (
+        display_order integer not null,
+        is_active boolean not null,
+        usage_count integer not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        parent_id uuid,
+        entity_type varchar(100),
+        description varchar(1000),
+        created_by varchar(255),
+        name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table commission_plans (
+        base_commission_rate numeric(5,2),
+        fixed_amount numeric(18,2),
+        is_active boolean,
+        quota_amount numeric(18,2),
+        valid_from date,
+        valid_to date,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        plan_type varchar(50) not null,
+        quota_period varchar(50),
+        description TEXT,
+        name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table commission_tiers (
+        commission_rate numeric(5,2) not null,
+        fixed_commission numeric(18,2),
+        max_amount numeric(18,2),
+        min_amount numeric(18,2),
+        tier_number integer not null,
+        commission_plan_id uuid not null,
+        id uuid not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table commissions (
+        base_amount numeric(18,2) not null,
+        commission_amount numeric(18,2) not null,
+        commission_date date not null,
+        commission_rate numeric(5,2) not null,
+        payment_date date,
+        period_end_date date,
+        period_start_date date,
+        tier_number integer,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        account_id uuid,
+        commission_plan_id uuid,
+        created_by uuid,
+        entity_id uuid not null,
+        id uuid not null,
+        opportunity_id uuid,
+        updated_by uuid,
+        user_id uuid not null,
+        entity_type varchar(50) not null,
+        period varchar(50),
+        status varchar(50) not null,
+        entity_number varchar(255),
+        notes TEXT,
+        payment_reference varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table contacts (
+        birthdate date,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        salutation varchar(10),
+        account_id uuid,
+        assigned_user_id uuid,
+        created_by uuid,
+        id uuid not null,
+        reports_to_id uuid,
+        updated_by uuid,
+        alt_address_postalcode varchar(20),
+        primary_address_postalcode varchar(20),
+        assistant_phone varchar(50),
+        phone_fax varchar(50),
+        phone_home varchar(50),
+        phone_mobile varchar(50),
+        phone_other varchar(50),
+        phone_work varchar(50),
+        alt_address_city varchar(100),
+        alt_address_country varchar(100),
+        alt_address_state varchar(100),
+        assistant varchar(100),
+        department varchar(100),
+        lead_source varchar(100),
+        primary_address_city varchar(100),
+        primary_address_country varchar(100),
+        primary_address_state varchar(100),
+        title varchar(100),
+        alt_address_street varchar(500),
+        primary_address_street varchar(500),
+        description TEXT,
+        email1 varchar(255),
+        email2 varchar(255),
+        first_name varchar(255) not null,
+        last_name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table contracts (
+        auto_renew boolean not null,
+        days_until_expiration integer,
+        end_date date not null,
+        expiration_alert_sent boolean not null,
+        renewal_alert_sent boolean not null,
+        renewal_date date,
+        renewal_period_months integer,
+        signed_date date,
+        start_date date not null,
+        total_contract_value numeric(19,2),
+        version integer not null,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        currency varchar(10),
+        account_id uuid not null,
+        assigned_to uuid,
+        contact_id uuid,
+        created_by uuid,
+        id uuid not null,
+        opportunity_id uuid,
+        parent_contract_id uuid,
+        quote_id uuid,
+        signed_by uuid,
+        template_id uuid,
+        updated_by uuid,
+        billing_frequency varchar(50),
+        contract_type varchar(50),
+        status varchar(50) not null,
+        contract_number varchar(100) not null unique,
+        payment_terms varchar(100),
+        description TEXT,
+        name varchar(255) not null,
+        terms_and_conditions TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table custom_field_values (
+        boolean_value boolean,
+        date_value date,
+        number_value float(53),
+        created_at timestamp(6) not null,
+        datetime_value timestamp(6),
+        updated_at timestamp(6),
+        custom_field_id uuid not null,
+        entity_id uuid not null,
+        id uuid not null,
+        entity_type varchar(100) not null,
+        text_value TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table custom_fields (
+        display_order integer not null,
+        is_active boolean not null,
+        is_auditable boolean not null,
+        is_required boolean not null,
+        is_searchable boolean not null,
+        is_unique boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        entity_type varchar(100) not null,
+        field_help_text varchar(500),
+        created_by varchar(255),
+        default_value TEXT,
+        field_label varchar(255) not null,
+        field_name varchar(255) not null,
+        options TEXT,
+        validation_rule TEXT,
+        field_type enum ('BOOLEAN','CURRENCY','DATE','DATETIME','DECIMAL','DROPDOWN','EMAIL','FILE','IMAGE','MULTISELECT','NUMBER','PERCENT','PHONE','TEXT','TEXTAREA','URL') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table custom_module_fields (
+        display_order integer not null,
+        is_detail_view boolean not null,
+        is_list_view boolean not null,
+        is_required boolean not null,
+        is_searchable boolean not null,
+        is_unique boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        module_id uuid not null,
+        field_name varchar(100) not null,
+        default_value varchar(500),
+        help_text varchar(500),
+        field_label varchar(255) not null,
+        options TEXT,
+        validation_rules TEXT,
+        field_type enum ('BOOLEAN','CURRENCY','DATE','DATETIME','DECIMAL','EMAIL','MULTISELECT','NUMBER','PERCENT','PHONE','PICKLIST','TEXT','TEXTAREA','URL') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table custom_modules (
+        has_activities boolean not null,
+        has_attachments boolean not null,
+        has_audit boolean not null,
+        has_notes boolean not null,
+        is_active boolean not null,
+        menu_order integer,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        icon varchar(100),
+        module_name varchar(100) not null unique,
+        table_name varchar(100) not null,
+        created_by varchar(255) not null,
+        description TEXT,
+        display_name varchar(255) not null,
+        menu_label varchar(255),
+        module_config TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table dashboard_widgets (
+        display_order integer not null,
+        height integer not null,
+        is_visible boolean not null,
+        position_x integer not null,
+        position_y integer not null,
+        refresh_interval integer,
+        width integer not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        dashboard_id uuid not null,
+        id uuid not null,
+        data_source TEXT,
+        display_config TEXT,
+        filter_config TEXT,
+        widget_title varchar(255) not null,
+        widget_type enum ('ACTIVITY_FEED','CALENDAR','CHART','CUSTOM','KANBAN','LIST','MAP','METRIC','TABLE') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table dashboards (
+        is_active boolean not null,
+        is_default boolean not null,
+        is_shared boolean not null,
+        refresh_interval integer,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        description varchar(1000),
+        dashboard_name varchar(255) not null,
+        layout_config TEXT not null,
+        user_id varchar(255),
+        widget_configs TEXT not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table documents (
+        is_latest_version boolean not null,
+        version integer,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        file_size bigint,
+        updated_at timestamp(6),
+        id uuid not null,
+        parent_document_id uuid,
+        related_id uuid,
+        uploaded_by uuid,
+        related_module varchar(50),
+        category varchar(100),
+        file_type varchar(100),
+        file_path varchar(500),
+        description TEXT,
+        file_name varchar(255) not null,
+        original_file_name varchar(255),
+        title varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table duplicate_records (
+        similarity_score float(53),
+        created_at timestamp(6) not null,
+        detected_at timestamp(6) not null,
+        resolved_at timestamp(6),
+        updated_at timestamp(6),
+        detected_by uuid,
+        duplicate_record_id uuid not null,
+        id uuid not null,
+        merged_into uuid,
+        primary_record_id uuid not null,
+        resolved_by uuid,
+        rule_id uuid,
+        module_name varchar(50) not null,
+        status varchar(50),
+        match_fields TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table duplicate_rules (
+        is_active boolean not null,
+        is_system boolean not null,
+        similarity_threshold float(53),
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        match_type varchar(50),
+        module_name varchar(50) not null,
+        description TEXT,
+        match_fields TEXT,
+        rule_name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table dynamic_fields (
+        column_added boolean not null,
+        display_order integer not null,
+        is_active boolean not null,
+        is_detail_view boolean not null,
+        is_list_view boolean not null,
+        is_required boolean not null,
+        is_searchable boolean not null,
+        is_unique boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        entity_type varchar(100) not null,
+        field_name varchar(100) not null,
+        default_value varchar(500),
+        help_text varchar(500),
+        created_by varchar(255) not null,
+        field_label varchar(255) not null,
+        options TEXT,
+        validation_rules TEXT,
+        field_type enum ('BOOLEAN','CURRENCY','DATE','DATETIME','DECIMAL','EMAIL','MULTISELECT','NUMBER','PERCENT','PHONE','PICKLIST','TEXT','TEXTAREA','URL') not null,
+        primary key (id),
+        constraint idx_dynamic_fields_name unique (entity_type, field_name)
+    )
+2026-02-05 14:07:39 - 
+    create table email_templates (
+        is_active boolean not null,
+        is_system boolean not null,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        language varchar(10),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        related_module varchar(50),
+        category varchar(100),
+        subject varchar(500),
+        body TEXT,
+        description TEXT,
+        name varchar(255) not null,
+        variables TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table emails (
+        is_important boolean not null,
+        is_read boolean not null,
+        is_starred boolean not null,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        received_date timestamp(6),
+        sent_date timestamp(6),
+        updated_at timestamp(6),
+        id uuid not null,
+        parent_email_id uuid,
+        related_id uuid,
+        sent_by uuid,
+        thread_id uuid,
+        email_type varchar(50),
+        priority varchar(50),
+        related_module varchar(50),
+        status varchar(50) not null,
+        subject varchar(500) not null,
+        attachments TEXT,
+        bcc_addresses TEXT,
+        body TEXT,
+        cc_addresses TEXT,
+        from_address varchar(255) not null,
+        reply_to varchar(255),
+        to_addresses TEXT not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table entity_categories (
+        created_at timestamp(6) not null,
+        category_id uuid not null,
+        entity_id uuid not null,
+        id uuid not null,
+        entity_type varchar(100) not null,
+        created_by varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table entity_tags (
+        created_at timestamp(6) not null,
+        entity_id uuid not null,
+        id uuid not null,
+        tag_id uuid not null,
+        entity_type varchar(100) not null,
+        created_by varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table events (
+        all_day boolean not null,
+        recurring boolean not null,
+        reminder_minutes integer,
+        reminder_sent boolean not null,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        end_date timestamp(6) not null,
+        recurrence_end_date timestamp(6),
+        start_date timestamp(6) not null,
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        organizer_id uuid,
+        parent_event_id uuid,
+        related_id uuid,
+        updated_by uuid,
+        event_type varchar(50),
+        related_module varchar(50),
+        status varchar(50),
+        recurrence_pattern varchar(100),
+        attendees TEXT,
+        description TEXT,
+        location varchar(255),
+        title varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table export_jobs (
+        exported_records integer,
+        total_records integer,
+        completed_at timestamp(6),
+        created_at timestamp(6) not null,
+        expires_at timestamp(6),
+        file_size bigint,
+        started_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        file_type varchar(50),
+        status varchar(50) not null,
+        entity_type varchar(100) not null,
+        file_name varchar(500),
+        file_path varchar(1000),
+        error_message TEXT,
+        field_selection TEXT,
+        filter_criteria TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table favorites (
+        display_order integer,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        entity_type varchar(100) not null,
+        entity_name varchar(500),
+        tags varchar(500),
+        notes varchar(1000),
+        entity_id varchar(255) not null,
+        user_id varchar(255) not null,
+        primary key (id),
+        constraint idx_favorites_unique unique (user_id, entity_type, entity_id)
+    )
+2026-02-05 14:07:39 - 
+    create table field_permissions (
+        is_active boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        entity_type varchar(100) not null,
+        created_by varchar(255),
+        field_name varchar(255) not null,
+        role_id varchar(255) not null,
+        permission_type enum ('HIDDEN','READ_ONLY','READ_WRITE','REQUIRED') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table holidays (
+        holiday_date date not null,
+        is_active boolean not null,
+        is_recurring boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        entity_type varchar(100),
+        description varchar(1000),
+        entity_id varchar(255),
+        name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table import_jobs (
+        failed_records integer,
+        processed_records integer,
+        successful_records integer,
+        total_records integer,
+        completed_at timestamp(6),
+        created_at timestamp(6) not null,
+        file_size bigint,
+        started_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        file_type varchar(50),
+        status varchar(50) not null,
+        entity_type varchar(100) not null,
+        file_name varchar(500) not null,
+        error_file_path varchar(1000),
+        file_path varchar(1000),
+        error_message TEXT,
+        mapping_config TEXT,
+        validation_rules TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table integration_logs (
+        status_code integer,
+        created_at timestamp(6) not null,
+        duration_ms bigint,
+        id uuid not null,
+        integration_id uuid not null,
+        direction varchar(20),
+        method varchar(20),
+        log_type varchar(50) not null,
+        endpoint varchar(500),
+        error_message TEXT,
+        request_body TEXT,
+        response_body TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table integrations (
+        is_active boolean not null,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        last_sync_at timestamp(6),
+        token_expires_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        auth_type varchar(50),
+        integration_type varchar(50) not null,
+        status varchar(50) not null,
+        sync_frequency varchar(50),
+        provider varchar(100),
+        api_key varchar(500),
+        api_secret varchar(500),
+        base_url varchar(500),
+        description varchar(500),
+        webhook_url varchar(500),
+        access_token TEXT,
+        config TEXT,
+        error_message TEXT,
+        name varchar(255) not null,
+        refresh_token TEXT,
+        webhook_secret varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table inventory_movements (
+        quantity integer not null,
+        quantity_after integer,
+        quantity_before integer,
+        created_at timestamp(6) not null,
+        created_by uuid,
+        id uuid not null,
+        product_id uuid not null,
+        reference_id uuid,
+        variant_id uuid,
+        warehouse_id uuid,
+        movement_type varchar(50) not null,
+        reference_type varchar(50),
+        location varchar(255),
+        notes TEXT,
+        reference_number varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table invoice_line_items (
+        discount_amount numeric(18,2),
+        discount_percent numeric(5,2),
+        line_total numeric(18,2) not null,
+        quantity integer not null,
+        sort_order integer,
+        tax_amount numeric(18,2),
+        tax_rate numeric(5,2),
+        unit_price numeric(18,2) not null,
+        id uuid not null,
+        invoice_id uuid not null,
+        product_id uuid,
+        product_code varchar(100),
+        description TEXT,
+        product_name varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table invoices (
+        balance_due numeric(18,2),
+        discount_amount numeric(18,2),
+        discount_percent numeric(5,2),
+        due_date date,
+        invoice_date date not null,
+        paid_amount numeric(18,2),
+        subtotal numeric(18,2),
+        tax_amount numeric(18,2),
+        total_amount numeric(18,2) not null,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        account_id uuid,
+        assigned_user_id uuid,
+        contact_id uuid,
+        created_by uuid,
+        currency_id uuid,
+        id uuid not null,
+        opportunity_id uuid,
+        quote_id uuid,
+        updated_by uuid,
+        status varchar(50) not null,
+        billing_address TEXT,
+        description TEXT,
+        invoice_number varchar(255) not null unique,
+        shipping_address TEXT,
+        subject varchar(255),
+        terms TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table kb_articles (
+        is_published boolean not null,
+        created_at timestamp(6) not null,
+        helpful_count bigint not null,
+        not_helpful_count bigint not null,
+        published_at timestamp(6),
+        updated_at timestamp(6),
+        view_count bigint not null,
+        category_id uuid,
+        id uuid not null,
+        author_name varchar(500),
+        meta_description varchar(500),
+        slug varchar(500) unique,
+        title varchar(500) not null,
+        meta_keywords varchar(1000),
+        tags varchar(1000),
+        author_id varchar(255) not null,
+        content TEXT not null,
+        summary TEXT,
+        status enum ('ARCHIVED','DRAFT','PUBLISHED') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table kb_categories (
+        display_order integer not null,
+        is_active boolean not null,
+        article_count bigint not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        parent_id uuid,
+        icon varchar(100),
+        description TEXT,
+        name varchar(255) not null,
+        slug varchar(255) unique,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table languages (
+        is_active boolean not null,
+        is_default boolean not null,
+        is_rtl boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        code varchar(10) not null unique,
+        currency_code varchar(10),
+        id uuid not null,
+        date_format varchar(50),
+        flag_icon varchar(50),
+        time_format varchar(50),
+        name varchar(100) not null,
+        native_name varchar(100),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table layouts (
+        is_active boolean not null,
+        is_default boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        entity_type varchar(100) not null,
+        created_by varchar(255) not null,
+        layout_config TEXT not null,
+        layout_name varchar(255),
+        user_id varchar(255),
+        view_type enum ('DETAIL_VIEW','EDIT_VIEW','LIST_VIEW','QUICK_CREATE','SEARCH_VIEW') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table lead_product_interests (
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        lead_id uuid not null,
+        product_id uuid not null,
+        interest_level varchar(50),
+        budget_range varchar(100),
+        purchase_timeline varchar(100),
+        notes TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table leads (
+        converted boolean not null,
+        opportunity_amount numeric(18,2),
+        converted_date timestamp(6),
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        salutation varchar(10),
+        assigned_user_id uuid,
+        converted_contact_id uuid,
+        converted_opportunity_id uuid,
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        primary_address_postalcode varchar(20),
+        phone_fax varchar(50),
+        phone_home varchar(50),
+        phone_mobile varchar(50),
+        phone_other varchar(50),
+        phone_work varchar(50),
+        department varchar(100),
+        lead_source varchar(100) not null,
+        primary_address_city varchar(100),
+        primary_address_country varchar(100),
+        primary_address_state varchar(100),
+        status varchar(100) not null,
+        title varchar(100),
+        primary_address_street varchar(500),
+        account_description TEXT,
+        account_name varchar(255),
+        description TEXT,
+        email1 varchar(255),
+        email2 varchar(255),
+        first_name varchar(255),
+        last_name varchar(255),
+        opportunity_name varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table notifications (
+        is_read boolean not null,
+        created_at timestamp(6) not null,
+        expires_at timestamp(6),
+        read_at timestamp(6),
+        updated_at timestamp(6),
+        id uuid not null,
+        related_id uuid,
+        user_id uuid not null,
+        priority varchar(20),
+        channel varchar(50) not null,
+        related_type varchar(50),
+        type varchar(50) not null,
+        icon varchar(100),
+        action_url varchar(500),
+        message TEXT not null,
+        title varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table opportunities (
+        amount numeric(18,2) not null,
+        date_closed date,
+        probability integer,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        account_id uuid,
+        assigned_user_id uuid,
+        campaign_id uuid,
+        contact_id uuid,
+        created_by uuid,
+        currency_id uuid,
+        id uuid not null,
+        updated_by uuid,
+        lead_source varchar(100),
+        sales_stage varchar(100) not null,
+        type varchar(100),
+        description TEXT,
+        name varchar(255) not null,
+        next_step varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table opportunity_products (
+        discount_amount numeric(18,2),
+        discount_percent numeric(5,2),
+        line_total numeric(18,2) not null,
+        quantity integer not null,
+        sort_order integer,
+        tax_amount numeric(18,2),
+        tax_rate numeric(5,2),
+        unit_price numeric(18,2) not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        opportunity_id uuid not null,
+        product_id uuid,
+        product_code varchar(100),
+        description TEXT,
+        product_name varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table order_line_items (
+        discount_amount numeric(18,2),
+        discount_percent numeric(5,2),
+        line_total numeric(18,2) not null,
+        quantity integer not null,
+        sequence_number integer,
+        tax_amount numeric(18,2),
+        unit_price numeric(18,2) not null,
+        id uuid not null,
+        order_id uuid not null,
+        product_id uuid,
+        product_sku varchar(100),
+        description TEXT,
+        product_name varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table orders (
+        actual_delivery_date date,
+        discount_amount numeric(18,2),
+        discount_percent numeric(5,2),
+        expected_delivery_date date,
+        order_date date not null,
+        shipping_amount numeric(18,2),
+        subtotal numeric(18,2),
+        tax_amount numeric(18,2),
+        total_amount numeric(18,2) not null,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        account_id uuid,
+        assigned_user_id uuid,
+        contact_id uuid,
+        created_by uuid,
+        currency_id uuid,
+        id uuid not null,
+        opportunity_id uuid,
+        quote_id uuid,
+        updated_by uuid,
+        payment_status varchar(50),
+        status varchar(50) not null,
+        payment_method varchar(100),
+        shipping_method varchar(100),
+        billing_address TEXT,
+        description TEXT,
+        order_number varchar(255) not null unique,
+        shipping_address TEXT,
+        subject varchar(255),
+        terms TEXT,
+        tracking_number varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table password_policies (
+        is_active boolean not null,
+        is_default boolean not null,
+        lockout_duration_minutes integer not null,
+        max_login_attempts integer not null,
+        min_length integer not null,
+        password_expiry_days integer,
+        password_history_count integer,
+        require_lowercase boolean not null,
+        require_numbers boolean not null,
+        require_special_chars boolean not null,
+        require_uppercase boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        policy_name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table payments (
+        amount numeric(18,2) not null,
+        credit_card_last4 varchar(4),
+        payment_date date not null,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        account_id uuid,
+        assigned_user_id uuid,
+        contact_id uuid,
+        created_by uuid,
+        currency_id uuid,
+        id uuid not null,
+        invoice_id uuid not null,
+        order_id uuid,
+        updated_by uuid,
+        credit_card_type varchar(50),
+        payment_method varchar(50),
+        payment_type varchar(50),
+        status varchar(50) not null,
+        check_number varchar(100),
+        bank_name varchar(255),
+        notes TEXT,
+        payment_number varchar(255),
+        reference_number varchar(255),
+        transaction_id varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table pdf_templates (
+        is_active boolean not null,
+        is_default boolean not null,
+        is_system boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        orientation varchar(20),
+        module_name varchar(50) not null,
+        page_size varchar(50),
+        category varchar(100),
+        margins varchar(100),
+        body_template TEXT not null,
+        css_styles TEXT,
+        description TEXT,
+        footer_template TEXT,
+        header_template TEXT,
+        name varchar(255) not null,
+        variables TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table permissions (
+        is_system boolean not null,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        id uuid not null,
+        action varchar(50) not null,
+        resource varchar(100) not null,
+        description varchar(500),
+        primary key (id),
+        unique (resource, action)
+    )
+2026-02-05 14:07:39 - 
+    create table price_book_entries (
+        discount_percent numeric(5,2),
+        effective_date date,
+        expiration_date date,
+        is_active boolean,
+        list_price numeric(18,2) not null,
+        max_quantity integer,
+        min_quantity integer,
+        sequence_number integer,
+        unit_price numeric(18,2),
+        id uuid not null,
+        price_book_id uuid not null,
+        product_id uuid not null,
+        product_sku varchar(100),
+        product_name varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table price_books (
+        effective_date date,
+        expiration_date date,
+        is_default boolean,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        account_id uuid,
+        assigned_user_id uuid,
+        created_by uuid,
+        currency_id uuid,
+        id uuid not null,
+        territory_id uuid,
+        updated_by uuid,
+        status varchar(50) not null,
+        description varchar(500),
+        name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table product_attributes (
+        is_required boolean,
+        is_variant_attribute boolean,
+        sort_order integer,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        attribute_type varchar(50) not null,
+        attribute_name varchar(100) not null,
+        attribute_values TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table product_bundles (
+        discount_percent numeric(5,2),
+        is_required boolean,
+        quantity integer not null,
+        sort_order integer,
+        unit_price numeric(18,2),
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        bundle_product_id uuid not null,
+        component_product_id uuid not null,
+        component_variant_id uuid,
+        id uuid not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table product_relationships (
+        is_active boolean not null,
+        sort_order integer,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        product_id uuid not null,
+        related_product_id uuid not null,
+        relationship_type varchar(50) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table product_variants (
+        cost_price numeric(18,2),
+        is_active boolean not null,
+        is_default boolean,
+        quantity_in_stock integer,
+        reorder_level integer,
+        unit_price numeric(18,2),
+        weight numeric(10,2),
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        id uuid not null,
+        product_id uuid not null,
+        variant_code varchar(100),
+        image_url varchar(500),
+        attribute_values TEXT,
+        variant_name varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table products (
+        cost_price numeric(18,2),
+        is_active boolean not null,
+        quantity_in_stock integer,
+        reorder_level integer,
+        tax_rate numeric(5,2),
+        taxable boolean not null,
+        unit_price numeric(18,2) not null,
+        weight numeric(10,2),
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        currency_id uuid,
+        id uuid not null,
+        updated_by uuid,
+        weight_unit varchar(20),
+        status varchar(50) not null,
+        type varchar(50),
+        category varchar(100),
+        product_code varchar(100) unique,
+        image_url varchar(500),
+        description TEXT,
+        manufacturer varchar(255),
+        name varchar(255) not null,
+        vendor varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table quote_line_items (
+        discount_amount numeric(18,2),
+        discount_percent numeric(5,2),
+        line_total numeric(18,2) not null,
+        quantity integer not null,
+        sort_order integer,
+        tax_amount numeric(18,2),
+        tax_rate numeric(5,2),
+        unit_price numeric(18,2) not null,
+        id uuid not null,
+        product_id uuid,
+        quote_id uuid not null,
+        product_code varchar(100),
+        description TEXT,
+        product_name varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table quotes (
+        discount_amount numeric(18,2),
+        discount_percent numeric(5,2),
+        expiration_date date,
+        quote_date date not null,
+        subtotal numeric(18,2),
+        tax_amount numeric(18,2),
+        total_amount numeric(18,2) not null,
+        valid_until date,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        account_id uuid,
+        assigned_user_id uuid,
+        contact_id uuid,
+        created_by uuid,
+        currency_id uuid,
+        id uuid not null,
+        opportunity_id uuid,
+        updated_by uuid,
+        status varchar(50) not null,
+        billing_address TEXT,
+        description TEXT,
+        quote_number varchar(255) not null unique,
+        shipping_address TEXT,
+        subject varchar(255),
+        terms TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table relationships (
+        is_active boolean not null,
+        is_bidirectional boolean not null,
+        created_at timestamp(6) not null,
+        end_date timestamp(6),
+        start_date timestamp(6),
+        updated_at timestamp(6),
+        id uuid not null,
+        relationship_type varchar(100) not null,
+        source_entity_type varchar(100) not null,
+        target_entity_type varchar(100) not null,
+        source_entity_name varchar(500),
+        target_entity_name varchar(500),
+        created_by varchar(255) not null,
+        description TEXT,
+        source_entity_id varchar(255) not null,
+        target_entity_id varchar(255) not null,
+        strength enum ('MEDIUM','STRONG','WEAK'),
+        primary key (id),
+        constraint idx_relationships_unique unique (source_entity_type, source_entity_id, target_entity_type, target_entity_id, relationship_type)
+    )
+2026-02-05 14:07:39 - 
+    create table report_execution_history (
+        email_sent boolean,
+        record_count integer,
+        completed_at timestamp(6),
+        executed_at timestamp(6) not null,
+        execution_time_ms bigint,
+        id uuid not null,
+        scheduled_report_id uuid not null,
+        output_file_path varchar(1000),
+        error_message TEXT,
+        recipient_emails TEXT,
+        status enum ('FAILED','IN_PROGRESS','SUCCESS') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table report_executions (
+        record_count integer,
+        executed_at timestamp(6) not null,
+        execution_time_ms bigint,
+        id uuid not null,
+        report_id uuid not null,
+        output_format varchar(50),
+        output_file_path varchar(1000),
+        executed_by varchar(255),
+        parameters TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table reports (
+        is_active boolean not null,
+        is_scheduled boolean not null,
+        is_shared boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        category varchar(100),
+        entity_type varchar(100) not null,
+        description varchar(1000),
+        aggregation_fields TEXT,
+        created_by varchar(255),
+        filter_criteria TEXT,
+        group_by_fields TEXT,
+        query_config TEXT not null,
+        report_name varchar(255) not null,
+        schedule_config TEXT,
+        sort_config TEXT,
+        chart_type enum ('AREA','BAR','COLUMN','DONUT','LINE','PIE','STACKED_BAR','STACKED_COLUMN'),
+        report_type enum ('CHART','COMPARISON','DETAILED','SUMMARY','TABLE','TREND') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table revenue_recognition_rules (
+        is_active boolean,
+        milestone_count integer,
+        recognition_percentage numeric(5,2),
+        recognition_period_months integer,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        entity_type varchar(50) not null,
+        recognition_type varchar(50) not null,
+        product_category varchar(100),
+        description TEXT,
+        name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table revenue_recognition_schedules (
+        deferred_amount numeric(18,2) not null,
+        period_number integer,
+        recognition_date date not null,
+        recognized_amount numeric(18,2) not null,
+        recognized_date date,
+        scheduled_date date not null,
+        total_amount numeric(18,2) not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        account_id uuid,
+        entity_id uuid not null,
+        id uuid not null,
+        recognition_rule_id uuid not null,
+        entity_type varchar(50) not null,
+        status varchar(50) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table role_permissions (
+        permission_id uuid not null,
+        role_id uuid not null
+    )
+2026-02-05 14:07:39 - 
+    create table roles (
+        is_active boolean not null,
+        is_system boolean not null,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        name varchar(100) not null unique,
+        description varchar(500),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table sales_forecasts (
+        actual_amount numeric(18,2),
+        confidence_level numeric(5,2),
+        forecast_date date not null,
+        most_likely_amount numeric(18,2) not null,
+        optimistic_amount numeric(18,2),
+        pessimistic_amount numeric(18,2),
+        probability numeric(5,2),
+        variance numeric(18,2),
+        variance_percent numeric(5,2),
+        weighted_amount numeric(18,2),
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        account_id uuid,
+        created_by uuid,
+        id uuid not null,
+        product_id uuid,
+        territory_id uuid,
+        updated_by uuid,
+        user_id uuid,
+        forecast_period varchar(50) not null,
+        forecast_type varchar(50),
+        status varchar(50),
+        notes TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table saved_searches (
+        is_default boolean not null,
+        is_shared boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        entity_type varchar(100) not null,
+        description varchar(1000),
+        filter_criteria TEXT not null,
+        search_name varchar(255) not null,
+        user_id varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table scheduled_reports (
+        execution_count integer,
+        failure_count integer,
+        is_active boolean not null,
+        schedule_day integer,
+        created_at timestamp(6) not null,
+        last_executed_at timestamp(6),
+        next_execution_at timestamp(6),
+        updated_at timestamp(6),
+        schedule_time varchar(10),
+        id uuid not null,
+        report_id uuid not null,
+        cron_expression varchar(100),
+        email_subject varchar(500),
+        description varchar(1000),
+        email_body TEXT,
+        last_error TEXT,
+        recipient_emails TEXT not null,
+        report_parameters TEXT,
+        schedule_name varchar(255) not null,
+        user_id varchar(255) not null,
+        delivery_format enum ('CSV','EXCEL','JSON','PDF') not null,
+        frequency enum ('CUSTOM','DAILY','MONTHLY','QUARTERLY','WEEKLY','YEARLY') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table security_groups (
+        is_active boolean not null,
+        is_system boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        description varchar(1000),
+        group_name varchar(255) not null unique,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table settings (
+        is_encrypted boolean not null,
+        is_public boolean not null,
+        is_readonly boolean not null,
+        sort_order integer,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        data_type varchar(50),
+        category varchar(100) not null,
+        group_name varchar(100),
+        description varchar(500),
+        validation_rule varchar(500),
+        default_value TEXT,
+        key varchar(255) not null,
+        value TEXT,
+        primary key (id),
+        unique (category, key)
+    )
+2026-02-05 14:07:39 - GenerationTarget encountered exception accepting command : Error executing DDL "
+    create table settings (
+        is_encrypted boolean not null,
+        is_public boolean not null,
+        is_readonly boolean not null,
+        sort_order integer,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        data_type varchar(50),
+        category varchar(100) not null,
+        group_name varchar(100),
+        description varchar(500),
+        validation_rule varchar(500),
+        default_value TEXT,
+        key varchar(255) not null,
+        value TEXT,
+        primary key (id),
+        unique (category, key)
+    )" via JDBC [Syntax error in SQL statement "\000d\000a    create table settings (\000d\000a        is_encrypted boolean not null,\000d\000a        is_public boolean not null,\000d\000a        is_readonly boolean not null,\000d\000a        sort_order integer,\000d\000a        created_at timestamp(6) not null,\000d\000a        deleted_at timestamp(6),\000d\000a        updated_at timestamp(6),\000d\000a        created_by uuid,\000d\000a        id uuid not null,\000d\000a        updated_by uuid,\000d\000a        data_type varchar(50),\000d\000a        category varchar(100) not null,\000d\000a        group_name varchar(100),\000d\000a        description varchar(500),\000d\000a        validation_rule varchar(500),\000d\000a        default_value TEXT,\000d\000a        [*]key varchar(255) not null,\000d\000a        value TEXT,\000d\000a        primary key (id),\000d\000a        unique (category, key)\000d\000a    )"; expected "identifier";]
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "
+    create table settings (
+        is_encrypted boolean not null,
+        is_public boolean not null,
+        is_readonly boolean not null,
+        sort_order integer,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        data_type varchar(50),
+        category varchar(100) not null,
+        group_name varchar(100),
+        description varchar(500),
+        validation_rule varchar(500),
+        default_value TEXT,
+        key varchar(255) not null,
+        value TEXT,
+        primary key (id),
+        unique (category, key)
+    )" via JDBC [Syntax error in SQL statement "\000d\000a    create table settings (\000d\000a        is_encrypted boolean not null,\000d\000a        is_public boolean not null,\000d\000a        is_readonly boolean not null,\000d\000a        sort_order integer,\000d\000a        created_at timestamp(6) not null,\000d\000a        deleted_at timestamp(6),\000d\000a        updated_at timestamp(6),\000d\000a        created_by uuid,\000d\000a        id uuid not null,\000d\000a        updated_by uuid,\000d\000a        data_type varchar(50),\000d\000a        category varchar(100) not null,\000d\000a        group_name varchar(100),\000d\000a        description varchar(500),\000d\000a        validation_rule varchar(500),\000d\000a        default_value TEXT,\000d\000a        [*]key varchar(255) not null,\000d\000a        value TEXT,\000d\000a        primary key (id),\000d\000a        unique (category, key)\000d\000a    )"; expected "identifier";]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
+	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
+	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createTables(SchemaCreatorImpl.java:430)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createSequencesTablesConstraints(SchemaCreatorImpl.java:346)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createFromMetadata(SchemaCreatorImpl.java:241)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.performCreation(SchemaCreatorImpl.java:174)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:144)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:120)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:250)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1421)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:973)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.mybuz.MybuzApplication.main(MybuzApplication.java:18)
+Caused by: org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "\000d\000a    create table settings (\000d\000a        is_encrypted boolean not null,\000d\000a        is_public boolean not null,\000d\000a        is_readonly boolean not null,\000d\000a        sort_order integer,\000d\000a        created_at timestamp(6) not null,\000d\000a        deleted_at timestamp(6),\000d\000a        updated_at timestamp(6),\000d\000a        created_by uuid,\000d\000a        id uuid not null,\000d\000a        updated_by uuid,\000d\000a        data_type varchar(50),\000d\000a        category varchar(100) not null,\000d\000a        group_name varchar(100),\000d\000a        description varchar(500),\000d\000a        validation_rule varchar(500),\000d\000a        default_value TEXT,\000d\000a        [*]key varchar(255) not null,\000d\000a        value TEXT,\000d\000a        primary key (id),\000d\000a        unique (category, key)\000d\000a    )"; expected "identifier"; SQL statement:
+
+    create table settings (
+        is_encrypted boolean not null,
+        is_public boolean not null,
+        is_readonly boolean not null,
+        sort_order integer,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        data_type varchar(50),
+        category varchar(100) not null,
+        group_name varchar(100),
+        description varchar(500),
+        validation_rule varchar(500),
+        default_value TEXT,
+        key varchar(255) not null,
+        value TEXT,
+        primary key (id),
+        unique (category, key)
+    ) [42001-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.getSyntaxError(DbException.java:261)
+	at org.h2.command.Parser.readIdentifier(Parser.java:5527)
+	at org.h2.command.Parser.parseTableColumnDefinition(Parser.java:8871)
+	at org.h2.command.Parser.parseCreateTable(Parser.java:8819)
+	at org.h2.command.Parser.parseCreate(Parser.java:6398)
+	at org.h2.command.Parser.parsePrepared(Parser.java:645)
+	at org.h2.command.Parser.parse(Parser.java:581)
+	at org.h2.command.Parser.parse(Parser.java:556)
+	at org.h2.command.Parser.prepareCommand(Parser.java:484)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:645)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:561)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1164)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
+	... 39 common frames omitted
+2026-02-05 14:07:39 - 
+    create table sla_definitions (
+        business_hours_only boolean,
+        first_response_time_minutes integer not null,
+        is_active boolean,
+        resolution_time_minutes integer,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        case_type varchar(50),
+        entity_type varchar(50) not null,
+        priority varchar(50),
+        timezone varchar(100),
+        description TEXT,
+        name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table sla_escalation_history (
+        escalation_level integer not null,
+        created_at timestamp(6) not null,
+        escalation_time timestamp(6) not null,
+        entity_id uuid not null,
+        escalated_to_user_id uuid,
+        escalation_rule_id uuid,
+        id uuid not null,
+        escalation_type varchar(50),
+        escalated_to_role varchar(100),
+        escalation_reason TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table sla_escalation_rules (
+        escalation_level integer not null,
+        is_active boolean,
+        trigger_time_minutes integer not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        escalate_to_user_id uuid,
+        id uuid not null,
+        sla_definition_id uuid not null,
+        escalation_type varchar(50),
+        escalate_to_role varchar(100),
+        notification_template varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table sla_tracking (
+        current_escalation_level integer,
+        first_response_breach_minutes integer,
+        is_breached boolean,
+        resolution_breach_minutes integer,
+        breach_time timestamp(6),
+        created_at timestamp(6) not null,
+        first_response_actual timestamp(6),
+        first_response_deadline timestamp(6),
+        last_escalation_time timestamp(6),
+        resolution_actual timestamp(6),
+        resolution_deadline timestamp(6),
+        updated_at timestamp(6),
+        entity_id uuid not null,
+        id uuid not null,
+        sla_definition_id uuid,
+        entity_type varchar(50) not null,
+        first_response_status varchar(50),
+        resolution_status varchar(50),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table survey_answers (
+        id uuid not null,
+        question_id uuid not null,
+        response_id uuid not null,
+        answer_text TEXT,
+        answer_value TEXT,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table survey_questions (
+        display_order integer not null,
+        is_required boolean not null,
+        id uuid not null,
+        survey_id uuid not null,
+        options TEXT,
+        question_text TEXT not null,
+        validation_rules TEXT,
+        question_type enum ('DATE','EMAIL','MULTIPLE_CHOICE','NUMBER','RATING','SINGLE_CHOICE','TEXT','TEXTAREA','YES_NO') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table survey_responses (
+        is_complete boolean not null,
+        created_at timestamp(6) not null,
+        started_at timestamp(6),
+        submitted_at timestamp(6),
+        id uuid not null,
+        survey_id uuid not null,
+        ip_address varchar(50),
+        respondent_name varchar(500),
+        user_agent varchar(500),
+        respondent_email varchar(255),
+        respondent_id varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table surveys (
+        allow_multiple_responses boolean not null,
+        is_anonymous boolean not null,
+        created_at timestamp(6) not null,
+        end_date timestamp(6),
+        start_date timestamp(6),
+        updated_at timestamp(6),
+        id uuid not null,
+        title varchar(500) not null,
+        redirect_url varchar(1000),
+        created_by varchar(255) not null,
+        description TEXT,
+        thank_you_message TEXT,
+        status enum ('ACTIVE','CLOSED','DRAFT','PAUSED') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table tags (
+        is_active boolean not null,
+        usage_count integer not null,
+        color varchar(7),
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        entity_type varchar(100),
+        description varchar(1000),
+        created_by varchar(255),
+        name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table territories (
+        quota numeric(18,2),
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        assigned_user_id uuid,
+        created_by uuid,
+        id uuid not null,
+        parent_territory_id uuid,
+        updated_by uuid,
+        postal_code varchar(50),
+        status varchar(50) not null,
+        territory_type varchar(50),
+        city varchar(100),
+        country varchar(100),
+        industry varchar(100),
+        region varchar(100),
+        state varchar(100),
+        description varchar(500),
+        name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table territory_assignments (
+        end_date date,
+        is_active boolean,
+        start_date date,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        territory_id uuid not null,
+        user_id uuid not null,
+        assignment_type varchar(50),
+        role varchar(50),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table themes (
+        is_active boolean not null,
+        is_system boolean not null,
+        accent_color varchar(7),
+        background_color varchar(7),
+        border_color varchar(7),
+        primary_color varchar(7),
+        secondary_color varchar(7),
+        text_color varchar(7),
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        border_radius varchar(50),
+        font_size varchar(50),
+        spacing_unit varchar(50),
+        favicon_url varchar(1000),
+        logo_url varchar(1000),
+        created_by varchar(255),
+        custom_css TEXT,
+        description TEXT,
+        font_family varchar(255),
+        name varchar(255) not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table translations (
+        is_verified boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        language_code varchar(10) not null,
+        id uuid not null,
+        module varchar(100),
+        context varchar(500),
+        translation_key varchar(500) not null,
+        created_by varchar(255),
+        translation_value TEXT not null,
+        primary key (id),
+        constraint idx_translations_unique unique (language_code, translation_key)
+    )
+2026-02-05 14:07:39 - 
+    create table user_roles (
+        created_at timestamp(6) not null,
+        created_by uuid,
+        id uuid not null,
+        role_id uuid not null,
+        user_id uuid not null,
+        primary key (id),
+        unique (user_id, role_id)
+    )
+2026-02-05 14:07:39 - 
+    create table user_security (
+        failed_login_attempts integer not null,
+        ldap_synced boolean not null,
+        two_factor_enabled boolean not null,
+        account_locked_until timestamp(6),
+        created_at timestamp(6) not null,
+        last_login_at timestamp(6),
+        password_changed_at timestamp(6),
+        password_expires_at timestamp(6),
+        updated_at timestamp(6),
+        id uuid not null,
+        user_id uuid not null unique,
+        last_login_ip varchar(45),
+        oauth2_provider varchar(50),
+        two_factor_method varchar(50),
+        saml_provider varchar(100),
+        ldap_dn varchar(500),
+        backup_codes TEXT,
+        oauth2_provider_id varchar(255),
+        password_history TEXT,
+        saml_name_id varchar(255),
+        two_factor_secret varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table user_security_groups (
+        is_primary boolean not null,
+        created_at timestamp(6) not null,
+        id uuid not null,
+        security_group_id uuid not null,
+        user_id varchar(255) not null,
+        primary key (id),
+        constraint idx_user_groups_unique unique (user_id, security_group_id)
+    )
+2026-02-05 14:07:39 - 
+    create table user_themes (
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        theme_id uuid not null,
+        custom_overrides TEXT,
+        user_id varchar(255) not null unique,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table users (
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        updated_at timestamp(6),
+        id uuid not null,
+        username varchar(50) not null unique,
+        email varchar(255) not null unique,
+        first_name varchar(255),
+        last_name varchar(255),
+        password_hash varchar(255) not null,
+        status enum ('ACTIVE','INACTIVE','LOCKED','SUSPENDED'),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table validation_rules (
+        is_active boolean not null,
+        is_blocking boolean not null,
+        priority integer not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        entity_type varchar(100) not null,
+        error_message varchar(500),
+        description varchar(1000),
+        created_by varchar(255),
+        field_name varchar(255),
+        related_fields TEXT,
+        rule_expression TEXT not null,
+        rule_name varchar(255) not null,
+        rule_type enum ('CROSS_FIELD','CUSTOM_EXPRESSION','DEPENDENCY','MAX_LENGTH','MAX_VALUE','MIN_LENGTH','MIN_VALUE','PATTERN','REQUIRED','UNIQUE') not null,
+        validation_trigger enum ('ON_CREATE','ON_DELETE','ON_FIELD_CHANGE','ON_SAVE','ON_UPDATE'),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table widgets (
+        is_active boolean not null,
+        is_system boolean not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6),
+        id uuid not null,
+        icon varchar(100),
+        widget_name varchar(100) not null unique,
+        component_path varchar(500),
+        created_by varchar(255),
+        description TEXT,
+        display_name varchar(255) not null,
+        widget_config TEXT,
+        widget_type enum ('ACTIVITY_FEED','ATTACHMENTS','CALENDAR','CHART','CUSTOM','FORM','LIST','MAP','NOTES','RELATED_RECORDS','TABLE') not null,
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table workflow_rules (
+        is_active boolean not null,
+        sort_order integer,
+        id uuid not null,
+        workflow_id uuid not null,
+        condition_operator varchar(20),
+        action_type varchar(50) not null,
+        condition_field varchar(100),
+        action_config TEXT,
+        condition_value varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create table workflows (
+        execution_count integer,
+        is_active boolean not null,
+        created_at timestamp(6) not null,
+        deleted_at timestamp(6),
+        last_executed_at timestamp(6),
+        updated_at timestamp(6),
+        created_by uuid,
+        id uuid not null,
+        updated_by uuid,
+        entity_type varchar(50) not null,
+        status varchar(50) not null,
+        trigger_type varchar(50) not null,
+        trigger_field varchar(100),
+        description varchar(500),
+        name varchar(255) not null,
+        trigger_value varchar(255),
+        primary key (id)
+    )
+2026-02-05 14:07:39 - 
+    create index idx_acl_rules_group 
+       on acl_rules (security_group_id)
+2026-02-05 14:07:39 - 
+    create index idx_acl_rules_entity 
+       on acl_rules (entity_type, entity_id)
+2026-02-05 14:07:39 - 
+    create index idx_acl_rules_resource 
+       on acl_rules (resource_type, resource_id)
+2026-02-05 14:07:39 - 
+    create index idx_timeline_entity 
+       on activity_timeline (entity_type, entity_id)
+2026-02-05 14:07:39 - 
+    create index idx_timeline_date 
+       on activity_timeline (activity_date)
+2026-02-05 14:07:39 - 
+    create index idx_timeline_type 
+       on activity_timeline (activity_type)
+2026-02-05 14:07:39 - 
+    create index idx_timeline_user 
+       on activity_timeline (created_by)
+2026-02-05 14:07:39 - 
+    create index idx_audit_logs_entity_type 
+       on audit_logs (entity_type)
+2026-02-05 14:07:39 - 
+    create index idx_audit_logs_entity_id 
+       on audit_logs (entity_id)
+2026-02-05 14:07:39 - 
+    create index idx_audit_logs_user_id 
+       on audit_logs (user_id)
+2026-02-05 14:07:39 - 
+    create index idx_audit_logs_action 
+       on audit_logs (action)
+2026-02-05 14:07:39 - 
+    create index idx_audit_logs_created_at 
+       on audit_logs (created_at)
+2026-02-05 14:07:39 - 
+    create index idx_business_hours_entity 
+       on business_hours (entity_type, entity_id)
+2026-02-05 14:07:39 - 
+    create index idx_business_hours_active 
+       on business_hours (is_active)
+2026-02-05 14:07:39 - 
+    create index idx_categories_name 
+       on categories (name)
+2026-02-05 14:07:39 - 
+    create index idx_categories_entity_type 
+       on categories (entity_type)
+2026-02-05 14:07:39 - 
+    create index idx_categories_parent 
+       on categories (parent_id)
+2026-02-05 14:07:39 - 
+    create index idx_categories_active 
+       on categories (is_active)
+2026-02-05 14:07:39 - 
+    create index idx_custom_field_values_entity 
+       on custom_field_values (entity_type, entity_id)
+2026-02-05 14:07:39 - 
+    create index idx_custom_field_values_field 
+       on custom_field_values (custom_field_id)
+2026-02-05 14:07:39 - 
+    create index idx_custom_fields_entity_type 
+       on custom_fields (entity_type)
+2026-02-05 14:07:39 - 
+    create index idx_custom_fields_active 
+       on custom_fields (is_active)
+2026-02-05 14:07:39 - 
+    create index idx_fields_module 
+       on custom_module_fields (module_id)
+2026-02-05 14:07:39 - 
+    create index idx_fields_order 
+       on custom_module_fields (module_id, display_order)
+2026-02-05 14:07:39 - 
+    create index idx_custom_modules_active 
+       on custom_modules (is_active)
+2026-02-05 14:07:39 - 
+    create index idx_widgets_dashboard 
+       on dashboard_widgets (dashboard_id)
+2026-02-05 14:07:39 - 
+    create index idx_widgets_type 
+       on dashboard_widgets (widget_type)
+2026-02-05 14:07:39 - 
+    create index idx_dashboards_user 
+       on dashboards (user_id)
+2026-02-05 14:07:39 - 
+    create index idx_dashboards_shared 
+       on dashboards (is_shared)
+2026-02-05 14:07:39 - 
+    create index idx_dashboards_default 
+       on dashboards (is_default)
+2026-02-05 14:07:39 - 
+    create index idx_dynamic_fields_entity 
+       on dynamic_fields (entity_type)
+2026-02-05 14:07:39 - 
+    create index idx_entity_categories_entity 
+       on entity_categories (entity_type, entity_id)
+2026-02-05 14:07:39 - 
+    create index idx_entity_categories_category 
+       on entity_categories (category_id)
+2026-02-05 14:07:39 - 
+    create index idx_entity_tags_entity 
+       on entity_tags (entity_type, entity_id)
+2026-02-05 14:07:39 - 
+    create index idx_entity_tags_tag 
+       on entity_tags (tag_id)
+2026-02-05 14:07:39 - 
+    create index idx_favorites_user 
+       on favorites (user_id)
+2026-02-05 14:07:39 - 
+    create index idx_favorites_entity 
+       on favorites (entity_type, entity_id)
+2026-02-05 14:07:39 - 
+    create index idx_field_permissions_entity 
+       on field_permissions (entity_type)
+2026-02-05 14:07:39 - 
+    create index idx_field_permissions_role 
+       on field_permissions (role_id)
+2026-02-05 14:07:39 - 
+    create index idx_field_permissions_field 
+       on field_permissions (field_name)
+2026-02-05 14:07:39 - 
+    create index idx_field_permissions_entity_role 
+       on field_permissions (entity_type, role_id)
+2026-02-05 14:07:39 - 
+    create index idx_holidays_date 
+       on holidays (holiday_date)
+2026-02-05 14:07:39 - 
+    create index idx_holidays_entity 
+       on holidays (entity_type, entity_id)
+2026-02-05 14:07:39 - 
+    create index idx_holidays_active 
+       on holidays (is_active)
+2026-02-05 14:07:39 - 
+    create index idx_articles_category 
+       on kb_articles (category_id)
+2026-02-05 14:07:39 - 
+    create index idx_articles_status 
+       on kb_articles (status)
+2026-02-05 14:07:39 - 
+    create index idx_articles_author 
+       on kb_articles (author_id)
+2026-02-05 14:07:39 - 
+    create index idx_articles_published 
+       on kb_articles (is_published, published_at)
+2026-02-05 14:07:39 - 
+    create index idx_categories_parent 
+       on kb_categories (parent_id)
+2026-02-05 14:07:39 - GenerationTarget encountered exception accepting command : Error executing DDL "
+    create index idx_categories_parent 
+       on kb_categories (parent_id)" via JDBC [Index "IDX_CATEGORIES_PARENT" already exists;]
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "
+    create index idx_categories_parent 
+       on kb_categories (parent_id)" via JDBC [Index "IDX_CATEGORIES_PARENT" already exists;]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
+	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
+	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createTableConstraints(SchemaCreatorImpl.java:392)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createSequencesTablesConstraints(SchemaCreatorImpl.java:358)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createFromMetadata(SchemaCreatorImpl.java:241)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.performCreation(SchemaCreatorImpl.java:174)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:144)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:120)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:250)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1421)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:973)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.mybuz.MybuzApplication.main(MybuzApplication.java:18)
+Caused by: org.h2.jdbc.JdbcSQLSyntaxErrorException: Index "IDX_CATEGORIES_PARENT" already exists; SQL statement:
+
+    create index idx_categories_parent 
+       on kb_categories (pare [42111-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.ddl.CreateIndex.update(CreateIndex.java:76)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:139)
+	at org.h2.command.Command.executeUpdate(Command.java:304)
+	at org.h2.command.Command.executeUpdate(Command.java:248)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:262)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
+	... 39 common frames omitted
+2026-02-05 14:07:39 - 
+    create index idx_categories_slug 
+       on kb_categories (slug)
+2026-02-05 14:07:39 - 
+    create index idx_languages_active 
+       on languages (is_active)
+2026-02-05 14:07:39 - 
+    create index idx_layouts_entity 
+       on layouts (entity_type)
+2026-02-05 14:07:39 - 
+    create index idx_layouts_user 
+       on layouts (user_id)
+2026-02-05 14:07:39 - 
+    create index idx_layouts_view 
+       on layouts (view_type)
+2026-02-05 14:07:39 - 
+    create index idx_relationships_source 
+       on relationships (source_entity_type, source_entity_id)
+2026-02-05 14:07:39 - 
+    create index idx_relationships_target 
+       on relationships (target_entity_type, target_entity_id)
+2026-02-05 14:07:39 - 
+    create index idx_relationships_type 
+       on relationships (relationship_type)
+2026-02-05 14:07:39 - 
+    create index idx_exec_history_schedule 
+       on report_execution_history (scheduled_report_id)
+2026-02-05 14:07:39 - 
+    create index idx_exec_history_date 
+       on report_execution_history (executed_at)
+2026-02-05 14:07:39 - 
+    create index idx_exec_history_status 
+       on report_execution_history (status)
+2026-02-05 14:07:39 - 
+    create index idx_report_executions_report 
+       on report_executions (report_id)
+2026-02-05 14:07:39 - 
+    create index idx_report_executions_user 
+       on report_executions (executed_by)
+2026-02-05 14:07:39 - 
+    create index idx_report_executions_date 
+       on report_executions (executed_at)
+2026-02-05 14:07:39 - 
+    create index idx_reports_entity 
+       on reports (entity_type)
+2026-02-05 14:07:39 - 
+    create index idx_reports_category 
+       on reports (category)
+2026-02-05 14:07:39 - 
+    create index idx_reports_active 
+       on reports (is_active)
+2026-02-05 14:07:39 - 
+    create index idx_saved_searches_user 
+       on saved_searches (user_id)
+2026-02-05 14:07:39 - 
+    create index idx_saved_searches_entity 
+       on saved_searches (entity_type)
+2026-02-05 14:07:39 - 
+    create index idx_saved_searches_shared 
+       on saved_searches (is_shared)
+2026-02-05 14:07:39 - 
+    create index idx_scheduled_reports_user 
+       on scheduled_reports (user_id)
+2026-02-05 14:07:39 - 
+    create index idx_scheduled_reports_active 
+       on scheduled_reports (is_active)
+2026-02-05 14:07:39 - 
+    create index idx_scheduled_reports_report 
+       on scheduled_reports (report_id)
+2026-02-05 14:07:39 - 
+    create index idx_security_groups_name 
+       on security_groups (group_name)
+2026-02-05 14:07:39 - 
+    create index idx_security_groups_active 
+       on security_groups (is_active)
+2026-02-05 14:07:39 - 
+    create index idx_answers_response 
+       on survey_answers (response_id)
+2026-02-05 14:07:39 - 
+    create index idx_answers_question 
+       on survey_answers (question_id)
+2026-02-05 14:07:39 - 
+    create index idx_questions_survey 
+       on survey_questions (survey_id)
+2026-02-05 14:07:39 - 
+    create index idx_questions_order 
+       on survey_questions (survey_id, display_order)
+2026-02-05 14:07:39 - 
+    create index idx_responses_survey 
+       on survey_responses (survey_id)
+2026-02-05 14:07:39 - 
+    create index idx_responses_respondent 
+       on survey_responses (respondent_id)
+2026-02-05 14:07:39 - 
+    create index idx_responses_date 
+       on survey_responses (submitted_at)
+2026-02-05 14:07:39 - 
+    create index idx_surveys_created_by 
+       on surveys (created_by)
+2026-02-05 14:07:39 - 
+    create index idx_surveys_status 
+       on surveys (status)
+2026-02-05 14:07:39 - 
+    create index idx_tags_name 
+       on tags (name)
+2026-02-05 14:07:39 - 
+    create index idx_tags_entity_type 
+       on tags (entity_type)
+2026-02-05 14:07:39 - 
+    create index idx_tags_active 
+       on tags (is_active)
+2026-02-05 14:07:39 - 
+    create index idx_themes_name 
+       on themes (name)
+2026-02-05 14:07:39 - 
+    create index idx_themes_is_system 
+       on themes (is_system)
+2026-02-05 14:07:39 - 
+    create index idx_translations_language 
+       on translations (language_code)
+2026-02-05 14:07:39 - 
+    create index idx_translations_key 
+       on translations (translation_key)
+2026-02-05 14:07:39 - 
+    create index idx_user_groups_user 
+       on user_security_groups (user_id)
+2026-02-05 14:07:39 - 
+    create index idx_user_groups_group 
+       on user_security_groups (security_group_id)
+2026-02-05 14:07:39 - 
+    create index idx_validation_rules_entity 
+       on validation_rules (entity_type)
+2026-02-05 14:07:39 - 
+    create index idx_validation_rules_active 
+       on validation_rules (is_active)
+2026-02-05 14:07:39 - 
+    create index idx_validation_rules_priority 
+       on validation_rules (priority)
+2026-02-05 14:07:39 - 
+    create index idx_widgets_type 
+       on widgets (widget_type)
+2026-02-05 14:07:39 - GenerationTarget encountered exception accepting command : Error executing DDL "
+    create index idx_widgets_type 
+       on widgets (widget_type)" via JDBC [Index "IDX_WIDGETS_TYPE" already exists;]
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "
+    create index idx_widgets_type 
+       on widgets (widget_type)" via JDBC [Index "IDX_WIDGETS_TYPE" already exists;]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
+	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
+	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createTableConstraints(SchemaCreatorImpl.java:392)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createSequencesTablesConstraints(SchemaCreatorImpl.java:358)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createFromMetadata(SchemaCreatorImpl.java:241)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.performCreation(SchemaCreatorImpl.java:174)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:144)
+	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:120)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:250)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1421)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:973)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.mybuz.MybuzApplication.main(MybuzApplication.java:18)
+Caused by: org.h2.jdbc.JdbcSQLSyntaxErrorException: Index "IDX_WIDGETS_TYPE" already exists; SQL statement:
+
+    create index idx_widgets_type 
+       on widgets (widget [42111-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.ddl.CreateIndex.update(CreateIndex.java:76)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:139)
+	at org.h2.command.Command.executeUpdate(Command.java:304)
+	at org.h2.command.Command.executeUpdate(Command.java:248)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:262)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
+	... 39 common frames omitted
+2026-02-05 14:07:39 - 
+    create index idx_widgets_active 
+       on widgets (is_active)
+2026-02-05 14:07:39 - 
+    alter table if exists campaign_members 
+       add constraint FKbfu8xwgoi73w9xmfos58e4wvy 
+       foreign key (campaign_id) 
+       references campaigns
+2026-02-05 14:07:39 - 
+    alter table if exists campaign_products 
+       add constraint FKjf740gr9nbw950mqvx20w1kj8 
+       foreign key (campaign_id) 
+       references campaigns
+2026-02-05 14:07:39 - 
+    alter table if exists commission_tiers 
+       add constraint FK9igmmsaxpocym7ilu1i89j9im 
+       foreign key (commission_plan_id) 
+       references commission_plans
+2026-02-05 14:07:39 - 
+    alter table if exists integration_logs 
+       add constraint FKp6nlja1co7s39coox1e2fubra 
+       foreign key (integration_id) 
+       references integrations
+2026-02-05 14:07:39 - 
+    alter table if exists inventory_movements 
+       add constraint FK7lws1ve8g6b9itc054wj06uit 
+       foreign key (product_id) 
+       references products
+2026-02-05 14:07:39 - 
+    alter table if exists invoice_line_items 
+       add constraint FK62yq0tvg2ma4y8plfgx34bd3l 
+       foreign key (invoice_id) 
+       references invoices
+2026-02-05 14:07:39 - 
+    alter table if exists lead_product_interests 
+       add constraint FKolkcqcv8n98qmxwkyqadkl4le 
+       foreign key (lead_id) 
+       references leads
+2026-02-05 14:07:39 - 
+    alter table if exists opportunity_products 
+       add constraint FKkyguji4d5pes2mus6idek7a5f 
+       foreign key (opportunity_id) 
+       references opportunities
+2026-02-05 14:07:39 - 
+    alter table if exists order_line_items 
+       add constraint FKdjnh2emxm9tt6mrpfabdvbs0c 
+       foreign key (order_id) 
+       references orders
+2026-02-05 14:07:39 - 
+    alter table if exists payments 
+       add constraint FKrbqec6be74wab8iifh8g3i50i 
+       foreign key (invoice_id) 
+       references invoices
+2026-02-05 14:07:39 - 
+    alter table if exists price_book_entries 
+       add constraint FKeyv8whloqcm3x9jthxxo4qnq9 
+       foreign key (price_book_id) 
+       references price_books
+2026-02-05 14:07:39 - 
+    alter table if exists product_bundles 
+       add constraint FK8ghfubl3g9ybsxqqwngbdycj0 
+       foreign key (bundle_product_id) 
+       references products
+2026-02-05 14:07:39 - 
+    alter table if exists product_bundles 
+       add constraint FKpin23uyhuuyol5eb2qa5lkagu 
+       foreign key (component_product_id) 
+       references products
+2026-02-05 14:07:39 - 
+    alter table if exists product_relationships 
+       add constraint FKhnf83r8nmat84ekvexot9ndig 
+       foreign key (product_id) 
+       references products
+2026-02-05 14:07:39 - 
+    alter table if exists product_relationships 
+       add constraint FK60vl90badifsj3o8v14env0vr 
+       foreign key (related_product_id) 
+       references products
+2026-02-05 14:07:39 - 
+    alter table if exists product_variants 
+       add constraint FKosqitn4s405cynmhb87lkvuau 
+       foreign key (product_id) 
+       references products
+2026-02-05 14:07:39 - 
+    alter table if exists quote_line_items 
+       add constraint FKqphn66q097xa549plxjob2q7f 
+       foreign key (quote_id) 
+       references quotes
+2026-02-05 14:07:39 - 
+    alter table if exists revenue_recognition_schedules 
+       add constraint FKg6i5krqxstapwajfqnvs1wj8b 
+       foreign key (recognition_rule_id) 
+       references revenue_recognition_rules
+2026-02-05 14:07:39 - 
+    alter table if exists role_permissions 
+       add constraint FKegdk29eiy7mdtefy5c7eirr6e 
+       foreign key (permission_id) 
+       references permissions
+2026-02-05 14:07:39 - 
+    alter table if exists role_permissions 
+       add constraint FKn5fotdgk8d1xvo8nav9uv3muc 
+       foreign key (role_id) 
+       references roles
+2026-02-05 14:07:39 - 
+    alter table if exists sla_escalation_history 
+       add constraint FK1xm2a1ldk27c6nk1b2omq02t2 
+       foreign key (escalation_rule_id) 
+       references sla_escalation_rules
+2026-02-05 14:07:39 - 
+    alter table if exists sla_escalation_rules 
+       add constraint FKbhvbe7uckt453jdh5536x2kmo 
+       foreign key (sla_definition_id) 
+       references sla_definitions
+2026-02-05 14:07:39 - 
+    alter table if exists sla_tracking 
+       add constraint FKh5c3kwffxn9uftp1nio7i6pa 
+       foreign key (sla_definition_id) 
+       references sla_definitions
+2026-02-05 14:07:39 - 
+    alter table if exists territory_assignments 
+       add constraint FK25oxaht0pmmcu7ksco9rojuab 
+       foreign key (territory_id) 
+       references territories
+2026-02-05 14:07:39 - 
+    alter table if exists user_roles 
+       add constraint FKh8ciramu9cc9q3qcqiv4ue8a6 
+       foreign key (role_id) 
+       references roles
+2026-02-05 14:07:39 - 
+    alter table if exists workflow_rules 
+       add constraint FKe46r1gwnadmrfrr5pm4a6066d 
+       foreign key (workflow_id) 
+       references workflows
+2026-02-05 14:07:39 - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-05 14:07:39 - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-05 14:07:41 - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'elasticsearchController': Unsatisfied dependency expressed through field 'elasticsearchService': Error creating bean with name 'elasticsearchService': Unsatisfied dependency expressed through field 'searchDocumentRepository': Error creating bean with name 'searchDocumentRepository' defined in com.mybuz.elasticsearch.repository.SearchDocumentRepository defined in @EnableElasticsearchRepositories declared on ElasticsearchConfig: Failed to instantiate [org.springframework.data.elasticsearch.repository.support.SimpleElasticsearchRepository]: Constructor threw exception
+2026-02-05 14:07:41 - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-05 14:07:41 - 
+    drop table if exists accounts cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists acl_rules cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists activities cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists activity_timeline cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists audit_logs cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists bulk_operations cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists business_hours cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists campaign_members cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists campaign_products cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists campaigns cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists cases cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists categories cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists commission_plans cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists commission_tiers cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists commissions cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists contacts cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists contracts cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists custom_field_values cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists custom_fields cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists custom_module_fields cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists custom_modules cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists dashboard_widgets cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists dashboards cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists documents cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists duplicate_records cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists duplicate_rules cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists dynamic_fields cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists email_templates cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists emails cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists entity_categories cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists entity_tags cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists events cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists export_jobs cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists favorites cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists field_permissions cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists holidays cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists import_jobs cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists integration_logs cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists integrations cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists inventory_movements cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists invoice_line_items cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists invoices cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists kb_articles cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists kb_categories cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists languages cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists layouts cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists lead_product_interests cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists leads cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists notifications cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists opportunities cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists opportunity_products cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists order_line_items cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists orders cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists password_policies cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists payments cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists pdf_templates cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists permissions cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists price_book_entries cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists price_books cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists product_attributes cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists product_bundles cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists product_relationships cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists product_variants cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists products cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists quote_line_items cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists quotes cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists relationships cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists report_execution_history cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists report_executions cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists reports cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists revenue_recognition_rules cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists revenue_recognition_schedules cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists role_permissions cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists roles cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists sales_forecasts cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists saved_searches cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists scheduled_reports cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists security_groups cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists settings cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists sla_definitions cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists sla_escalation_history cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists sla_escalation_rules cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists sla_tracking cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists survey_answers cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists survey_questions cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists survey_responses cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists surveys cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists tags cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists territories cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists territory_assignments cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists themes cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists translations cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists user_roles cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists user_security cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists user_security_groups cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists user_themes cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists users cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists validation_rules cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists widgets cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists workflow_rules cascade 
+2026-02-05 14:07:41 - 
+    drop table if exists workflows cascade 
+2026-02-05 14:07:41 - HikariPool-1 - Shutdown initiated...
+2026-02-05 14:07:41 - HikariPool-1 - Shutdown completed.
+2026-02-05 14:07:41 - Stopping service [Tomcat]
+2026-02-05 14:07:41 - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-02-05 14:07:41 - Application run failed
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'elasticsearchController': Unsatisfied dependency expressed through field 'elasticsearchService': Error creating bean with name 'elasticsearchService': Unsatisfied dependency expressed through field 'searchDocumentRepository': Error creating bean with name 'searchDocumentRepository' defined in com.mybuz.elasticsearch.repository.SearchDocumentRepository defined in @EnableElasticsearchRepositories declared on ElasticsearchConfig: Failed to instantiate [org.springframework.data.elasticsearch.repository.support.SimpleElasticsearchRepository]: Constructor threw exception
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:787)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:509)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1459)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:606)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1228)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1194)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1130)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:990)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.mybuz.MybuzApplication.main(MybuzApplication.java:18)
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'elasticsearchService': Unsatisfied dependency expressed through field 'searchDocumentRepository': Error creating bean with name 'searchDocumentRepository' defined in com.mybuz.elasticsearch.repository.SearchDocumentRepository defined in @EnableElasticsearchRepositories declared on ElasticsearchConfig: Failed to instantiate [org.springframework.data.elasticsearch.repository.support.SimpleElasticsearchRepository]: Constructor threw exception
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:787)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:509)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1459)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:606)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1708)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1653)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+	... 22 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'searchDocumentRepository' defined in com.mybuz.elasticsearch.repository.SearchDocumentRepository defined in @EnableElasticsearchRepositories declared on ElasticsearchConfig: Failed to instantiate [org.springframework.data.elasticsearch.repository.support.SimpleElasticsearchRepository]: Constructor threw exception
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1826)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1708)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1653)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+	... 35 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.data.elasticsearch.repository.support.SimpleElasticsearchRepository]: Constructor threw exception
+	at org.springframework.beans.BeanUtils.instantiateClass(BeanUtils.java:223)
+	at org.springframework.data.repository.core.support.RepositoryFactorySupport.lambda$instantiateClass$5(RepositoryFactorySupport.java:646)
+	at java.base/java.util.Optional.map(Optional.java:260)
+	at org.springframework.data.repository.core.support.RepositoryFactorySupport.instantiateClass(RepositoryFactorySupport.java:646)
+	at org.springframework.data.repository.core.support.RepositoryFactorySupport.getTargetRepositoryViaReflection(RepositoryFactorySupport.java:615)
+	at org.springframework.data.elasticsearch.repository.support.ElasticsearchRepositoryFactory.getTargetRepository(ElasticsearchRepositoryFactory.java:81)
+	at org.springframework.data.repository.core.support.RepositoryFactorySupport.getRepository(RepositoryFactorySupport.java:380)
+	at org.springframework.data.repository.core.support.RepositoryFactoryBeanSupport.lambda$afterPropertiesSet$4(RepositoryFactoryBeanSupport.java:355)
+	at org.springframework.data.util.Lazy.getNullable(Lazy.java:135)
+	at org.springframework.data.util.Lazy.get(Lazy.java:113)
+	at org.springframework.data.repository.core.support.RepositoryFactoryBeanSupport.afterPropertiesSet(RepositoryFactoryBeanSupport.java:361)
+	at org.springframework.data.elasticsearch.repository.support.ElasticsearchRepositoryFactoryBean.afterPropertiesSet(ElasticsearchRepositoryFactoryBean.java:69)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
+	... 44 common frames omitted
+Caused by: org.springframework.dao.DataAccessResourceFailureException: Connection refused: no further information
+	at org.springframework.data.elasticsearch.client.elc.ElasticsearchExceptionTranslator.translateExceptionIfPossible(ElasticsearchExceptionTranslator.java:111)
+	at org.springframework.data.elasticsearch.client.elc.ElasticsearchExceptionTranslator.translateException(ElasticsearchExceptionTranslator.java:65)
+	at org.springframework.data.elasticsearch.client.elc.ChildTemplate.execute(ChildTemplate.java:73)
+	at org.springframework.data.elasticsearch.client.elc.IndicesTemplate.doExists(IndicesTemplate.java:179)
+	at org.springframework.data.elasticsearch.client.elc.IndicesTemplate.exists(IndicesTemplate.java:171)
+	at org.springframework.data.elasticsearch.repository.support.SimpleElasticsearchRepository.createIndexAndMappingIfNeeded(SimpleElasticsearchRepository.java:93)
+	at org.springframework.data.elasticsearch.repository.support.SimpleElasticsearchRepository.<init>(SimpleElasticsearchRepository.java:87)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:480)
+	at org.springframework.beans.BeanUtils.instantiateClass(BeanUtils.java:210)
+	... 57 common frames omitted
+Caused by: java.lang.RuntimeException: Connection refused: no further information
+	at org.springframework.data.elasticsearch.client.elc.ElasticsearchExceptionTranslator.translateException(ElasticsearchExceptionTranslator.java:64)
+	... 68 common frames omitted
+Caused by: java.net.ConnectException: Connection refused: no further information
+	at org.elasticsearch.client.RestClient.extractAndWrapCause(RestClient.java:934)
+	at org.elasticsearch.client.RestClient.performRequest(RestClient.java:304)
+	at org.elasticsearch.client.RestClient.performRequest(RestClient.java:292)
+	at co.elastic.clients.transport.rest_client.RestClientHttpClient.performRequest(RestClientHttpClient.java:91)
+	at co.elastic.clients.transport.ElasticsearchTransportBase.performRequest(ElasticsearchTransportBase.java:144)
+	at co.elastic.clients.elasticsearch.indices.ElasticsearchIndicesClient.exists(ElasticsearchIndicesClient.java:655)
+	at org.springframework.data.elasticsearch.client.elc.IndicesTemplate.lambda$doExists$2(IndicesTemplate.java:179)
+	at org.springframework.data.elasticsearch.client.elc.ChildTemplate.execute(ChildTemplate.java:71)
+	... 67 common frames omitted
+Caused by: java.net.ConnectException: Connection refused: no further information
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:946)
+	at org.apache.http.impl.nio.reactor.DefaultConnectingIOReactor.processEvent(DefaultConnectingIOReactor.java:174)
+	at org.apache.http.impl.nio.reactor.DefaultConnectingIOReactor.processEvents(DefaultConnectingIOReactor.java:148)
+	at org.apache.http.impl.nio.reactor.AbstractMultiworkerIOReactor.execute(AbstractMultiworkerIOReactor.java:351)
+	at org.apache.http.impl.nio.conn.PoolingNHttpClientConnectionManager.execute(PoolingNHttpClientConnectionManager.java:221)
+	at org.apache.http.impl.nio.client.CloseableHttpAsyncClientBase$1.run(CloseableHttpAsyncClientBase.java:64)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.086 s
+[INFO] Finished at: 2026-02-05T14:07:42+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:3.5.10:run (default-cli) on project mybuz-crm: Process terminated with exit code: 1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

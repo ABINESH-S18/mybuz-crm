@@ -1,0 +1,151 @@
+<div class="dashboard-list-container">
+  <div class="card">
+    <div class="header">
+      <h2>My Dashboards</h2>
+      <p-button 
+        label="Create Dashboard" 
+        icon="pi pi-plus" 
+        (onClick)="createDashboard()">
+      </p-button>
+    </div>
+
+    <p-table 
+      [value]="dashboards" 
+      [loading]="loading"
+      [paginator]="false">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Dashboard Name</th>
+          <th>Description</th>
+          <th>Default</th>
+          <th>Shared</th>
+          <th>Widgets</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-dashboard>
+        <tr>
+          <td>
+            <strong>{{ dashboard.dashboardName }}</strong>
+            <span *ngIf="dashboard.isDefault" class="badge">Default</span>
+          </td>
+          <td>{{ dashboard.description || '-' }}</td>
+          <td>
+            <i [class]="dashboard.isDefault ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+          </td>
+          <td>
+            <i [class]="dashboard.isShared ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+          </td>
+          <td>{{ dashboard.widgets?.length || 0 }}</td>
+          <td>
+            <p-button 
+              icon="pi pi-eye" 
+              severity="success"
+              [text]="true"
+              (onClick)="viewDashboard(dashboard)"
+              pTooltip="View">
+            </p-button>
+            <p-button 
+              icon="pi pi-pencil" 
+              severity="secondary"
+              [text]="true"
+              (onClick)="editDashboard(dashboard)"
+              pTooltip="Edit">
+            </p-button>
+            <p-button 
+              *ngIf="!dashboard.isDefault"
+              icon="pi pi-star" 
+              severity="secondary"
+              [text]="true"
+              (onClick)="setDefault(dashboard)"
+              pTooltip="Set as Default">
+            </p-button>
+            <p-button 
+              icon="pi pi-trash" 
+              severity="danger"
+              [text]="true"
+              (onClick)="deleteDashboard(dashboard)"
+              pTooltip="Delete">
+            </p-button>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6">No dashboards found. Create your first dashboard!</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Dashboard Dialog -->
+  <p-dialog 
+    [(visible)]="displayDialog" 
+    [header]="selectedDashboard?.id ? 'Edit Dashboard' : 'Create Dashboard'"
+    [modal]="true"
+    [style]="{width: '600px'}"
+    (onHide)="selectedDashboard = undefined">
+    <div *ngIf="selectedDashboard" class="dashboard-form">
+      <div class="form-group">
+        <label for="dashboardName">Dashboard Name *</label>
+        <input 
+          pInputText 
+          id="dashboardName"
+          [(ngModel)]="selectedDashboard.dashboardName"
+          placeholder="Dashboard name" />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea 
+          pInputTextarea 
+          id="description"
+          [(ngModel)]="selectedDashboard.description"
+          rows="3"
+          placeholder="Dashboard description">
+        </textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="refreshInterval">Auto-refresh Interval (seconds)</label>
+        <p-inputNumber 
+          id="refreshInterval"
+          [(ngModel)]="selectedDashboard.refreshInterval"
+          [min]="0"
+          [showButtons]="true"
+          placeholder="No auto-refresh">
+        </p-inputNumber>
+        <small>Leave empty or 0 for no auto-refresh</small>
+      </div>
+
+      <div class="checkbox-group">
+        <p-checkbox 
+          [(ngModel)]="selectedDashboard!.isDefault"
+          label="Set as Default Dashboard"
+          binary="true">
+        </p-checkbox>
+        <p-checkbox 
+          [(ngModel)]="selectedDashboard!.isShared"
+          label="Share with all users"
+          binary="true">
+        </p-checkbox>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="displayDialog = false">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="saveDashboard()">
+      </p-button>
+    </ng-template>
+  </p-dialog>
+</div>
+
+

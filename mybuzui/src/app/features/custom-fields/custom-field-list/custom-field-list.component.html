@@ -1,0 +1,206 @@
+<div class="custom-field-list-container">
+  <div class="card">
+    <div class="header">
+      <h2>Custom Fields Management</h2>
+      <p-button 
+        label="Create Field" 
+        icon="pi pi-plus" 
+        (onClick)="createField()">
+      </p-button>
+    </div>
+
+    <div class="filter-section">
+      <label for="entityType">Entity Type:</label>
+      <p-select 
+        id="entityType"
+        [options]="entityTypes" 
+        [(ngModel)]="selectedEntityType"
+        (onChange)="onEntityTypeChange()"
+        placeholder="Select Entity Type">
+      </p-select>
+    </div>
+
+    <p-table 
+      [value]="fields" 
+      [loading]="loading"
+      [paginator]="true" 
+      [rows]="10"
+      styleClass="p-datatable-striped">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Field Name</th>
+          <th>Label</th>
+          <th>Type</th>
+          <th>Required</th>
+          <th>Unique</th>
+          <th>Order</th>
+          <th>Active</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-field>
+        <tr>
+          <td>{{ field.fieldName }}</td>
+          <td>{{ field.fieldLabel }}</td>
+          <td>{{ getFieldTypeLabel(field.fieldType) }}</td>
+          <td>
+            <i [class]="field.isRequired ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+          </td>
+          <td>
+            <i [class]="field.isUnique ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+          </td>
+          <td>{{ field.displayOrder }}</td>
+          <td>
+            <i [class]="field.isActive ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+          </td>
+          <td>
+            <p-button 
+              icon="pi pi-pencil" 
+              severity="secondary"
+              [text]="true"
+              (onClick)="editField(field)"
+              pTooltip="Edit">
+            </p-button>
+            <p-button 
+              icon="pi pi-trash" 
+              severity="danger"
+              [text]="true"
+              (onClick)="deleteField(field)"
+              pTooltip="Delete">
+            </p-button>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="8">No custom fields found for this entity type.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Field Dialog -->
+  <p-dialog 
+    [(visible)]="displayDialog" 
+    [header]="selectedField?.id ? 'Edit Custom Field' : 'Create Custom Field'"
+    [modal]="true"
+    [style]="{width: '600px'}"
+    (onHide)="selectedField = undefined">
+    <div *ngIf="selectedField" class="field-form">
+      <div class="form-group">
+        <label for="fieldName">Field Name *</label>
+        <input 
+          pInputText 
+          id="fieldName"
+          [(ngModel)]="selectedField.fieldName"
+          placeholder="e.g., custom_field_1"
+          [disabled]="!!selectedField.id" />
+        <small>Internal field name (cannot be changed after creation)</small>
+      </div>
+
+      <div class="form-group">
+        <label for="fieldLabel">Field Label *</label>
+        <input 
+          pInputText 
+          id="fieldLabel"
+          [(ngModel)]="selectedField.fieldLabel"
+          placeholder="e.g., Custom Field 1" />
+      </div>
+
+      <div class="form-group">
+        <label for="fieldType">Field Type *</label>
+        <p-select 
+          id="fieldType"
+          [options]="fieldTypes" 
+          [(ngModel)]="selectedField.fieldType"
+          placeholder="Select Field Type">
+        </p-select>
+      </div>
+
+      <div class="form-group">
+        <label for="fieldHelpText">Help Text</label>
+        <textarea 
+          pInputTextarea 
+          id="fieldHelpText"
+          [(ngModel)]="selectedField.fieldHelpText"
+          rows="3"
+          placeholder="Help text to display to users">
+        </textarea>
+      </div>
+
+      <div class="form-group" *ngIf="selectedField.fieldType === 'DROPDOWN' || selectedField.fieldType === 'MULTISELECT'">
+        <label for="options">Options (JSON Array) *</label>
+        <textarea 
+          pInputTextarea 
+          id="options"
+          [(ngModel)]="selectedField.options"
+          rows="3"
+          placeholder='["Option 1", "Option 2", "Option 3"]'>
+        </textarea>
+        <small>Enter options as a JSON array</small>
+      </div>
+
+      <div class="form-group">
+        <label for="defaultValue">Default Value</label>
+        <input 
+          pInputText 
+          id="defaultValue"
+          [(ngModel)]="selectedField.defaultValue"
+          placeholder="Default value for this field" />
+      </div>
+
+      <div class="form-group">
+        <label for="displayOrder">Display Order</label>
+        <p-inputNumber 
+          id="displayOrder"
+          [(ngModel)]="selectedField.displayOrder"
+          [min]="0">
+        </p-inputNumber>
+      </div>
+
+      <div class="checkbox-group">
+        <p-checkbox 
+          [(ngModel)]="selectedField!.isRequired"
+          label="Required"
+          binary="true">
+        </p-checkbox>
+        <p-checkbox 
+          [(ngModel)]="selectedField!.isUnique"
+          label="Unique"
+          binary="true">
+        </p-checkbox>
+        <p-checkbox 
+          [(ngModel)]="selectedField!.isActive"
+          label="Active"
+          binary="true">
+        </p-checkbox>
+        <p-checkbox 
+          [(ngModel)]="selectedField!.isSearchable"
+          label="Searchable"
+          binary="true">
+        </p-checkbox>
+        <p-checkbox 
+          [(ngModel)]="selectedField!.isAuditable"
+          label="Auditable"
+          binary="true">
+        </p-checkbox>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="displayDialog = false">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="saveField()">
+      </p-button>
+    </ng-template>
+  </p-dialog>
+</div>
+
+

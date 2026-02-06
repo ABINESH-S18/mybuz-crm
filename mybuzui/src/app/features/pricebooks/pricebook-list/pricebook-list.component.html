@@ -1,0 +1,128 @@
+<div class="pricebook-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Price Books</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input 
+                type="text" 
+                pInputText 
+                placeholder="Search price books..." 
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select 
+              [options]="statusOptions" 
+              [(ngModel)]="selectedStatus"
+              placeholder="Filter by Status"
+              (onChange)="onStatusFilter()"
+              [showClear]="true"
+            ></p-select>
+            <p-button 
+              label="New Price Book" 
+              icon="pi pi-plus" 
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading price books...</p>
+      } @else {
+        <p-table 
+          [value]="priceBooks" 
+          [paginator]="true" 
+          [rows]="10" 
+          [rowsPerPageOptions]="[10, 20, 50]"
+          [sortMode]="'multiple'"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th pSortableColumn="name">Name <p-sortIcon field="name"></p-sortIcon></th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Default</th>
+              <th>Account</th>
+              <th>Territory</th>
+              <th>Valid From</th>
+              <th>Valid To</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-priceBook>
+            <tr>
+              <td>
+                <a [routerLink]="['/pricebooks', priceBook.id]" class="pricebook-link">
+                  <strong>{{ priceBook.name }}</strong>
+                </a>
+              </td>
+              <td>{{ priceBook.description || '-' }}</td>
+              <td>
+                <p-tag [value]="priceBook.status || 'Active'" [severity]="getStatusSeverity(priceBook.status)"></p-tag>
+              </td>
+              <td>
+                @if (priceBook.isDefault) {
+                  <i class="pi pi-check-circle text-green-500"></i>
+                } @else {
+                  <span class="text-muted">-</span>
+                }
+              </td>
+              <td>{{ priceBook.accountName || priceBook.accountId || '-' }}</td>
+              <td>{{ priceBook.territoryName || priceBook.territoryId || '-' }}</td>
+              <td>{{ priceBook.validFrom ? (priceBook.validFrom | date:'shortDate') : '-' }}</td>
+              <td>{{ priceBook.validTo ? (priceBook.validTo | date:'shortDate') : '-' }}</td>
+              <td>
+                <p-button 
+                  icon="pi pi-pencil" 
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editPriceBook(priceBook)"
+                  pTooltip="Edit"
+                ></p-button>
+                <p-button 
+                  icon="pi pi-trash" 
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="confirmDelete(priceBook)"
+                  pTooltip="Delete"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="9" class="text-center">No price books found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog 
+    [(visible)]="showCreateDialog" 
+    [header]="selectedPriceBook ? 'Edit Price Book' : 'Create Price Book'"
+    [modal]="true"
+    [style]="{width: '90vw', maxWidth: '800px'}"
+    [maximizable]="true"
+    (onHide)="resetForm()"
+  >
+    <app-pricebook-form
+      [priceBook]="selectedPriceBook"
+      (saved)="onPriceBookSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-pricebook-form>
+  </p-dialog>
+</div>
+
+

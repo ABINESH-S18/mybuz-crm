@@ -1,0 +1,115 @@
+<div class="quote-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Quotes</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search quotes..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select
+              [options]="statusOptions"
+              [(ngModel)]="selectedStatus"
+              placeholder="Filter by Status"
+              (onChange)="onStatusFilter()"
+              [showClear]="true"
+            ></p-select>
+            <p-button
+              label="New Quote"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading quotes...</p>
+      } @else {
+        <p-table
+          [value]="quotes"
+          [paginator]="true"
+          [rows]="10"
+          [rowsPerPageOptions]="[10, 20, 50]"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Quote Number</th>
+              <th>Subject</th>
+              <th>Account</th>
+              <th>Quote Date</th>
+              <th>Expiration Date</th>
+              <th>Total Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-quote>
+            <tr>
+              <td>
+                <a [routerLink]="['/quotes', quote.id]" class="quote-link">
+                  {{ quote.quoteNumber }}
+                </a>
+              </td>
+              <td>{{ quote.subject || '-' }}</td>
+              <td>{{ quote.accountId ? 'Account' : '-' }}</td>
+              <td>{{ quote.quoteDate | date:'shortDate' }}</td>
+              <td>{{ quote.expirationDate ? (quote.expirationDate | date:'shortDate') : '-' }}</td>
+              <td>$ {{ quote.totalAmount?.toLocaleString() || '0' }}</td>
+              <td>
+                <p-tag [value]="quote.status || 'Draft'" [severity]="getStatusSeverity(quote.status)"></p-tag>
+              </td>
+              <td>
+                <p-button
+                  icon="pi pi-pencil"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editQuote(quote)"
+                  pTooltip="Edit"
+                ></p-button>
+                <p-button
+                  icon="pi pi-trash"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="confirmDelete(quote)"
+                  pTooltip="Delete"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="8" class="text-center">No quotes found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="selectedQuote ? 'Edit Quote' : 'Create Quote'"
+    [modal]="true"
+    [style]="{width: '700px'}"
+    (onHide)="resetForm()"
+  >
+    <app-quote-form
+      [quote]="selectedQuote"
+      (saved)="onQuoteSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-quote-form>
+  </p-dialog>
+</div>

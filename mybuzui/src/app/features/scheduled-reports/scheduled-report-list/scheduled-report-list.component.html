@@ -1,0 +1,258 @@
+<div class="scheduled-report-list-container">
+  <div class="card">
+    <div class="header">
+      <h2>Scheduled Reports</h2>
+      <p-button 
+        label="Create Schedule" 
+        icon="pi pi-plus" 
+        (onClick)="createSchedule()">
+      </p-button>
+    </div>
+
+    <p-table 
+      [value]="scheduledReports" 
+      [loading]="loading"
+      [paginator]="true" 
+      [rows]="10">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Schedule Name</th>
+          <th>Report</th>
+          <th>Frequency</th>
+          <th>Next Execution</th>
+          <th>Recipients</th>
+          <th>Status</th>
+          <th>Executions</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-schedule>
+        <tr>
+          <td>{{ schedule.scheduleName }}</td>
+          <td>{{ schedule.reportId }}</td>
+          <td>{{ getFrequencyLabel(schedule.frequency) }}</td>
+          <td>{{ schedule.nextExecutionAt ? (schedule.nextExecutionAt | date:'short') : '-' }}</td>
+          <td>{{ schedule.recipientEmails?.length || 0 }} recipients</td>
+          <td>
+            <span [class]="schedule.isActive ? 'badge-success' : 'badge-danger'">
+              {{ schedule.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td>
+            <span>{{ schedule.executionCount || 0 }}</span>
+            <span *ngIf="schedule.failureCount && schedule.failureCount > 0" class="text-danger">
+              ({{ schedule.failureCount }} failed)
+            </span>
+          </td>
+          <td>
+            <p-button 
+              [icon]="schedule.isActive ? 'pi pi-pause' : 'pi pi-play'"
+              [severity]="schedule.isActive ? 'secondary' : 'success'"
+              [text]="true"
+              (onClick)="toggleActive(schedule)"
+              [pTooltip]="schedule.isActive ? 'Pause' : 'Activate'">
+            </p-button>
+            <p-button 
+              icon="pi pi-pencil" 
+              severity="secondary"
+              [text]="true"
+              (onClick)="editSchedule(schedule)"
+              pTooltip="Edit">
+            </p-button>
+            <p-button 
+              icon="pi pi-trash" 
+              severity="danger"
+              [text]="true"
+              (onClick)="deleteSchedule(schedule)"
+              pTooltip="Delete">
+            </p-button>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="8">No scheduled reports found. Create your first schedule!</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Schedule Dialog -->
+  <p-dialog 
+    [(visible)]="displayDialog" 
+    [header]="selectedSchedule?.id ? 'Edit Schedule' : 'Create Schedule'"
+    [modal]="true"
+    [style]="{width: '700px'}"
+    (onHide)="selectedSchedule = undefined">
+    <div *ngIf="selectedSchedule" class="schedule-form">
+      <div class="form-group">
+        <label for="scheduleName">Schedule Name *</label>
+        <input 
+          pInputText 
+          id="scheduleName"
+          [(ngModel)]="selectedSchedule.scheduleName"
+          placeholder="Schedule name" />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea 
+          pInputTextarea 
+          id="description"
+          [(ngModel)]="selectedSchedule.description"
+          rows="2"
+          placeholder="Schedule description">
+        </textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="reportId">Report *</label>
+        <p-select 
+          id="reportId"
+          [options]="reports" 
+          [(ngModel)]="selectedSchedule.reportId"
+          optionLabel="reportName"
+          optionValue="id"
+          placeholder="Select Report">
+        </p-select>
+      </div>
+
+      <div class="form-group">
+        <label for="frequency">Frequency *</label>
+        <p-select 
+          id="frequency"
+          [options]="frequencyOptions" 
+          optionLabel="label"
+          optionValue="value"
+          [(ngModel)]="selectedSchedule.frequency"
+          placeholder="Select Frequency">
+        </p-select>
+      </div>
+
+      <div class="form-group" *ngIf="selectedSchedule.frequency !== 'CUSTOM'">
+        <label for="scheduleTime">Schedule Time *</label>
+        <p-datepicker 
+          id="scheduleTime"
+          [(ngModel)]="selectedSchedule.scheduleTime"
+          [timeOnly]="true"
+          [showTime]="true"
+          [hourFormat]="'24'"
+          placeholder="HH:mm">
+        </p-datepicker>
+      </div>
+
+      <div class="form-group" *ngIf="selectedSchedule.frequency === 'WEEKLY'">
+        <label for="scheduleDay">Day of Week</label>
+        <p-select 
+          id="scheduleDay"
+          [options]="daysOfWeek" 
+          [(ngModel)]="selectedSchedule.scheduleDay"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Select Day">
+        </p-select>
+      </div>
+
+      <div class="form-group" *ngIf="selectedSchedule.frequency === 'MONTHLY'">
+        <label for="scheduleDay">Day of Month</label>
+        <p-select 
+          id="scheduleDay"
+          [options]="daysOfMonth" 
+          [(ngModel)]="selectedSchedule.scheduleDay"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Select Day">
+        </p-select>
+      </div>
+
+      <div class="form-group" *ngIf="selectedSchedule.frequency === 'CUSTOM'">
+        <label for="cronExpression">Cron Expression *</label>
+        <input 
+          pInputText 
+          id="cronExpression"
+          [(ngModel)]="selectedSchedule.cronExpression"
+          placeholder="0 0 9 * * ?" />
+        <small>Enter a valid cron expression (e.g., "0 0 9 * * ?" for daily at 9 AM)</small>
+      </div>
+
+      <div class="form-group">
+        <label for="deliveryFormat">Delivery Format *</label>
+        <p-select 
+          id="deliveryFormat"
+          [options]="deliveryFormatOptions" 
+          optionLabel="label"
+          optionValue="value"
+          [(ngModel)]="selectedSchedule.deliveryFormat"
+          placeholder="Select Format">
+        </p-select>
+      </div>
+
+      <div class="form-group">
+        <label>Recipient Emails *</label>
+        <div *ngFor="let email of selectedSchedule.recipientEmails; let i = index" class="email-input-group">
+          <input 
+            pInputText 
+            [(ngModel)]="selectedSchedule.recipientEmails[i]"
+            placeholder="email@example.com" />
+          <p-button 
+            icon="pi pi-times" 
+            severity="danger"
+            [text]="true"
+            (onClick)="removeRecipientEmail(i)">
+          </p-button>
+        </div>
+        <p-button 
+          label="Add Email" 
+          icon="pi pi-plus"
+          severity="secondary"
+          [text]="true"
+          (onClick)="addRecipientEmail()">
+        </p-button>
+      </div>
+
+      <div class="form-group">
+        <label for="emailSubject">Email Subject</label>
+        <input 
+          pInputText 
+          id="emailSubject"
+          [(ngModel)]="selectedSchedule.emailSubject"
+          placeholder="Scheduled Report: {{ selectedSchedule.scheduleName }}" />
+      </div>
+
+      <div class="form-group">
+        <label for="emailBody">Email Body</label>
+        <textarea 
+          pInputTextarea 
+          id="emailBody"
+          [(ngModel)]="selectedSchedule.emailBody"
+          rows="4"
+          placeholder="Please find the attached scheduled report.">
+        </textarea>
+      </div>
+
+      <div class="checkbox-group">
+        <p-checkbox 
+          [(ngModel)]="selectedSchedule.isActive"
+          label="Active"
+          binary="true">
+        </p-checkbox>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="displayDialog = false">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="saveSchedule()">
+      </p-button>
+    </ng-template>
+  </p-dialog>
+</div>
+
+

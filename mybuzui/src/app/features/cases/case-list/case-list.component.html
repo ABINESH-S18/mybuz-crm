@@ -1,0 +1,129 @@
+<div class="case-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Support Cases</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search cases..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select
+              [options]="statusOptions"
+              [(ngModel)]="selectedStatus"
+              placeholder="Filter by Status"
+              (onChange)="onStatusFilter()"
+            ></p-select>
+            <p-select
+              [options]="priorityOptions"
+              [(ngModel)]="selectedPriority"
+              placeholder="Filter by Priority"
+              (onChange)="onPriorityFilter()"
+            ></p-select>
+            <p-select
+              [options]="typeOptions"
+              [(ngModel)]="selectedType"
+              placeholder="Filter by Type"
+              (onChange)="onTypeFilter()"
+            ></p-select>
+            <p-button
+              label="New Case"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading cases...</p>
+      } @else {
+        <p-table
+          [value]="cases"
+          [paginator]="true"
+          [rows]="10"
+          [rowsPerPageOptions]="[10, 20, 50]"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Case Number</th>
+              <th>Subject</th>
+              <th>Status</th>
+              <th>Priority</th>
+              <th>Type</th>
+              <th>Account</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-case>
+            <tr>
+              <td>
+                <a [routerLink]="['/cases', case.id]" class="case-link">
+                  {{ case.caseNumber }}
+                </a>
+              </td>
+              <td>{{ case.subject }}</td>
+              <td>
+                <p-tag [value]="case.status || 'New'" [severity]="getStatusSeverity(case.status)"></p-tag>
+              </td>
+              <td>
+                <p-tag [value]="case.priority || 'P3'" [severity]="getPrioritySeverity(case.priority)"></p-tag>
+              </td>
+              <td>{{ case.type || '-' }}</td>
+              <td>{{ case.accountId ? 'Linked' : '-' }}</td>
+              <td>{{ case.createdAt ? (case.createdAt | date:'short') : '-' }}</td>
+              <td>
+                <p-button
+                  icon="pi pi-pencil"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="info"
+                  (onClick)="editCase(case)"
+                  pTooltip="Edit"
+                ></p-button>
+                <p-button
+                  icon="pi pi-trash"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  (onClick)="confirmDelete(case)"
+                  pTooltip="Delete"
+                ></p-button>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="8" class="text-center">No cases found</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="selectedCase ? 'Edit Case' : 'Create Case'"
+    [modal]="true"
+    [style]="{width: '700px'}"
+    (onHide)="resetForm()"
+  >
+    <app-case-form
+      [case]="selectedCase"
+      (saved)="onCaseSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-case-form>
+  </p-dialog>
+</div>

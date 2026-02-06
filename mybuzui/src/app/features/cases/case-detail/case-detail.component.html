@@ -1,0 +1,109 @@
+<div class="case-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+      <p>Loading case...</p>
+    } @else if (caseItem) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <div>
+              <h2>{{ caseItem.caseNumber }}</h2>
+              <h3>{{ caseItem.subject }}</h3>
+              <div class="case-meta">
+                <p-tag [value]="caseItem.status || 'New'" [severity]="getStatusSeverity(caseItem.status)"></p-tag>
+                <p-tag [value]="caseItem.priority || 'P3'" [severity]="getPrioritySeverity(caseItem.priority)"></p-tag>
+                @if (caseItem.type) {
+                  <p-tag [value]="caseItem.type" severity="info"></p-tag>
+                }
+              </div>
+            </div>
+            <div class="header-actions">
+              <p-button 
+                label="Edit" 
+                icon="pi pi-pencil"
+                (onClick)="editCase()"
+              ></p-button>
+              <p-button 
+                label="Back" 
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                routerLink="/cases"
+              ></p-button>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-tabs>
+          <p-tabpanel header="Overview">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Case Number</label>
+                <p class="case-number">{{ caseItem.caseNumber }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Status</label>
+                <p-tag [value]="caseItem.status || 'New'" [severity]="getStatusSeverity(caseItem.status)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Priority</label>
+                <p-tag [value]="caseItem.priority || 'P3'" [severity]="getPrioritySeverity(caseItem.priority)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Type</label>
+                <p>{{ caseItem.type || '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Account</label>
+                <p>{{ caseItem.accountId ? 'Linked to Account' : '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Contact</label>
+                <p>{{ caseItem.contactId ? 'Linked to Contact' : '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>First Response Date</label>
+                <p>{{ caseItem.firstResponseDate ? (caseItem.firstResponseDate | date:'short') : '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Resolved Date</label>
+                <p>{{ caseItem.resolvedDate ? (caseItem.resolvedDate | date:'short') : '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Closed Date</label>
+                <p>{{ caseItem.closedDate ? (caseItem.closedDate | date:'short') : '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Created</label>
+                <p>{{ caseItem.createdAt ? (caseItem.createdAt | date:'short') : '-' }}</p>
+              </div>
+              <div class="detail-item full-width">
+                <label>Description</label>
+                <p>{{ caseItem.description || '-' }}</p>
+              </div>
+            </div>
+          </p-tabpanel>
+
+          <p-tabpanel header="Resolution">
+            <div class="detail-section">
+              <h3>Resolution</h3>
+              <p>{{ caseItem.resolution || 'No resolution provided yet.' }}</p>
+            </div>
+          </p-tabpanel>
+
+          <p-tabpanel header="Work Log">
+            <div class="detail-section">
+              <h3>Work Log</h3>
+              <p>{{ caseItem.workLog || 'No work log entries yet.' }}</p>
+            </div>
+          </p-tabpanel>
+        </p-tabs>
+      </p-card>
+    } @else {
+      <p-card>
+        <p>Case not found</p>
+        <p-button label="Back to Cases" routerLink="/cases"></p-button>
+      </p-card>
+    }
+  </div>
+</div>

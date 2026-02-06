@@ -1,0 +1,103 @@
+<div class="reports-container">
+  <p-toast></p-toast>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <h2>Reports & Analytics</h2>
+      </ng-template>
+
+      <p-tabs>
+        <p-tabpanel header="Dashboard">
+          @if (loading) {
+            <p>Loading dashboard statistics...</p>
+          } @else {
+            <div class="stats-grid">
+              <div class="stat-card">
+                <h3>Total Accounts</h3>
+                <p class="stat-value">{{ stats?.totalAccounts || 0 }}</p>
+              </div>
+              <div class="stat-card">
+                <h3>Total Contacts</h3>
+                <p class="stat-value">{{ stats?.totalContacts || 0 }}</p>
+              </div>
+              <div class="stat-card">
+                <h3>Total Leads</h3>
+                <p class="stat-value">{{ stats?.totalLeads || 0 }}</p>
+              </div>
+              <div class="stat-card">
+                <h3>Total Opportunities</h3>
+                <p class="stat-value">{{ stats?.totalOpportunities || 0 }}</p>
+              </div>
+              <div class="stat-card">
+                <h3>Total Cases</h3>
+                <p class="stat-value">{{ stats?.totalCases || 0 }}</p>
+              </div>
+              <div class="stat-card">
+                <h3>Total Activities</h3>
+                <p class="stat-value">{{ stats?.totalActivities || 0 }}</p>
+              </div>
+              <div class="stat-card">
+                <h3>Total Opportunity Value</h3>
+                <p class="stat-value">$ {{ (stats?.totalOpportunityValue || 0) | number:'1.2-2' }}</p>
+              </div>
+              <div class="stat-card">
+                <h3>Won Opportunity Value</h3>
+                <p class="stat-value">$ {{ (stats?.wonOpportunityValue || 0) | number:'1.2-2' }}</p>
+              </div>
+            </div>
+
+            <div class="charts-grid">
+              @if (opportunityStageChartData) {
+                <p-card>
+                  <ng-template pTemplate="header">
+                    <h3>Opportunities by Stage</h3>
+                  </ng-template>
+                  <p-chart type="doughnut" [data]="opportunityStageChartData" [options]="chartOptions"></p-chart>
+                </p-card>
+              }
+
+              @if (caseStatusChartData) {
+                <p-card>
+                  <ng-template pTemplate="header">
+                    <h3>Cases by Status</h3>
+                  </ng-template>
+                  <p-chart type="bar" [data]="caseStatusChartData" [options]="chartOptions"></p-chart>
+                </p-card>
+              }
+
+              @if (activityTypeChartData) {
+                <p-card>
+                  <ng-template pTemplate="header">
+                    <h3>Activities by Type</h3>
+                  </ng-template>
+                  <p-chart type="pie" [data]="activityTypeChartData" [options]="chartOptions"></p-chart>
+                </p-card>
+              }
+
+              @if (revenueChartData) {
+                <p-card>
+                  <ng-template pTemplate="header">
+                    <h3>Revenue by Month</h3>
+                  </ng-template>
+                  <p-chart type="line" [data]="revenueChartData" [options]="chartOptions"></p-chart>
+                </p-card>
+              }
+            </div>
+          }
+        </p-tabpanel>
+
+        <p-tabpanel header="Sales Report">
+          <p>Sales report content will be here</p>
+        </p-tabpanel>
+
+        <p-tabpanel header="Case Report">
+          <p>Case report content will be here</p>
+        </p-tabpanel>
+
+        <p-tabpanel header="Activity Report">
+          <p>Activity report content will be here</p>
+        </p-tabpanel>
+      </p-tabs>
+    </p-card>
+  </div>
+</div>

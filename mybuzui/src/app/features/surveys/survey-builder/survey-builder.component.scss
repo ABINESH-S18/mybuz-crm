@@ -1,0 +1,161 @@
+.survey-builder-container {
+  padding: 1rem;
+
+  .card {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+
+      h2 {
+        margin: 0;
+        color: #333;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+    }
+
+    .loading-state {
+      text-align: center;
+      padding: 3rem;
+      color: #999;
+
+      i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+    }
+
+    .survey-form {
+      .form-section {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #e0e0e0;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        h3 {
+          margin: 0 0 1.5rem 0;
+          color: #333;
+        }
+
+        .section-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 1.5rem;
+
+          h3 {
+            margin: 0;
+          }
+        }
+
+        .form-group {
+          margin-bottom: 1.5rem;
+
+          label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+          }
+
+          input,
+          textarea,
+          p-dropdown,
+          p-calendar {
+            width: 100%;
+          }
+        }
+
+        .form-row {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 1rem;
+        }
+
+        .empty-questions {
+          text-align: center;
+          padding: 2rem;
+          color: #999;
+          background: #f8f9fa;
+          border-radius: 8px;
+        }
+
+        .question-item {
+          background: #f8f9fa;
+          border: 1px solid #e0e0e0;
+          border-radius: 8px;
+          padding: 1rem;
+          margin-bottom: 1rem;
+
+          .question-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+
+            .question-number {
+              font-weight: bold;
+              color: #3498db;
+            }
+
+            .question-text {
+              flex: 1;
+            }
+
+            .question-actions {
+              display: flex;
+              gap: 0.25rem;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .question-form {
+    .form-group {
+      margin-bottom: 1.5rem;
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      input,
+      textarea,
+      p-dropdown {
+        width: 100%;
+      }
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .option-item {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+
+      input {
+        flex: 1;
+      }
+    }
+  }
+}
+

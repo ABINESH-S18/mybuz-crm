@@ -1,0 +1,39 @@
+package com.mybuz.activity.repository;
+
+import com.mybuz.activity.model.MasterTask;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.UUID;
+
+@Repository
+public interface MasterTaskRepository extends JpaRepository<MasterTask, UUID> {
+    
+    List<MasterTask> findByActiveTrue();
+    
+    @Query("SELECT mt FROM MasterTask mt WHERE mt.active = true AND mt.entityType = :entityType")
+    List<MasterTask> findByEntityTypeAndActiveTrue(@Param("entityType") String entityType);
+    
+    @Query("SELECT mt FROM MasterTask mt WHERE mt.active = true AND mt.entityType = :entityType AND mt.triggerAction = :triggerAction")
+    List<MasterTask> findByEntityTypeAndTriggerActionAndActiveTrue(
+        @Param("entityType") String entityType, 
+        @Param("triggerAction") String triggerAction
+    );
+    
+    @Query("SELECT mt FROM MasterTask mt WHERE mt.active = true AND mt.autoAssign = true AND mt.entityType = :entityType AND mt.triggerAction = :triggerAction")
+    List<MasterTask> findAutoAssignableTasks(
+        @Param("entityType") String entityType, 
+        @Param("triggerAction") String triggerAction
+    );
+    
+    List<MasterTask> findByEntityTypeAndActiveTrue(String entityType);
+    
+    @Query("SELECT DISTINCT mt.entityType FROM MasterTask mt WHERE mt.active = true")
+    List<String> findDistinctEntityTypes();
+    
+    @Query("SELECT DISTINCT mt.triggerAction FROM MasterTask mt WHERE mt.active = true AND mt.entityType = :entityType")
+    List<String> findDistinctTriggerActionsByEntityType(@Param("entityType") String entityType);
+}

@@ -1,0 +1,129 @@
+<p-toast></p-toast>
+<form [formGroup]="opportunityForm" (ngSubmit)="onSubmit()">
+  <div class="form-grid">
+    <div class="form-group full-width">
+      <label for="name" class="form-label">Opportunity Name *</label>
+      <input
+        id="name"
+        type="text"
+        pInputText
+        formControlName="name"
+        placeholder="Enter opportunity name"
+      />
+      @if (opportunityForm.get('name')?.invalid && opportunityForm.get('name')?.touched) {
+        <small class="p-error">Opportunity name is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="amount" class="form-label">Amount *</label>
+      <p-inputNumber
+        id="amount"
+        formControlName="amount"
+        mode="decimal"
+        [min]="0"
+        [maxFractionDigits]="2"
+        placeholder="Enter amount"
+        styleClass="w-full"
+      ></p-inputNumber>
+      @if (opportunityForm.get('amount')?.invalid && opportunityForm.get('amount')?.touched) {
+        <small class="p-error">Amount is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="salesStage" class="form-label">Sales Stage *</label>
+      <p-select
+        id="salesStage"
+        formControlName="salesStage"
+        [options]="stageOptions"
+        placeholder="Select sales stage"
+        styleClass="w-full"
+      ></p-select>
+      @if (opportunityForm.get('salesStage')?.invalid && opportunityForm.get('salesStage')?.touched) {
+        <small class="p-error">Sales stage is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="probability" class="form-label">Probability (%)</label>
+      <p-inputNumber
+        id="probability"
+        formControlName="probability"
+        [min]="0"
+        [max]="100"
+        placeholder="Enter probability"
+        styleClass="w-full"
+      ></p-inputNumber>
+    </div>
+
+    <div class="form-group">
+      <label for="dateClosed" class="form-label">Close Date</label>
+      <p-datepicker
+        id="dateClosed"
+        formControlName="dateClosed"
+        dateFormat="yy-mm-dd"
+        styleClass="w-full"
+      ></p-datepicker>
+    </div>
+
+    <div class="form-group">
+      <label for="leadSource" class="form-label">Lead Source</label>
+      <p-select
+        id="leadSource"
+        formControlName="leadSource"
+        [options]="leadSources"
+        placeholder="Select lead source"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="type" class="form-label">Type</label>
+      <p-select
+        id="type"
+        formControlName="type"
+        [options]="typeOptions"
+        placeholder="Select type"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="nextStep" class="form-label">Next Step</label>
+      <input
+        id="nextStep"
+        type="text"
+        pInputText
+        formControlName="nextStep"
+        placeholder="Enter next step"
+      />
+    </div>
+
+    <div class="form-group full-width">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        id="description"
+        pInputTextarea
+        formControlName="description"
+        rows="3"
+        placeholder="Enter description"
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <p-button
+      type="button"
+      label="Cancel"
+      severity="secondary"
+      (onClick)="onCancel()"
+    ></p-button>
+    <p-button
+      type="submit"
+      label="Save"
+      [loading]="loading"
+      [disabled]="opportunityForm.invalid"
+    ></p-button>
+  </div>
+</form>

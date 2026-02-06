@@ -1,0 +1,46 @@
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.p-error {
+  color: #e24c4c;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.template-section {
+  width: 100%;
+}
+
+.template-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.template-controls .w-full {
+  flex: 1;
+}
+
+.variable-inputs {
+  padding: 1rem 0;
+}

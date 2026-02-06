@@ -1,0 +1,88 @@
+package com.mybuz.lead.controller;
+
+import com.mybuz.lead.config.RabbitMQConfig;
+import com.mybuz.lead.event.LeadCreatedEvent;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/diagnostic")
+public class DiagnosticController {
+    
+    @Autowired
+    private RabbitTemplate rabbitTemplate;
+    
+    @GetMapping("/rabbitmq-status")
+    public ResponseEntity<Map<String, Object>> checkRabbitMQStatus() {
+        Map<String, Object> status = new HashMap<>();
+        
+        try {
+            // Test connection
+            rabbitTemplate.getConnectionFactory().createConnection().close();
+            status.put("connection", "OK");
+            
+            // Test exchange exists
+            status.put("exchange", RabbitMQConfig.EXCHANGE_NAME);
+            status.put("routingKey", RabbitMQConfig.ROUTING_KEY);
+            
+        } catch (Exception e) {
+            status.put("connection", "FAILED - " + e.getMessage());
+        }
+        
+        return ResponseEntity.ok(status);
+    }
+    
+    @PostMapping("/test-event")
+    public ResponseEntity<String> sendTestEvent() {
+        try {
+            LeadCreatedEvent testEvent = new LeadCreatedEvent(
+                "test-lead-id-123",
+                "Test",
+                "User",
+                "test@example.com",
+                "+1234567890",
+                "New",
+                "Manual Test",
+                "test-user-id",
+                LocalDateTime.now()
+            );
+            
+            rabbitTemplate.convertAndSend(
+                RabbitMQConfig.EXCHANGE_NAME, 
+                RabbitMQConfig.ROUTING_KEY, 
+                testEvent
+            );
+            
+            return ResponseEntity.ok("Test event sent successfully");
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError()
+                .body("Failed to send test event: " + e.getMessage());
+        }
+    }
+    
+    @PostMapping("/test-simple-message")
+    public ResponseEntity<String> sendSimpleMessage() {
+        try {
+            Map<String, String> simpleMessage = new HashMap<>();
+            simpleMessage.put("test", "message");
+            simpleMessage.put("timestamp", LocalDateTime.now().toString());
+            
+            rabbitTemplate.convertAndSend(
+                RabbitMQConfig.EXCHANGE_NAME, 
+                RabbitMQConfig.ROUTING_KEY, 
+                simpleMessage
+            );
+            
+            return ResponseEntity.ok("Simple test message sent successfully");
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError()
+                .body("Failed to send simple message: " + e.getMessage());
+        }
+    }
+}

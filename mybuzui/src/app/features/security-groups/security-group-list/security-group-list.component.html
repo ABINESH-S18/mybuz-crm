@@ -1,0 +1,312 @@
+<div class="security-groups-container">
+  <div class="card">
+    <div class="header">
+      <h2>Security Groups & ACL</h2>
+      <p-button 
+        label="Create Security Group" 
+        icon="pi pi-plus" 
+        (onClick)="createGroup()">
+      </p-button>
+    </div>
+
+    <p-table 
+      [value]="securityGroups" 
+      [loading]="loading"
+      [paginator]="true" 
+      [rows]="10">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Group Name</th>
+          <th>Description</th>
+          <th>Users</th>
+          <th>System</th>
+          <th>Active</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-group>
+        <tr>
+          <td>
+            <strong>{{ group.groupName }}</strong>
+            <span *ngIf="group.isSystem" class="badge-system">System</span>
+          </td>
+          <td>{{ group.description || '-' }}</td>
+          <td>{{ group.userCount || 0 }}</td>
+          <td>
+            <i [class]="group.isSystem ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+          </td>
+          <td>
+            <i [class]="group.isActive ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+          </td>
+          <td>
+            <p-button 
+              icon="pi pi-shield" 
+              severity="info"
+              [text]="true"
+              (onClick)="openRulesDialog(group)"
+              pTooltip="Manage ACL Rules">
+            </p-button>
+            <p-button 
+              icon="pi pi-users" 
+              severity="secondary"
+              [text]="true"
+              (onClick)="openUsersDialog(group)"
+              pTooltip="Manage Users">
+            </p-button>
+            <p-button 
+              icon="pi pi-pencil" 
+              severity="secondary"
+              [text]="true"
+              (onClick)="editGroup(group)"
+              pTooltip="Edit"
+              [disabled]="group.isSystem">
+            </p-button>
+            <p-button 
+              icon="pi pi-trash" 
+              severity="danger"
+              [text]="true"
+              (onClick)="deleteGroup(group)"
+              pTooltip="Delete"
+              [disabled]="group.isSystem">
+            </p-button>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6">No security groups found. Create your first security group!</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Security Group Dialog -->
+  <p-dialog 
+    [(visible)]="displayGroupDialog" 
+    [header]="selectedGroup?.id ? 'Edit Security Group' : 'Create Security Group'"
+    [modal]="true"
+    [style]="{width: '600px'}"
+    (onHide)="selectedGroup = undefined; aclRules = []">
+    <div *ngIf="selectedGroup" class="group-form">
+      <div class="form-group">
+        <label for="groupName">Group Name *</label>
+        <input 
+          pInputText 
+          id="groupName"
+          [(ngModel)]="selectedGroup.groupName"
+          placeholder="Security group name"
+          [disabled]="!!selectedGroup?.isSystem" />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea 
+          pInputTextarea 
+          id="description"
+          [(ngModel)]="selectedGroup.description"
+          rows="3"
+          placeholder="Description">
+        </textarea>
+      </div>
+
+      <div class="checkbox-group">
+        <p-checkbox 
+          [(ngModel)]="selectedGroup.isActive"
+          label="Active"
+          binary="true"
+          [disabled]="selectedGroup ? selectedGroup.isSystem === true : false">
+        </p-checkbox>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        severity="secondary"
+        (onClick)="displayGroupDialog = false">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="saveGroup()">
+      </p-button>
+    </ng-template>
+  </p-dialog>
+
+  <!-- ACL Rules Dialog -->
+  <p-dialog 
+    [(visible)]="displayRuleDialog" 
+    header="ACL Rules"
+    [modal]="true"
+    [style]="{width: '900px'}"
+    (onHide)="selectedGroup = undefined; aclRules = []; selectedRule = undefined">
+    <div *ngIf="selectedGroup" class="rules-section">
+      <div class="rules-header">
+        <h3>ACL Rules for {{ selectedGroup.groupName }}</h3>
+        <p-button 
+          label="Add Rule" 
+          icon="pi pi-plus"
+          (onClick)="createRule()">
+        </p-button>
+      </div>
+
+      <p-table [value]="aclRules" [paginator]="false">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Entity Type</th>
+            <th>Resource Type</th>
+            <th>Access Level</th>
+            <th>Priority</th>
+            <th>Active</th>
+            <th>Actions</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rule>
+          <tr>
+            <td>{{ rule.entityType }}</td>
+            <td>{{ rule.resourceType }}</td>
+            <td>{{ getAccessLevelLabel(rule.accessLevel) }}</td>
+            <td>{{ rule.priority }}</td>
+            <td>
+              <i [class]="rule.isActive ? 'pi pi-check text-green-500' : 'pi pi-times text-red-500'"></i>
+            </td>
+            <td>
+              <p-button 
+                icon="pi pi-pencil" 
+                severity="secondary"
+                [text]="true"
+                (onClick)="editRule(rule)"
+                pTooltip="Edit">
+              </p-button>
+              <p-button 
+                icon="pi pi-trash" 
+                severity="danger"
+                [text]="true"
+                (onClick)="deleteRule(rule)"
+                pTooltip="Delete">
+              </p-button>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="6">No ACL rules configured.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <!-- Rule Form Dialog -->
+    <p-dialog 
+      [(visible)]="displayRuleDialog" 
+      [header]="selectedRule?.id ? 'Edit ACL Rule' : 'Create ACL Rule'"
+      [modal]="true"
+      [style]="{width: '700px'}"
+      (onHide)="selectedRule = undefined; displayRuleDialog = false">
+      <div *ngIf="selectedRule" class="rule-form">
+        <div class="form-group">
+          <label for="entityType">Entity Type *</label>
+          <p-select 
+            id="entityType"
+            [options]="entityTypeOptions" 
+            optionLabel="label"
+            optionValue="value"
+            [(ngModel)]="selectedRule.entityType"
+            placeholder="Select Entity Type">
+          </p-select>
+        </div>
+
+        <div class="form-group">
+          <label for="entityId">Entity ID (optional)</label>
+          <input 
+            pInputText 
+            id="entityId"
+            [(ngModel)]="selectedRule.entityId"
+            placeholder="Leave empty for all entities" />
+        </div>
+
+        <div class="form-group">
+          <label for="resourceType">Resource Type *</label>
+          <p-select 
+            id="resourceType"
+            [options]="resourceTypeOptions" 
+            optionLabel="label"
+            optionValue="value"
+            [(ngModel)]="selectedRule.resourceType"
+            placeholder="Select Resource Type">
+          </p-select>
+        </div>
+
+        <div class="form-group">
+          <label for="resourceId">Resource ID (optional)</label>
+          <input 
+            pInputText 
+            id="resourceId"
+            [(ngModel)]="selectedRule.resourceId"
+            placeholder="Leave empty for all resources" />
+        </div>
+
+        <div class="form-group">
+          <label for="accessLevel">Access Level *</label>
+          <p-select 
+            id="accessLevel"
+            [options]="accessLevelOptions" 
+            optionLabel="label"
+            optionValue="value"
+            [(ngModel)]="selectedRule.accessLevel"
+            placeholder="Select Access Level">
+          </p-select>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Priority</label>
+          <p-inputNumber 
+            id="priority"
+            [(ngModel)]="selectedRule.priority"
+            [min]="0"
+            [showButtons]="true">
+          </p-inputNumber>
+          <small>Higher priority rules are evaluated first</small>
+        </div>
+
+        <div class="checkbox-group">
+          <p-checkbox 
+            [(ngModel)]="selectedRule.isActive"
+            label="Active"
+            binary="true">
+          </p-checkbox>
+        </div>
+      </div>
+
+      <ng-template pTemplate="footer">
+        <p-button 
+          label="Cancel" 
+          icon="pi pi-times" 
+          severity="secondary"
+          (onClick)="selectedRule = undefined">
+        </p-button>
+        <p-button 
+          label="Save" 
+          icon="pi pi-check" 
+          (onClick)="saveRule()">
+        </p-button>
+      </ng-template>
+    </p-dialog>
+  </p-dialog>
+
+  <!-- Users Dialog -->
+  <p-dialog 
+    [(visible)]="displayUsersDialog" 
+    [header]="'Manage Users - ' + (selectedGroupForUsers?.groupName || '')"
+    [modal]="true"
+    [style]="{width: '700px'}"
+    (onHide)="selectedGroupForUsers = undefined">
+    <div *ngIf="selectedGroupForUsers">
+      <p>User management for security groups will be implemented here.</p>
+      <p>This will allow adding/removing users from security groups.</p>
+    </div>
+  </p-dialog>
+</div>
+
+

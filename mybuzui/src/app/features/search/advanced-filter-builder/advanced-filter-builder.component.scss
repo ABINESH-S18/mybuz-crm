@@ -1,0 +1,58 @@
+.advanced-filter-builder {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  .filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    h3 {
+      margin: 0;
+      color: #333;
+    }
+  }
+
+  .filters-list {
+    .filter-row {
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 4px;
+
+      .filter-controls {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-end;
+        flex-wrap: wrap;
+
+        .control-group {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+
+          label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #666;
+          }
+        }
+
+        .between-values {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+
+          span {
+            color: #666;
+            font-size: 0.875rem;
+          }
+        }
+      }
+    }
+  }
+}
+

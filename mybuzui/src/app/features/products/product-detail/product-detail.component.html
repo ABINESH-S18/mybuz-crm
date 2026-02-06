@@ -1,0 +1,117 @@
+<div class="product-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+    <p>Loading product...</p>
+    } @else if (product) {
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <div>
+            <h2>{{ product.name }}</h2>
+            <div class="product-meta">
+              <p-tag [value]="product.status || 'Active'" [severity]="product.status | statusSeverity"></p-tag>
+              <p-tag [value]="product.type || 'Product'" severity="info"></p-tag>
+              @if (product | lowStock) {
+              <p-tag value="Low Stock" severity="warn"></p-tag>
+              }
+            </div>
+          </div>
+          <div class="header-actions">
+            <p-button label="Edit" icon="pi pi-pencil" (onClick)="editProduct()"></p-button>
+            <p-button label="Back" icon="pi pi-arrow-left" severity="secondary" routerLink="/products"></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      <p-tabs>
+        <p-tabpanel header="Overview">
+          <div class="detail-grid">
+            <div class="detail-item">
+              <label>Product Code</label>
+              <p>{{ product.productCode || '-' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>Category</label>
+              <p>{{ product.category || '-' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>Type</label>
+              <p-tag [value]="product.type || 'Product'" severity="info"></p-tag>
+            </div>
+            <div class="detail-item">
+              <label>Status</label>
+              <p-tag [value]="product.status || 'Active'" [severity]="product.status | statusSeverity"></p-tag>
+            </div>
+            <div class="detail-item">
+              <label>Unit Price</label>
+              <p class="price-large">${{ product.unitPrice?.toLocaleString() || '0' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>Cost Price</label>
+              <p>${{ product.costPrice?.toLocaleString() || '-' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>Quantity in Stock</label>
+              <p [class.low-stock-text]="product | lowStock">
+                {{ product.quantityInStock || 0 }}
+              </p>
+            </div>
+            <div class="detail-item">
+              <label>Reorder Level</label>
+              <p>{{ product.reorderLevel || '-' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>Taxable</label>
+              <p>{{ product.taxable ? 'Yes' : 'No' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>Tax Rate</label>
+              <p>{{ product.taxRate ? product.taxRate + '%' : '-' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>Manufacturer</label>
+              <p>{{ product.manufacturer || '-' }}</p>
+            </div>
+            <div class="detail-item">
+              <label>Vendor</label>
+              <p>{{ product.vendor || '-' }}</p>
+            </div>
+            @if (product.weight) {
+            <div class="detail-item">
+              <label>Weight</label>
+              <p>{{ product.weight }} {{ product.weightUnit || '' }}</p>
+            </div>
+            }
+            <div class="detail-item full-width">
+              <label>Description</label>
+              <p>{{ product.description || '-' }}</p>
+            </div>
+          </div>
+        </p-tabpanel>
+
+        <p-tabpanel header="Variants">
+          <ng-template pTemplate="content">
+            @if (product.id) {
+            <app-product-variants [productId]="product.id"></app-product-variants>
+            }
+          </ng-template>
+        </p-tabpanel>
+
+        <p-tabpanel header="Inventory">
+          <ng-template pTemplate="content">
+            @if (product.id) {
+            <app-product-inventory [productId]="product.id"></app-product-inventory>
+            }
+          </ng-template>
+        </p-tabpanel>
+      </p-tabs>
+    </p-card>
+    } @else {
+    <p-card>
+      <p>Product not found</p>
+      <p-button label="Back to Products" routerLink="/products"></p-button>
+    </p-card>
+    }
+  </div>
+</div>

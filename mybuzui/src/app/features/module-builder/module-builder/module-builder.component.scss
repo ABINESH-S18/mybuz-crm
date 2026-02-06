@@ -1,0 +1,182 @@
+.module-builder-container {
+  padding: 1rem;
+
+  .card {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+
+      h2 {
+        margin: 0;
+        color: #333;
+      }
+    }
+
+    .loading-state,
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #999;
+
+      i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    code {
+      background: #f0f0f0;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.875rem;
+    }
+  }
+
+  .module-editor {
+    .form-section {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #e0e0e0;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      h4 {
+        margin: 0 0 1rem 0;
+        color: #333;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+
+        h4 {
+          margin: 0;
+        }
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+
+        label {
+          display: block;
+          margin-bottom: 0.5rem;
+          font-weight: 500;
+        }
+
+        input,
+        textarea,
+        p-dropdown {
+          width: 100%;
+        }
+
+        small {
+          color: #666;
+          font-size: 0.875rem;
+        }
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .empty-fields {
+        text-align: center;
+        padding: 2rem;
+        color: #999;
+        background: #f8f9fa;
+        border-radius: 8px;
+      }
+
+      .fields-list {
+        .field-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1rem;
+          background: #f8f9fa;
+          border: 1px solid #e0e0e0;
+          border-radius: 8px;
+          margin-bottom: 0.5rem;
+
+          .field-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+
+            .field-label {
+              font-weight: 500;
+            }
+
+            .field-type {
+              color: #666;
+              font-size: 0.875rem;
+            }
+
+            .required-badge {
+              padding: 0.25rem 0.5rem;
+              background: #ff9800;
+              color: white;
+              border-radius: 12px;
+              font-size: 0.75rem;
+            }
+          }
+
+          .field-actions {
+            display: flex;
+            gap: 0.25rem;
+          }
+        }
+      }
+    }
+  }
+
+  .field-editor {
+    .form-group {
+      margin-bottom: 1.5rem;
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      input,
+      textarea,
+      p-dropdown {
+        width: 100%;
+      }
+
+      small {
+        color: #666;
+        font-size: 0.875rem;
+      }
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+  }
+}
+

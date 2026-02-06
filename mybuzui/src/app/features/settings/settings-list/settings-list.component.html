@@ -1,0 +1,123 @@
+<div class="settings-list-container">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="container">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Settings</h2>
+          <div class="header-actions">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="Search settings..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearch()"
+              />
+            </span>
+            <p-select
+              [options]="categoryOptions"
+              [(ngModel)]="selectedCategory"
+              placeholder="Filter by Category"
+              (onChange)="onCategoryFilter()"
+            ></p-select>
+            <p-button
+              label="New Setting"
+              icon="pi pi-plus"
+              (onClick)="showCreateDialog = true"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      @if (loading) {
+        <p>Loading settings...</p>
+      } @else {
+        <p-accordion>
+          @for (category of groupedSettings | keyvalue; track category.key) {
+            <p-accordionpanel>
+              <ng-template pTemplate="header">
+                {{ category.key }}
+              </ng-template>
+              <p-table
+                [value]="category.value"
+                [paginator]="true"
+                [rows]="20"
+              >
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th>Key</th>
+                    <th>Value</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-setting>
+                  <tr>
+                    <td>
+                      <code>{{ setting.key }}</code>
+                    </td>
+                    <td>
+                      @if (setting.isEncrypted) {
+                        <span class="encrypted-value">••••••••</span>
+                      } @else {
+                        <span [title]="setting.value">{{ setting.value || '-' }}</span>
+                      }
+                    </td>
+                    <td>
+                      <p-tag [value]="setting.dataType || 'String'" severity="info"></p-tag>
+                    </td>
+                    <td>{{ setting.description || '-' }}</td>
+                    <td>
+                      <p-button
+                        icon="pi pi-pencil"
+                        [rounded]="true"
+                        [text]="true"
+                        severity="info"
+                        [disabled]="!!setting.isReadonly"
+                        (onClick)="editSetting(setting)"
+                        pTooltip="Edit"
+                      ></p-button>
+                      <p-button
+                        icon="pi pi-trash"
+                        [rounded]="true"
+                        [text]="true"
+                        severity="danger"
+                        [disabled]="!!setting.isReadonly"
+                        (onClick)="confirmDelete(setting)"
+                        pTooltip="Delete"
+                      ></p-button>
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="5" class="text-center">No settings found</td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </p-accordionpanel>
+          }
+        </p-accordion>
+      }
+    </p-card>
+  </div>
+
+  <!-- Create/Edit Dialog -->
+  <p-dialog
+    [(visible)]="showCreateDialog"
+    [header]="selectedSetting ? 'Edit Setting' : 'Create Setting'"
+    [modal]="true"
+    [style]="{width: '90vw', maxWidth: '800px'}"
+    (onHide)="resetForm()"
+  >
+    <app-setting-form
+      [setting]="selectedSetting"
+      (saved)="onSettingSaved()"
+      (cancelled)="showCreateDialog = false"
+    ></app-setting-form>
+  </p-dialog>
+</div>

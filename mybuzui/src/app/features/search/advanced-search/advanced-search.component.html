@@ -1,0 +1,143 @@
+<div class="advanced-search-container">
+  <div class="card">
+    <div class="search-header">
+      <h2>Advanced Search</h2>
+      <div class="search-input-container">
+        <span class="p-input-icon-left p-input-icon-right" style="width: 100%;">
+          <i class="pi pi-search"></i>
+          <input 
+            type="text" 
+            pInputText 
+            [(ngModel)]="searchQuery"
+            (input)="onSearchInput()"
+            placeholder="Search across all entities..."
+            style="width: 100%;" />
+          <i *ngIf="loading" class="pi pi-spin pi-spinner"></i>
+        </span>
+      </div>
+      
+      <div class="search-actions">
+        <p-button 
+          [label]="showFilters ? 'Hide Filters' : 'Show Filters'" 
+          icon="pi pi-filter"
+          severity="secondary"
+          [text]="true"
+          (onClick)="showFilters = !showFilters">
+        </p-button>
+        <p-button 
+          label="Clear" 
+          icon="pi pi-times"
+          severity="secondary"
+          [text]="true"
+          (onClick)="clearFilters()"
+          [disabled]="!searchQuery && selectedEntityTypes.length === 0">
+        </p-button>
+      </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div *ngIf="showFilters" class="filters-section">
+      <div class="filter-group">
+        <label>Entity Types</label>
+        <p-multiSelect 
+          [options]="entityTypeOptions"
+          optionLabel="label"
+          optionValue="value"
+          [(ngModel)]="selectedEntityTypes"
+          (onChange)="onEntityTypeChange()"
+          placeholder="All Entity Types"
+          [showClear]="true">
+        </p-multiSelect>
+      </div>
+
+      <div class="filter-group">
+        <label>Status</label>
+        <input 
+          pInputText 
+          [(ngModel)]="filters['status']"
+          (input)="onFilterChange()"
+          placeholder="Filter by status" />
+      </div>
+
+      <div class="filter-group">
+        <label>Sort By</label>
+        <p-select 
+          [options]="['updatedAt', 'createdAt', 'title']" 
+          [(ngModel)]="sortBy"
+          (onChange)="onSortChange()"
+          placeholder="Sort By">
+        </p-select>
+      </div>
+
+      <div class="filter-group">
+        <label>Sort Order</label>
+        <p-select 
+          [options]="['desc', 'asc']" 
+          [(ngModel)]="sortOrder"
+          (onChange)="onSortChange()"
+          placeholder="Sort Order">
+        </p-select>
+      </div>
+    </div>
+
+    <!-- Search Results -->
+    <div *ngIf="searchResults" class="results-section">
+      <div class="results-header">
+        <h3>Search Results</h3>
+        <div class="results-info">
+          <span>{{ searchResults.totalHits }} results found</span>
+          <span *ngIf="searchResults.executionTimeMs">
+            ({{ (searchResults.executionTimeMs / 1000).toFixed(2) }}s)
+          </span>
+        </div>
+      </div>
+
+      <div *ngIf="searchResults.documents.length === 0" class="no-results">
+        <i class="pi pi-search"></i>
+        <p>No results found. Try adjusting your search criteria.</p>
+      </div>
+
+      <div *ngIf="searchResults.documents.length > 0" class="results-list">
+        <div *ngFor="let doc of searchResults.documents" class="result-item" (click)="navigateToEntity(doc)">
+          <div class="result-header">
+            <h4 [innerHTML]="getHighlightedContent(doc, 'title')"></h4>
+            <span class="entity-badge">{{ doc.entityType }}</span>
+          </div>
+          
+          <div class="result-content" *ngIf="doc.content">
+            <p [innerHTML]="getHighlightedContent(doc, 'content')"></p>
+          </div>
+          
+          <div class="result-meta">
+            <span *ngIf="doc.ownerName">
+              <i class="pi pi-user"></i> {{ doc.ownerName }}
+            </span>
+            <span *ngIf="doc.status">
+              <i class="pi pi-tag"></i> {{ doc.status }}
+            </span>
+            <span *ngIf="doc.updatedAt">
+              <i class="pi pi-calendar"></i> {{ doc.updatedAt | date:'short' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <p-paginator 
+        *ngIf="searchResults.totalPages > 1"
+        [rows]="size"
+        [totalRecords]="searchResults.totalHits"
+        [first]="page * size"
+        (onPageChange)="onPageChange($event)">
+      </p-paginator>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!searchResults && !loading" class="empty-state">
+      <i class="pi pi-search"></i>
+      <p>Enter a search query to find records across all entities</p>
+      <small>Search supports full-text search with highlighting and filtering</small>
+    </div>
+  </div>
+</div>
+
+

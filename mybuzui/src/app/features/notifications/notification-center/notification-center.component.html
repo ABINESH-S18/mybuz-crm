@@ -1,0 +1,98 @@
+<div class="notification-center">
+
+  <!-- 🔔 Bell Button -->
+  <p-button
+    icon="pi pi-bell"
+    [rounded]="true"
+    [text]="true"
+    severity="secondary"
+    [badge]="unreadCount > 0 ? unreadCount.toString() : ''"
+    badgeSeverity="danger"
+    pTooltip="Notifications"
+    (onClick)="openNotifications(); op.toggle($event)">
+  </p-button>
+
+  <!-- Popover -->
+  <p-popover #op [style]="{ width: '400px' }">
+
+    <div class="notification-panel">
+
+      <div class="notification-header">
+        <h3>Notifications</h3>
+        <div class="header-actions">
+          @if (unreadCount > 0) {
+            <p-button
+              label="Mark All Read"
+              [text]="true"
+              size="small"
+              (onClick)="markAllAsRead()">
+            </p-button>
+          }
+          <p-button
+            icon="pi pi-filter"
+            [text]="true"
+            size="small"
+            (onClick)="showFilters = !showFilters">
+          </p-button>
+        </div>
+      </div>
+
+      @if (showFilters) {
+        <div class="notification-filters">
+          <p-select
+            [options]="typeOptions"
+            [(ngModel)]="selectedType"
+            placeholder="Filter by Type"
+            (onChange)="loadNotifications()">
+          </p-select>
+
+          <p-select
+            [options]="channelOptions"
+            [(ngModel)]="selectedChannel"
+            placeholder="Filter by Channel"
+            (onChange)="loadNotifications()">
+          </p-select>
+
+          <p-button
+            label="Unread Only"
+            [text]="true"
+            [outlined]="unreadOnly"
+            (onClick)="toggleUnreadOnly()">
+          </p-button>
+        </div>
+      }
+
+      @if (loading) {
+        <p class="text-center">Loading notifications...</p>
+      } @else if (notifications.length === 0) {
+        <p class="text-center">No notifications</p>
+      } @else {
+        <div class="notification-list">
+          @for (notification of notifications; track notification.id) {
+            <div
+              class="notification-item"
+              [class.unread]="!notification.isRead"
+              (click)="handleNotificationClick(notification)">
+
+              <i [class]="getIcon(notification.type)"></i>
+
+              <div class="notification-content">
+                <strong>{{ notification.title }}</strong>
+                <p>{{ notification.message }}</p>
+                <small>{{ notification.createdAt | date:'short' }}</small>
+              </div>
+
+              <p-button
+                icon="pi pi-times"
+                [text]="true"
+                severity="danger"
+                (onClick)="deleteNotification(notification); $event.stopPropagation()">
+              </p-button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+  </p-popover>
+</div>

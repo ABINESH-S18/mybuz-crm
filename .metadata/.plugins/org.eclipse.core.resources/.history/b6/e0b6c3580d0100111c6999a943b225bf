@@ -1,0 +1,146 @@
+package com.mybuz.integration.publisher;
+
+import com.mybuz.shared.events.EntityTaskEvent;
+import com.mybuz.shared.events.RoutingKeys;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.amqp.rabbit.connection.CorrelationData;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.stereotype.Component;
+
+import jakarta.annotation.PostConstruct;
+
+/**
+ * Centralized publisher for EntityTaskEvent
+ * 
+ * This component handles:
+ * - Publishing events to RabbitMQ
+ * - Publisher confirms (guaranteed delivery)
+ * - Publisher returns (routing failures)
+ * - Comprehensive logging
+ * 
+ * Usage from business services:
+ * <pre>
+ * EntityTaskEvent event = new EntityTaskEvent(
+ *     EntityType.LEAD, leadId, ActionType.CREATED, assignedUserId, createdBy
+ * );
+ * event.addContext("leadSource", "Website");
+ * eventPublisher.publishEvent(event, RoutingKeys.LEAD_CREATED);
+ * </pre>
+ */
+@Component
+public class EntityTaskEventPublisher {
+    
+    private static final Logger logger = LoggerFactory.getLogger(EntityTaskEventPublisher.class);
+    
+    private final RabbitTemplate rabbitTemplate;
+    
+    public EntityTaskEventPublisher(RabbitTemplate rabbitTemplate) {
+        this.rabbitTemplate = rabbitTemplate;
+    }
+    
+    /**
+     * Setup publisher confirms and returns callbacks
+     * These callbacks provide feedback on message delivery
+     */
+    @PostConstruct
+    public void setupCallbacks() {
+        logger.info("=== Setting up EntityTaskEventPublisher callbacks ===");
+        
+        // Confirm Callback: Called when message reaches (or fails to reach) the exchange
+        rabbitTemplate.setConfirmCallback((correlationData, ack, cause) -> {
+            if (ack) {
+                logger.info("✓ Message CONFIRMED - reached exchange successfully");
+                if (correlationData != null) {
+                    logger.debug("  Correlation ID: {}", correlationData.getId());
+                }
+            } else {
+                logger.error("✗ Message FAILED - did NOT reach exchange");
+                logger.error("  Cause: {}", cause);
+                if (correlationData != null) {
+                    logger.error("  Failed message correlation ID: {}", correlationData.getId());
+                }
+            }
+        });
+        
+        // Returns Callback: Called when message cannot be routed to any queue
+        rabbitTemplate.setReturnsCallback(returned -> {
+            logger.error("✗ Message NOT ROUTED - no queue matched routing key");
+            logger.error("  Exchange: {}", returned.getExchange());
+            logger.error("  Routing Key: {}", returned.getRoutingKey());
+            logger.error("  Reply Code: {}", returned.getReplyCode());
+            logger.error("  Reply Text: {}", returned.getReplyText());
+            logger.error("  Message: {}", returned.getMessage());
+            logger.error("POSSIBLE CAUSES:");
+            logger.error("  1. No queue bound to exchange with this routing key");
+            logger.error("  2. Routing key mismatch");
+            logger.error("  3. Queue does not exist");
+            logger.error("  4. Binding is missing or incorrect");
+        });
+        
+        logger.info("✓ Publisher confirms and returns callbacks configured");
+    }
+    
+    /**
+     * Publish EntityTaskEvent to RabbitMQ
+     * 
+     * @param event EntityTaskEvent to publish
+     * @param routingKey Routing key (use constants from RoutingKeys class)
+     */
+    public void publishEvent(EntityTaskEvent event, String routingKey) {
+        try {
+            logger.info("=== Publishing EntityTaskEvent ===");
+            logger.info("Entity Type: {}", event.getEntityType());
+            logger.info("Entity ID: {}", event.getEntityId());
+            logger.info("Action Type: {}", event.getActionType());
+            logger.info("Routing Key: {}", routingKey);
+            logger.debug("Event Details: {}", event);
+            
+            // Validate event
+            if (event.getEntityType() == null || event.getEntityId() == null) {
+                logger.error("✗ Invalid event: entityType or entityId is null");
+                throw new IllegalArgumentException("EntityType and EntityId are required");
+            }
+            
+            // Create correlation data for tracking
+            CorrelationData correlationData = new CorrelationData(event.getEntityId().toString());
+            
+            // Publish event
+            rabbitTemplate.convertAndSend(
+                RoutingKeys.TASK_EXCHANGE,
+                routingKey,
+                event,
+                correlationData
+            );
+            
+            logger.info("✓ Event published successfully");
+            logger.info("  Exchange: {}", RoutingKeys.TASK_EXCHANGE);
+            logger.info("  Routing Key: {}", routingKey);
+            logger.info("  Entity: {} ID: {}", event.getEntityType(), event.getEntityId());
+            logger.info("Waiting for RabbitMQ confirmation...");
+            
+        } catch (Exception e) {
+            logger.error("✗✗✗ EXCEPTION while publishing event ✗✗✗", e);
+            logger.error("Entity Type: {}", event.getEntityType());
+            logger.error("Entity ID: {}", event.getEntityId());
+            logger.error("Routing Key: {}", routingKey);
+            logger.error("Exception: {}", e.getMessage());
+            // Don't fail the business operation if event publishing fails
+            // Log the error and continue
+        }
+    }
+    
+    /**
+     * Publish event with automatic routing key generation
+     * Uses RoutingKeys.generate(action, entityType)
+     * 
+     * @param event EntityTaskEvent to publish
+     */
+    public void publishEventAuto(EntityTaskEvent event) {
+        String routingKey = RoutingKeys.generate(
+            event.getActionType(),
+            event.getEntityType()
+        );
+        publishEvent(event, routingKey);
+    }
+}

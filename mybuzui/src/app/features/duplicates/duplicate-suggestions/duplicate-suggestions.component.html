@@ -1,0 +1,59 @@
+@if (suggestions && suggestions.length > 0) {
+  <p-card>
+    <ng-template pTemplate="header">
+      <div class="card-header">
+        <h3>
+          <i class="pi pi-exclamation-triangle" style="color: #f59e0b;"></i>
+          Possible Duplicates Found
+        </h3>
+        <p-tag [value]="suggestions.length + ' matches'" severity="warning"></p-tag>
+      </div>
+    </ng-template>
+    
+    <div class="suggestions-list">
+      @for (suggestion of suggestions; track suggestion.recordId) {
+        <div class="suggestion-item">
+          <div class="suggestion-header">
+            <div class="suggestion-info">
+              <strong>{{ getRecordName(suggestion.record) }}</strong>
+              <span class="similarity-score">
+                {{ (suggestion.similarityScore * 100).toFixed(0) }}% match
+              </span>
+            </div>
+            <p-progressBar
+              [value]="suggestion.similarityScore * 100"
+              [showValue]="false"
+              styleClass="similarity-bar"
+            ></p-progressBar>
+          </div>
+          
+          @if (suggestion.matchedFields && suggestion.matchedFields.length > 0) {
+            <div class="matched-fields">
+              <small>Matched fields: </small>
+              @for (field of suggestion.matchedFields; track field) {
+                <p-tag [value]="field" severity="info" styleClass="mr-1"></p-tag>
+              }
+            </div>
+          }
+          
+          <div class="suggestion-actions">
+            <p-button
+              label="View"
+              icon="pi pi-eye"
+              size="small"
+              severity="secondary"
+              [routerLink]="getRecordLink(suggestion.record)"
+            ></p-button>
+            <p-button
+              label="Ignore"
+              icon="pi pi-times"
+              size="small"
+              severity="secondary"
+              (onClick)="ignoreSuggestion(suggestion)"
+            ></p-button>
+          </div>
+        </div>
+      }
+    </div>
+  </p-card>
+}

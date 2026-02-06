@@ -1,0 +1,78 @@
+.security-groups-container {
+  padding: 1rem;
+
+  .card {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+
+      h2 {
+        margin: 0;
+        color: #333;
+      }
+    }
+
+    .badge-system {
+      display: inline-block;
+      margin-left: 0.5rem;
+      padding: 0.25rem 0.5rem;
+      background: #9b59b6;
+      color: white;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+  }
+
+  .group-form,
+  .rule-form {
+    .form-group {
+      margin-bottom: 1.5rem;
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      input,
+      textarea,
+      p-dropdown,
+      p-inputNumber {
+        width: 100%;
+      }
+
+      small {
+        display: block;
+        margin-top: 0.25rem;
+        color: #666;
+        font-size: 0.875rem;
+      }
+    }
+
+    .checkbox-group {
+      margin-top: 1.5rem;
+    }
+  }
+
+  .rules-section {
+    .rules-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+
+      h3 {
+        margin: 0;
+        color: #333;
+      }
+    }
+  }
+}
+

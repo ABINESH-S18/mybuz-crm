@@ -1,0 +1,121 @@
+<div class="field-permission-matrix-container">
+  <p-toast></p-toast>
+  
+  <div class="card">
+    <div class="header">
+      <div class="header-content">
+        <h2>Field-Level Permissions</h2>
+        <p-button 
+          label="Back to Permissions" 
+          icon="pi pi-arrow-left" 
+          severity="secondary"
+          (onClick)="goBack()"
+          [style]="{'margin-left': 'auto'}">
+        </p-button>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-item">
+        <label for="entityType">Entity Type:</label>
+        <p-select 
+          id="entityType"
+          [options]="entityTypeOptions" 
+          optionLabel="label"
+          optionValue="value"
+          [(ngModel)]="selectedEntityType"
+          (onChange)="onEntityTypeChange()"
+          placeholder="Select Entity Type">
+        </p-select>
+      </div>
+
+      <div class="filter-item">
+        <label for="roleId">Role:</label>
+        <p-select 
+          id="roleId"
+          [options]="roles" 
+          [(ngModel)]="selectedRoleId"
+          optionLabel="name"
+          optionValue="id"
+          (onChange)="onRoleChange()"
+          placeholder="Select Role">
+        </p-select>
+      </div>
+
+      <p-button 
+        label="Save Permissions" 
+        icon="pi pi-save" 
+        (onClick)="savePermissions()"
+        [loading]="loading"
+        [disabled]="!selectedRoleId || !selectedEntityType || !hasPermissions()">
+      </p-button>
+    </div>
+
+    <div *ngIf="selectedRoleId && availableFields.length > 0" class="permissions-table">
+      <p-table 
+        [value]="availableFields" 
+        [loading]="loading"
+        styleClass="p-datatable-striped">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Field</th>
+            <th>Permission</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-field>
+          <tr>
+            <td>{{ field.label }}</td>
+            <td>
+              <p-select 
+                [options]="permissionTypeOptions" 
+                optionLabel="label"
+                optionValue="value"
+                [(ngModel)]="permissions[field.name]"
+                [style]="{width: '200px'}">
+                <ng-template let-option pTemplate="item">
+                  <span [style.color]="getPermissionTypeColor(option.value)">
+                    {{ option.label }}
+                  </span>
+                </ng-template>
+              </p-select>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="2">No fields available for this entity type.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <div *ngIf="!selectedRoleId" class="empty-state">
+      <i class="pi pi-info-circle"></i>
+      <p>Please select an entity type and role to manage field permissions.</p>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h3>Permission Types</h3>
+    <ul>
+      <li>
+        <span class="permission-badge" style="background-color: #2ecc71;">Read/Write</span>
+        - Field can be viewed and edited
+      </li>
+      <li>
+        <span class="permission-badge" style="background-color: #3498db;">Read Only</span>
+        - Field can be viewed but not edited
+      </li>
+      <li>
+        <span class="permission-badge" style="background-color: #f39c12;">Required</span>
+        - Field is required and can be edited
+      </li>
+      <li>
+        <span class="permission-badge" style="background-color: #95a5a6;">Hidden</span>
+        - Field is not visible to this role
+      </li>
+    </ul>
+  </div>
+</div>
+
+

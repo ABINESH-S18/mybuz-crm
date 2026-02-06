@@ -1,0 +1,116 @@
+.business-hours-container {
+  padding: 1rem;
+
+  .card {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+
+      h2 {
+        margin: 0;
+        color: #333;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+    }
+
+    .filter-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+
+      label {
+        font-weight: 500;
+      }
+    }
+
+    .description {
+      font-size: 0.875rem;
+      color: #666;
+      margin: 0.25rem 0 0 0;
+    }
+  }
+
+  .business-hours-form,
+  .holiday-form {
+    .form-group {
+      margin-bottom: 1.5rem;
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      input,
+      textarea,
+      p-dropdown,
+      p-calendar {
+        width: 100%;
+      }
+    }
+
+    .hours-section {
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+
+      h4 {
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        color: #333;
+      }
+
+      .day-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+
+        .day-label {
+          width: 120px;
+          font-weight: 500;
+        }
+
+        .time-inputs {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          flex: 1;
+
+          label {
+            font-size: 0.875rem;
+            margin: 0;
+          }
+
+          input[type="time"] {
+            width: 120px;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+          }
+        }
+      }
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+  }
+}
+

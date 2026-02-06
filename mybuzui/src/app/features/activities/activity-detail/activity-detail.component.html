@@ -1,0 +1,136 @@
+<div class="activity-detail-container">
+  <p-toast></p-toast>
+  <div class="container">
+    @if (loading) {
+      <p>Loading activity...</p>
+    } @else if (activity) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="card-header">
+            <div>
+              <h2>{{ activity.subject }}</h2>
+              <div class="activity-meta">
+                <p-tag [value]="activity.activityType" [severity]="getTypeSeverity(activity.activityType)"></p-tag>
+                <p-tag [value]="activity.status || 'Not Started'" [severity]="getStatusSeverity(activity.status)"></p-tag>
+                <p-tag [value]="activity.priority || 'Medium'" [severity]="getPrioritySeverity(activity.priority)"></p-tag>
+              </div>
+            </div>
+            <div class="header-actions">
+              <p-button
+                label="Edit"
+                icon="pi pi-pencil"
+                (onClick)="editActivity()"
+              ></p-button>
+              <p-button
+                label="Back"
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                routerLink="/activities"
+              ></p-button>
+            </div>
+          </div>
+        </ng-template>
+
+        <p-tabs>
+          <p-tabpanel header="Overview">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Activity Type</label>
+                <p-tag [value]="activity.activityType" [severity]="getTypeSeverity(activity.activityType)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Status</label>
+                <p-tag [value]="activity.status || 'Not Started'" [severity]="getStatusSeverity(activity.status)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Priority</label>
+                <p-tag [value]="activity.priority || 'Medium'" [severity]="getPrioritySeverity(activity.priority)"></p-tag>
+              </div>
+              <div class="detail-item">
+                <label>Start Date</label>
+                <p>{{ activity.startDate ? (activity.startDate | date:'short') : '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Due Date</label>
+                <p>{{ activity.dueDate ? (activity.dueDate | date:'short') : '-' }}</p>
+              </div>
+              <div class="detail-item">
+                <label>Related To</label>
+                <p>{{ getRelatedInfo() }}</p>
+              </div>
+
+              @if (activity.activityType === 'Task') {
+                <div class="detail-item">
+                  <label>Task Type</label>
+                  <p>{{ activity.taskType || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Reminder Time</label>
+                  <p>{{ activity.reminderTime ? activity.reminderTime + ' minutes' : '-' }}</p>
+                </div>
+              }
+
+              @if (activity.activityType === 'Call') {
+                <div class="detail-item">
+                  <label>Call Direction</label>
+                  <p>{{ activity.callDirection || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Phone Number</label>
+                  <p>{{ activity.phoneNumber || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Call Result</label>
+                  <p>{{ activity.callResult || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Duration</label>
+                  <p>{{ activity.callDurationSeconds ? formatDuration(activity.callDurationSeconds) : '-' }}</p>
+                </div>
+              }
+
+              @if (activity.activityType === 'Meeting') {
+                <div class="detail-item">
+                  <label>Location</label>
+                  <p>{{ activity.location || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Meeting Type</label>
+                  <p>{{ activity.meetingType || '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Duration</label>
+                  <p>{{ activity.durationSeconds ? formatDuration(activity.durationSeconds) : '-' }}</p>
+                </div>
+                <div class="detail-item">
+                  <label>Recurring</label>
+                  <p>{{ activity.recurring ? 'Yes' : 'No' }}</p>
+                </div>
+                @if (activity.recurring) {
+                  <div class="detail-item">
+                    <label>Recurrence Pattern</label>
+                    <p>{{ activity.recurrencePattern || '-' }}</p>
+                  </div>
+                }
+                <div class="detail-item full-width">
+                  <label>Attendees</label>
+                  <p>{{ activity.attendees || '-' }}</p>
+                </div>
+              }
+
+              <div class="detail-item full-width">
+                <label>Description</label>
+                <p>{{ activity.description || '-' }}</p>
+              </div>
+            </div>
+          </p-tabpanel>
+        </p-tabs>
+      </p-card>
+    } @else {
+      <p-card>
+        <p>Activity not found</p>
+        <p-button label="Back to Activities" routerLink="/activities"></p-button>
+      </p-card>
+    }
+  </div>
+</div>

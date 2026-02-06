@@ -1,0 +1,44 @@
+<p-dialog 
+  [(visible)]="showPrompt" 
+  [modal]="true"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{width: '90%', maxWidth: '400px'}"
+  [position]="'bottom'"
+  styleClass="pwa-install-dialog">
+  <ng-template pTemplate="header">
+    <div class="pwa-install-header">
+      <i class="pi pi-mobile"></i>
+      <h3>Install MyBuz CRM</h3>
+    </div>
+  </ng-template>
+  
+  <div class="pwa-install-content">
+    <p>Install MyBuz CRM on your device for a better experience:</p>
+    <ul>
+      <li>Quick access from home screen</li>
+      <li>Faster loading</li>
+      <li>Offline support</li>
+      <li>Push notifications</li>
+    </ul>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <div class="pwa-install-footer">
+      <p-button 
+        label="Not Now" 
+        severity="secondary"
+        [text]="true"
+        (onClick)="dismiss()">
+      </p-button>
+      <p-button 
+        label="Install" 
+        icon="pi pi-download"
+        (onClick)="installApp()">
+      </p-button>
+    </div>
+  </ng-template>
+</p-dialog>
+
+

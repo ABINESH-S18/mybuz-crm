@@ -1,0 +1,260 @@
+<p-toast></p-toast>
+<form [formGroup]="activityForm" (ngSubmit)="onSubmit()">
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="activityType" class="form-label">Activity Type *</label>
+      <p-select
+        id="activityType"
+        formControlName="activityType"
+        [options]="activityTypeOptions"
+        placeholder="Select activity type"
+        styleClass="w-full"
+        [disabled]="!!activity"
+        (onChange)="onActivityTypeChange()"
+      ></p-select>
+      @if (activityForm.get('activityType')?.invalid && activityForm.get('activityType')?.touched) {
+        <small class="p-error">Activity type is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="subject" class="form-label">Subject *</label>
+      <input
+        id="subject"
+        type="text"
+        pInputText
+        formControlName="subject"
+        placeholder="Enter subject"
+      />
+      @if (activityForm.get('subject')?.invalid && activityForm.get('subject')?.touched) {
+        <small class="p-error">Subject is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="status" class="form-label">Status</label>
+      <p-select
+        id="status"
+        formControlName="status"
+        [options]="statusOptions"
+        placeholder="Select status"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="priority" class="form-label">Priority</label>
+      <p-select
+        id="priority"
+        formControlName="priority"
+        [options]="priorityOptions"
+        placeholder="Select priority"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="relatedModule" class="form-label">Related Module</label>
+      <p-select
+        id="relatedModule"
+        formControlName="relatedModule"
+        [options]="relatedModuleOptions"
+        placeholder="Select related module"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="form-group">
+      <label for="relatedId" class="form-label">Related ID</label>
+      <input
+        id="relatedId"
+        type="text"
+        pInputText
+        formControlName="relatedId"
+        placeholder="Enter related ID"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="startDate" class="form-label">Start Date</label>
+      <p-datepicker
+        id="startDate"
+        formControlName="startDate"
+        dateFormat="yy-mm-dd"
+        styleClass="w-full"
+      ></p-datepicker>
+    </div>
+
+    <div class="form-group">
+      <label for="dueDate" class="form-label">Due Date</label>
+      <p-datepicker
+        id="dueDate"
+        formControlName="dueDate"
+        dateFormat="yy-mm-dd"
+        styleClass="w-full"
+      ></p-datepicker>
+    </div>
+
+    @if (activityForm.get('activityType')?.value === 'Task') {
+      <div class="form-group">
+        <label for="taskType" class="form-label">Task Type</label>
+        <p-select
+          id="taskType"
+          formControlName="taskType"
+          [options]="taskTypeOptions"
+          placeholder="Select task type"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+
+      <div class="form-group">
+        <label for="reminderTime" class="form-label">Reminder Time (minutes)</label>
+        <p-inputNumber
+          id="reminderTime"
+          formControlName="reminderTime"
+          [min]="0"
+          placeholder="Enter reminder time"
+          styleClass="w-full"
+        ></p-inputNumber>
+      </div>
+    }
+
+    @if (activityForm.get('activityType')?.value === 'Call') {
+      <div class="form-group">
+        <label for="callDirection" class="form-label">Call Direction</label>
+        <p-select
+          id="callDirection"
+          formControlName="callDirection"
+          [options]="callDirectionOptions"
+          placeholder="Select direction"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+
+      <div class="form-group">
+        <label for="phoneNumber" class="form-label">Phone Number</label>
+        <input
+          id="phoneNumber"
+          type="text"
+          pInputText
+          formControlName="phoneNumber"
+          placeholder="Enter phone number"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="callResult" class="form-label">Call Result</label>
+        <p-select
+          id="callResult"
+          formControlName="callResult"
+          [options]="callResultOptions"
+          placeholder="Select result"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+
+      <div class="form-group">
+        <label for="callDurationSeconds" class="form-label">Duration (seconds)</label>
+        <p-inputNumber
+          id="callDurationSeconds"
+          formControlName="callDurationSeconds"
+          [min]="0"
+          placeholder="Enter duration"
+          styleClass="w-full"
+        ></p-inputNumber>
+      </div>
+    }
+
+    @if (activityForm.get('activityType')?.value === 'Meeting') {
+      <div class="form-group">
+        <label for="location" class="form-label">Location</label>
+        <input
+          id="location"
+          type="text"
+          pInputText
+          formControlName="location"
+          placeholder="Enter location"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="meetingType" class="form-label">Meeting Type</label>
+        <p-select
+          id="meetingType"
+          formControlName="meetingType"
+          [options]="meetingTypeOptions"
+          placeholder="Select meeting type"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+
+      <div class="form-group">
+        <label for="durationSeconds" class="form-label">Duration (seconds)</label>
+        <p-inputNumber
+          id="durationSeconds"
+          formControlName="durationSeconds"
+          [min]="0"
+          placeholder="Enter duration"
+          styleClass="w-full"
+        ></p-inputNumber>
+      </div>
+
+      <div class="form-group">
+        <label for="attendees" class="form-label">Attendees</label>
+        <textarea
+          id="attendees"
+          pInputTextarea
+          formControlName="attendees"
+          rows="2"
+          placeholder="Enter attendee IDs (comma-separated)"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <p-checkbox
+          formControlName="recurring"
+          label="Recurring"
+        ></p-checkbox>
+      </div>
+
+      @if (activityForm.get('recurring')?.value) {
+        <div class="form-group">
+          <label for="recurrencePattern" class="form-label">Recurrence Pattern</label>
+          <p-select
+            id="recurrencePattern"
+            formControlName="recurrencePattern"
+            [options]="recurrencePatternOptions"
+            placeholder="Select pattern"
+            styleClass="w-full"
+          ></p-select>
+        </div>
+      }
+    }
+
+    <div class="form-group full-width">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        id="description"
+        pInputTextarea
+        formControlName="description"
+        rows="3"
+        placeholder="Enter description"
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <p-button
+      type="button"
+      label="Cancel"
+      severity="secondary"
+      (onClick)="onCancel()"
+    ></p-button>
+    <p-button
+      type="submit"
+      label="Save"
+      [loading]="loading"
+      [disabled]="activityForm.invalid"
+    ></p-button>
+  </div>
+</form>

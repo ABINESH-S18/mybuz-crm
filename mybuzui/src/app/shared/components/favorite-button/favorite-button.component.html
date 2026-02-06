@@ -1,0 +1,9 @@
+<p-button
+  [icon]="isFavorite ? 'pi pi-star-fill' : 'pi pi-star'"
+  [severity]="isFavorite ? 'warning' : 'secondary'"
+  [text]="true"
+  [loading]="loading"
+  (onClick)="toggleFavorite()"
+  [pTooltip]="isFavorite ? 'Remove from favorites' : 'Add to favorites'"
+>
+</p-button>
